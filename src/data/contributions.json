@@ -1,305 +1,305 @@
 {
-  "generatedAt": "2026-10-18T18:39:41.416Z",
+  "generatedAt": "2026-11-30T06:25:30.987Z",
   "prs": [
     {
-      "title": "Accept empty streamed model names on custom connections",
-      "url": "https://github.com/vercel-labs/fx/pull/1343",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/fx/issues/1343",
+      "title": "streams: lower setEncoding with a runtime BufferEncoding value",
+      "url": "https://github.com/vercel-labs/scriptc/pull/4648",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4648",
+      "repo": "vercel-labs/scriptc",
+      "repoStars": 6696,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-30T02:17:37Z"
+    },
+    {
+      "title": "feat(daemon): add experimental scriptc native probe",
+      "url": "https://github.com/gridaco/grida/pull/1213",
+      "apiUrl": "https://api.github.com/repos/gridaco/grida/issues/1213",
+      "repo": "gridaco/grida",
+      "repoStars": 2729,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-30T02:12:10Z"
+    },
+    {
+      "title": "chore: upgrade hono node server to v2",
+      "url": "https://github.com/gridaco/grida/pull/1212",
+      "apiUrl": "https://api.github.com/repos/gridaco/grida/issues/1212",
+      "repo": "gridaco/grida",
+      "repoStars": 2729,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-30T02:12:08Z"
+    },
+    {
+      "title": "fix(daemon): centralize exact descriptor reads",
+      "url": "https://github.com/gridaco/grida/pull/1211",
+      "apiUrl": "https://api.github.com/repos/gridaco/grida/issues/1211",
+      "repo": "gridaco/grida",
+      "repoStars": 2729,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-30T02:12:07Z"
+    },
+    {
+      "title": "refactor: tighten type-only portability in server and Storybook code",
+      "url": "https://github.com/doop-design/doop/pull/704",
+      "apiUrl": "https://api.github.com/repos/doop-design/doop/issues/704",
+      "repo": "doop-design/doop",
+      "repoStars": 2408,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-30T01:59:32Z"
+    },
+    {
+      "title": "feat(cli): build the doop CLI as a native executable",
+      "url": "https://github.com/doop-design/doop/pull/702",
+      "apiUrl": "https://api.github.com/repos/doop-design/doop/issues/702",
+      "repo": "doop-design/doop",
+      "repoStars": 2408,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-30T01:59:20Z"
+    },
+    {
+      "title": "Compile spreads of same-element array and set unions",
+      "url": "https://github.com/vercel-labs/scriptc/pull/4644",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4644",
+      "repo": "vercel-labs/scriptc",
+      "repoStars": 6696,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-30T01:05:34Z"
+    },
+    {
+      "title": "feat(svelte): add first-party @gpuix/svelte adapter",
+      "url": "https://github.com/remorses/gpuix/pull/152",
+      "apiUrl": "https://api.github.com/repos/remorses/gpuix/issues/152",
+      "repo": "remorses/gpuix",
+      "repoStars": 3025,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-29T22:27:14Z"
+    },
+    {
+      "title": "fix(node-islands): keep 'module.exports' exports from shadowing an ES module's namespace",
+      "url": "https://github.com/vercel-labs/scriptc/pull/3446",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/3446",
+      "repo": "vercel-labs/scriptc",
+      "repoStars": 6696,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-29T19:39:43Z"
+    },
+    {
+      "title": "feat(native): tray API and explicit quit mode",
+      "url": "https://github.com/remorses/gpuix/pull/141",
+      "apiUrl": "https://api.github.com/repos/remorses/gpuix/issues/141",
+      "repo": "remorses/gpuix",
+      "repoStars": 3025,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-29T09:30:54Z"
+    },
+    {
+      "title": "Add system webview element",
+      "url": "https://github.com/remorses/gpuix/pull/151",
+      "apiUrl": "https://api.github.com/repos/remorses/gpuix/issues/151",
+      "repo": "remorses/gpuix",
+      "repoStars": 3025,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-29T03:17:35Z"
+    },
+    {
+      "title": "fix: census own-property method shadows in unchecked js classes",
+      "url": "https://github.com/vercel-labs/scriptc/pull/4585",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4585",
+      "repo": "vercel-labs/scriptc",
+      "repoStars": 6696,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-29T02:42:08Z"
+    },
+    {
+      "title": "feat(automation): add locator.scrollIntoView over the wire protocol",
+      "url": "https://github.com/remorses/gpuix/pull/144",
+      "apiUrl": "https://api.github.com/repos/remorses/gpuix/issues/144",
+      "repo": "remorses/gpuix",
+      "repoStars": 3025,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-28T11:04:26Z"
+    },
+    {
+      "title": "gpui: Add a virtual tray test backend",
+      "url": "https://github.com/remorses/zed/pull/18",
+      "apiUrl": "https://api.github.com/repos/remorses/zed/issues/18",
+      "repo": "remorses/zed",
+      "repoStars": 1,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-28T11:04:16Z"
+    },
+    {
+      "title": "Accept benign openai-chat-completions stream variants",
+      "url": "https://github.com/vercel-labs/fx/pull/2491",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/fx/pulls/2491",
       "repo": "vercel-labs/fx",
-      "repoStars": 3471,
-      "state": "open",
+      "repoStars": 4074,
+      "state": "merged",
       "credit": "mentioned",
-      "updatedAt": "2026-10-18T17:56:17Z"
+      "updatedAt": "2026-11-28T01:29:05Z"
     },
     {
-      "title": "Answer undefined for missing Record and index-signature keys",
-      "url": "https://github.com/vercel-labs/scriptc/pull/1236",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/pulls/1236",
+      "title": "Report the TypeScript server's exit in the end-of-stream error",
+      "url": "https://github.com/vercel-labs/scriptc/pull/4382",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4382",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6220,
+      "repoStars": 6696,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-27T01:28:19Z"
+    },
+    {
+      "title": "Compile the export condition a project names for a package",
+      "url": "https://github.com/vercel-labs/scriptc/pull/4351",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4351",
+      "repo": "vercel-labs/scriptc",
+      "repoStars": 6696,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-11-26T21:04:03Z"
+    },
+    {
+      "title": "feat(agents): probe agents for readiness, sign-in and models",
+      "url": "https://github.com/Alexays/Lilo/pull/516",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/516",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T23:43:40Z"
+    },
+    {
+      "title": "feat(agents): support ACP URL elicitations",
+      "url": "https://github.com/Alexays/Lilo/pull/514",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/514",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T22:45:29Z"
+    },
+    {
+      "title": "feat(agent): stay open in the menu bar for agents when the last window closes",
+      "url": "https://github.com/Alexays/Lilo/pull/511",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/511",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T22:24:08Z"
+    },
+    {
+      "title": "feat(agent): hold App Nap off while an agent call runs",
+      "url": "https://github.com/Alexays/Lilo/pull/512",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/512",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T22:10:21Z"
+    },
+    {
+      "title": "feat(agent): hold windowless consent questions in a notification",
+      "url": "https://github.com/Alexays/Lilo/pull/510",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/510",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:55:06Z"
+    },
+    {
+      "title": "feat(conversations): open agent conversations as mini, dialog, split or tab surfaces",
+      "url": "https://github.com/Alexays/Lilo/pull/518",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/518",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:54:30Z"
+    },
+    {
+      "title": "feat(agents): queue prompts and agent switches in a conversation inbox",
+      "url": "https://github.com/Alexays/Lilo/pull/515",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/515",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:53:55Z"
+    },
+    {
+      "title": "feat(menus): copy links and open links in split view or Little window",
+      "url": "https://github.com/Alexays/Lilo/pull/517",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/517",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:36:06Z"
+    },
+    {
+      "title": "fix(agent): run the HTML5 drag session for a native drag",
+      "url": "https://github.com/Alexays/Lilo/pull/456",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/456",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:36:00Z"
+    },
+    {
+      "title": "fix(sidebar): let the pinned favorites strip show a glass or grain Space through",
+      "url": "https://github.com/Alexays/Lilo/pull/504",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/504",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:35:55Z"
+    },
+    {
+      "title": "docs(agents): publish the connect snippet of every harness on the docs site",
+      "url": "https://github.com/Alexays/Lilo/pull/505",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/505",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:08:34Z"
+    },
+    {
+      "title": "fix(build): disable hardened runtime for ad-hoc release builds",
+      "url": "https://github.com/Alexays/Lilo/pull/508",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/508",
+      "repo": "Alexays/Lilo",
+      "repoStars": 65,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-11-25T21:05:26Z"
+    },
+    {
+      "title": "fix(DateTime): avoid top-level liftThrowable so AOT compilers prune Intl",
+      "url": "https://github.com/Effect-TS/effect/pull/10906",
+      "apiUrl": "https://api.github.com/repos/Effect-TS/effect/pulls/10906",
+      "repo": "Effect-TS/effect",
+      "repoStars": 17778,
       "state": "merged",
       "credit": "co-authored",
-      "updatedAt": "2026-10-18T15:58:02Z"
-    },
-    {
-      "title": "Keep declared methods of generic class instances after a computed-key write",
-      "url": "https://github.com/vercel-labs/scriptc/pull/1215",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/pulls/1215",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6220,
-      "state": "merged",
-      "credit": "co-authored",
-      "updatedAt": "2026-10-18T06:00:17Z"
-    },
-    {
-      "title": "Resolve host names in net.connect",
-      "url": "https://github.com/vercel-labs/scriptc/pull/1224",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/pulls/1224",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6220,
-      "state": "merged",
-      "credit": "co-authored",
-      "updatedAt": "2026-10-17T22:17:14Z"
-    },
-    {
-      "title": "Expose Promise.prototype methods on promises in untyped bindings",
-      "url": "https://github.com/vercel-labs/scriptc/pull/1219",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/pulls/1219",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6220,
-      "state": "merged",
-      "credit": "co-authored",
-      "updatedAt": "2026-10-17T21:41:39Z"
-    },
-    {
-      "title": "Report program type errors instead of npm package refusals",
-      "url": "https://github.com/vercel-labs/scriptc/pull/1216",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/pulls/1216",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6220,
-      "state": "merged",
-      "credit": "co-authored",
-      "updatedAt": "2026-10-17T21:32:10Z"
-    },
-    {
-      "title": "Find methods of generic classes when a write can replace methods by name",
-      "url": "https://github.com/vercel-labs/scriptc/pull/1150",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/1150",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6220,
-      "state": "open",
-      "credit": "mentioned",
-      "updatedAt": "2026-10-16T16:57:17Z"
-    },
-    {
-      "title": "fix(spawn): keep posix_spawn fast path to silence libmalloc MSL warning",
-      "url": "https://github.com/tontinton/maki/pull/926",
-      "apiUrl": "https://api.github.com/repos/tontinton/maki/issues/926",
-      "repo": "tontinton/maki",
-      "repoStars": 1246,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-16T13:47:31Z"
-    },
-    {
-      "title": "fix(cache): use Number.isFinite for static compilation compatibility",
-      "url": "https://github.com/open-circle/valibot/pull/1708",
-      "apiUrl": "https://api.github.com/repos/open-circle/valibot/issues/1708",
-      "repo": "open-circle/valibot",
-      "repoStars": 9041,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-16T13:07:20Z"
-    },
-    {
-      "title": "fix(web): say the host is unreachable and reload when it answers, instead of \"Session restore failed\"",
-      "url": "https://github.com/stablyai/orca/pull/29460",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/pulls/29460",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "merged",
-      "credit": "mentioned",
-      "updatedAt": "2026-10-16T06:25:48Z"
-    },
-    {
-      "title": "feat(router): add app.fetch Web Standards surface, keep app.handler as thin Node wrapper",
-      "url": "https://github.com/sigilco/chttp/pull/56",
-      "apiUrl": "https://api.github.com/repos/sigilco/chttp/pulls/56",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6220,
-      "state": "merged",
-      "credit": "mentioned",
-      "updatedAt": "2026-10-15T22:32:37Z"
-    },
-    {
-      "title": "fix(orcad): show help before server startup",
-      "url": "https://github.com/stablyai/orca/pull/26855",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/26855",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "merged",
-      "credit": "co-authored",
-      "updatedAt": "2026-10-11T17:09:47Z"
-    },
-    {
-      "title": "fix(ui): keep scrollbar glyphs out of overlay copy",
-      "url": "https://github.com/tontinton/maki/pull/918",
-      "apiUrl": "https://api.github.com/repos/tontinton/maki/issues/918",
-      "repo": "tontinton/maki",
-      "repoStars": 1246,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-10T15:19:06Z"
-    },
-    {
-      "title": "fix(web): mount offline instead of no-save degraded mode when the paired host is unreachable at startup",
-      "url": "https://github.com/stablyai/orca/pull/26623",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/26623",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-08T17:59:38Z"
-    },
-    {
-      "title": "fix(web): answer the mobile API from host RPCs instead of stubs",
-      "url": "https://github.com/stablyai/orca/pull/26622",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/26622",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-08T16:55:36Z"
-    },
-    {
-      "title": "feat: headless pairing (mobile pairing over WebSocket RPC, server link/add CLI)",
-      "url": "https://github.com/stablyai/orca/pull/26245",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/26245",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-07T15:29:17Z"
-    },
-    {
-      "title": "fix(web): rebuild the runtime client once its status owner was disposed",
-      "url": "https://github.com/stablyai/orca/pull/26243",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/26243",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-07T15:24:51Z"
-    },
-    {
-      "title": "fix(watcher): survive async EPIPE on a dying IPC channel",
-      "url": "https://github.com/stablyai/orca/pull/26242",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/26242",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-07T15:21:26Z"
-    },
-    {
-      "title": "fix(serve): make terminal tab rename survive browser reload",
-      "url": "https://github.com/stablyai/orca/pull/19583",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/19583",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-07T11:09:36Z"
-    },
-    {
-      "title": "ci(test): retry flaky tests once and surface them in the job summary",
-      "url": "https://github.com/stablyai/orca/pull/19649",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/19649",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-07T10:55:28Z"
-    },
-    {
-      "title": "feat(web): multi-host runtime environments (list storage, explicit activation)",
-      "url": "https://github.com/stablyai/orca/pull/18847",
-      "apiUrl": "https://api.github.com/repos/stablyai/orca/issues/18847",
-      "repo": "stablyai/orca",
-      "repoStars": 96370,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-07T10:51:17Z"
-    },
-    {
-      "title": "Wire approval-review-benchmark tests into the test step",
-      "url": "https://github.com/vercel-labs/fx/pull/550",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/fx/issues/550",
-      "repo": "vercel-labs/fx",
-      "repoStars": 3471,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-07T09:04:38Z"
-    },
-    {
-      "title": "Add anthropic-messages protocol for configured providers",
-      "url": "https://github.com/vercel-labs/fx/pull/1176",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/fx/issues/1176",
-      "repo": "vercel-labs/fx",
-      "repoStars": 3471,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-06T21:56:21Z"
-    },
-    {
-      "title": "Report catalog-gated reasoning effort drops instead of discarding silently",
-      "url": "https://github.com/vercel-labs/fx/pull/370",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/fx/issues/370",
-      "repo": "vercel-labs/fx",
-      "repoStars": 3471,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-10-06T20:14:32Z"
-    },
-    {
-      "title": "build: use rustls instead of OpenSSL for HTTPS",
-      "url": "https://github.com/tontinton/maki/pull/1161",
-      "apiUrl": "https://api.github.com/repos/tontinton/maki/pulls/1161",
-      "repo": "tontinton/maki",
-      "repoStars": 1246,
-      "state": "merged",
-      "credit": "mentioned",
-      "updatedAt": "2026-10-05T15:38:10Z"
-    },
-    {
-      "title": "llama, server: add /v1/systemone API (models: laya, julia-1, lev, openjev, kev)",
-      "url": "https://github.com/ggml-org/llama.cpp/pull/29818",
-      "apiUrl": "https://api.github.com/repos/ggml-org/llama.cpp/issues/29818",
-      "repo": "ggml-org/llama.cpp",
-      "repoStars": 131608,
-      "state": "merged",
-      "credit": "mentioned",
-      "updatedAt": "2026-10-03T10:50:57Z"
-    },
-    {
-      "title": "feat(config): make the auto-summarize thresholds configurable",
-      "url": "https://github.com/charmbracelet/crush/pull/3666",
-      "apiUrl": "https://api.github.com/repos/charmbracelet/crush/issues/3666",
-      "repo": "charmbracelet/crush",
-      "repoStars": 28692,
-      "state": "open",
-      "credit": "mentioned",
-      "updatedAt": "2026-10-01T10:21:10Z"
-    },
-    {
-      "title": "feat(mcp): `ca_file` option for HTTP servers behind a private CA",
-      "url": "https://github.com/tontinton/maki/pull/1095",
-      "apiUrl": "https://api.github.com/repos/tontinton/maki/pulls/1095",
-      "repo": "tontinton/maki",
-      "repoStars": 1246,
-      "state": "merged",
-      "credit": "mentioned",
-      "updatedAt": "2026-09-26T21:12:48Z"
-    },
-    {
-      "title": "Add JSON language listings and translation readiness checks",
-      "url": "https://github.com/hotchpotch/trn/pull/3",
-      "apiUrl": "https://api.github.com/repos/hotchpotch/trn/pulls/3",
-      "repo": "hotchpotch/trn",
-      "repoStars": 10,
-      "state": "merged",
-      "credit": "mentioned",
-      "updatedAt": "2026-09-17T00:07:52Z"
-    },
-    {
-      "title": "Add mise installation method for mmdr",
-      "url": "https://github.com/1jehuang/mermaid-rs-renderer/pull/149",
-      "apiUrl": "https://api.github.com/repos/1jehuang/mermaid-rs-renderer/issues/149",
-      "repo": "1jehuang/mermaid-rs-renderer",
-      "repoStars": 1775,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-09-14T15:16:44Z"
+      "updatedAt": "2026-11-25T00:54:35Z"
     }
   ]
 }

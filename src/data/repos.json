@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-03T20:57:01.454Z",
+  "generatedAt": "2026-11-30T06:25:39.615Z",
   "repos": [
     {
       "id": "espetro/_ros-nodes",
@@ -100,6 +100,35 @@
       "fork": false
     },
     {
+      "id": "espetro/atento",
+      "description": "Stay up-to-date with the content you read, and only keep what gives value. A lightweight, minimal alternative to mymind and karakeep",
+      "url": "https://github.com/espetro/atento",
+      "homepage": "https://github.com/espetro/atento",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "topics": [
+        "ai-agents",
+        "bookmarks",
+        "cli",
+        "desktop-app",
+        "electrobun",
+        "knowledge-management",
+        "link-triage",
+        "local-first",
+        "mcp",
+        "model-context-protocol",
+        "read-later",
+        "sqlite",
+        "svelte",
+        "typescript"
+      ],
+      "createdAt": "2026-11-10T07:36:23Z",
+      "pushedAt": "2026-11-13T07:47:28Z",
+      "archived": false,
+      "fork": false
+    },
+    {
       "id": "espetro/bezel",
       "description": "Open-source, privacy-first take on AI streamed ASR assistant",
       "url": "https://github.com/espetro/bezel",
@@ -112,6 +141,20 @@
       "pushedAt": "2026-02-25T10:07:03Z",
       "archived": false,
       "fork": true
+    },
+    {
+      "id": "espetro/bidding-wizards",
+      "description": "",
+      "url": "https://github.com/espetro/bidding-wizards",
+      "homepage": "https://bidding-wizards.vercel.app",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "",
+      "topics": [],
+      "createdAt": "2026-11-13T01:13:40Z",
+      "pushedAt": "2026-11-13T03:01:18Z",
+      "archived": false,
+      "fork": false
     },
     {
       "id": "espetro/BrowserOS",
@@ -132,7 +175,7 @@
       "description": "AI-powered design tool. Describe any design and get polished HTML/CSS variations with real images",
       "url": "https://github.com/espetro/calca",
       "homepage": "https://calca.illo.fyi",
-      "stars": 3,
+      "stars": 4,
       "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [
@@ -146,21 +189,21 @@
         "website-builder"
       ],
       "createdAt": "2026-03-20T09:57:58Z",
-      "pushedAt": "2026-09-30T09:12:25Z",
+      "pushedAt": "2026-10-24T10:21:20Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
-        "tag": "v0.6.1",
-        "url": "https://github.com/espetro/calca/releases/tag/v0.6.1",
-        "publishedAt": "2026-05-08T09:13:28Z"
+        "tag": "v0.9.3",
+        "url": "https://github.com/espetro/calca/releases/tag/v0.9.3",
+        "publishedAt": "2026-10-23T23:24:57Z"
       }
     },
     {
       "id": "espetro/cauce",
       "description": "Local web-search proxy and cache for AI agents. Exa-compatible HTTP API + MCP, under 30MB RSS.",
       "url": "https://github.com/espetro/cauce",
-      "homepage": "",
-      "stars": 1,
+      "homepage": "https://cauce.fyi",
+      "stars": 6,
       "language": "Rust",
       "license": "NOASSERTION",
       "topics": [
@@ -179,13 +222,13 @@
         "web-search"
       ],
       "createdAt": "2026-09-14T16:15:24Z",
-      "pushedAt": "2026-09-29T10:08:12Z",
+      "pushedAt": "2026-11-05T22:29:53Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
-        "tag": "v0.7.0",
-        "url": "https://github.com/espetro/cauce/releases/tag/v0.7.0",
-        "publishedAt": "2026-09-27T12:52:18Z"
+        "tag": "v0.9.2",
+        "url": "https://github.com/espetro/cauce/releases/tag/v0.9.2",
+        "publishedAt": "2026-11-05T19:23:59Z"
       }
     },
     {
@@ -217,6 +260,20 @@
       "fork": true
     },
     {
+      "id": "espetro/commander.js",
+      "description": "node.js command-line interfaces made easy",
+      "url": "https://github.com/espetro/commander.js",
+      "homepage": "",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-08T09:30:28Z",
+      "pushedAt": "2026-11-08T09:50:52Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/compilers",
       "description": "The small backpack where I fit all my compilers",
       "url": "https://github.com/espetro/compilers",
@@ -231,6 +288,35 @@
       "fork": false
     },
     {
+      "id": "espetro/coordinate",
+      "description": "Durable per-device job queue for agents and scripts. One SQLite row, one static binary: caps, priorities, park/wake, retries, event stream. macOS, Linux, Windows.",
+      "url": "https://github.com/espetro/coordinate",
+      "homepage": "coordinated.pages.dev",
+      "stars": 1,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "topics": [
+        "agent-orchestration",
+        "ai-agents",
+        "cli",
+        "devtools",
+        "durable-execution",
+        "job-queue",
+        "job-scheduler",
+        "local-first",
+        "process-manager",
+        "single-binary",
+        "sqlite",
+        "task-queue",
+        "typescript",
+        "workflow-automation"
+      ],
+      "createdAt": "2026-11-23T17:59:51Z",
+      "pushedAt": "2026-11-27T05:44:37Z",
+      "archived": false,
+      "fork": false
+    },
+    {
       "id": "espetro/danzabilidad",
       "description": "Un proyecto en Shiny para demostrar que \"Ocho Líneas\" realmente sí es bailable",
       "url": "https://github.com/espetro/danzabilidad",
@@ -238,11 +324,30 @@
       "stars": 1,
       "language": "R",
       "license": "MIT",
-      "topics": ["r-language", "shiny-apps", "shiny-r", "spotify"],
+      "topics": [
+        "r-language",
+        "shiny-apps",
+        "shiny-r",
+        "spotify"
+      ],
       "createdAt": "2018-10-20T15:53:37Z",
       "pushedAt": "2019-11-10T20:57:32Z",
       "archived": false,
       "fork": false
+    },
+    {
+      "id": "espetro/Dayflow",
+      "description": "The automatic work journal/time tracker. Privately turns your screen into a timeline of what you actually accomplished. Open-source and local-first.",
+      "url": "https://github.com/espetro/Dayflow",
+      "homepage": "https://www.dayflow.so/",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-19T01:55:27Z",
+      "pushedAt": "2026-11-18T09:10:43Z",
+      "archived": false,
+      "fork": true
     },
     {
       "id": "espetro/dinov2.cpp",
@@ -299,14 +404,42 @@
         "webrtc"
       ],
       "createdAt": "2026-09-03T12:19:01Z",
-      "pushedAt": "2026-09-28T14:27:03Z",
+      "pushedAt": "2026-11-29T00:48:32Z",
       "archived": false,
-      "fork": true,
+      "fork": false,
       "latestRelease": {
-        "tag": "v2026.36.0",
-        "url": "https://github.com/espetro/dits/releases/tag/v2026.36.0",
-        "publishedAt": "2026-09-04T15:03:41Z"
+        "tag": "v2026.43.0",
+        "url": "https://github.com/espetro/dits/releases/tag/v2026.43.0",
+        "publishedAt": "2026-10-12T18:29:56Z"
       }
+    },
+    {
+      "id": "espetro/doop",
+      "description": "The open-source alternative to Paper.design. A multiplayer design canvas where humans and AI agents design together, live. MCP built in.",
+      "url": "https://github.com/espetro/doop",
+      "homepage": "https://doop.design",
+      "stars": 0,
+      "language": "",
+      "license": "AGPL-3.0",
+      "topics": [],
+      "createdAt": "2026-11-29T10:19:25Z",
+      "pushedAt": "2026-11-30T06:17:48Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "espetro/effect",
+      "description": "Build production-ready applications in TypeScript",
+      "url": "https://github.com/espetro/effect",
+      "homepage": "https://effect.website",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-24T19:16:06Z",
+      "pushedAt": "2026-11-24T09:12:57Z",
+      "archived": false,
+      "fork": true
     },
     {
       "id": "espetro/espetro",
@@ -314,11 +447,11 @@
       "url": "https://github.com/espetro/espetro",
       "homepage": "",
       "stars": 0,
-      "language": "",
+      "language": "HTML",
       "license": "",
       "topics": [],
       "createdAt": "2021-06-06T18:22:15Z",
-      "pushedAt": "2026-06-14T16:39:13Z",
+      "pushedAt": "2026-11-23T19:22:27Z",
       "archived": false,
       "fork": false
     },
@@ -329,10 +462,12 @@
       "homepage": "https://illo.fyi",
       "stars": 0,
       "language": "Astro",
-      "license": "MIT",
-      "topics": ["portfolio"],
+      "license": "NOASSERTION",
+      "topics": [
+        "portfolio"
+      ],
       "createdAt": "2026-01-15T21:19:17Z",
-      "pushedAt": "2026-10-03T19:08:06Z",
+      "pushedAt": "2026-11-30T06:24:17Z",
       "archived": false,
       "fork": false
     },
@@ -365,6 +500,20 @@
       "fork": true
     },
     {
+      "id": "espetro/freebuff",
+      "description": "The free coding agent",
+      "url": "https://github.com/espetro/freebuff",
+      "homepage": "https://freebuff.com",
+      "stars": 0,
+      "language": "",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-11-02T03:59:50Z",
+      "pushedAt": "2026-11-23T19:59:30Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/fx",
       "description": "Unix like coding agent",
       "url": "https://github.com/espetro/fx",
@@ -374,7 +523,7 @@
       "license": "Apache-2.0",
       "topics": [],
       "createdAt": "2026-08-23T09:40:10Z",
-      "pushedAt": "2026-08-31T22:33:55Z",
+      "pushedAt": "2026-10-06T21:02:01Z",
       "archived": false,
       "fork": true
     },
@@ -407,6 +556,34 @@
       "fork": true
     },
     {
+      "id": "espetro/gpuix",
+      "description": "Node.js & Bun bindings for Zed’s GPUI. Build memory efficient native apps with React or Solid.js",
+      "url": "https://github.com/espetro/gpuix",
+      "homepage": "https://gpuix.dev",
+      "stars": 0,
+      "language": "",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-11-25T19:58:36Z",
+      "pushedAt": "2026-11-29T10:28:35Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "espetro/grida",
+      "description": "Grida — Open Canvas",
+      "url": "https://github.com/espetro/grida",
+      "homepage": "https://grida.co",
+      "stars": 0,
+      "language": "",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-11-29T10:19:44Z",
+      "pushedAt": "2026-11-30T02:10:05Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/hackbarna-project",
       "description": "Our take on the Hackbarna 2025 Hackathon for building AI-first software products that scale",
       "url": "https://github.com/espetro/hackbarna-project",
@@ -414,7 +591,9 @@
       "stars": 1,
       "language": "TypeScript",
       "license": "",
-      "topics": ["hackathon"],
+      "topics": [
+        "hackathon"
+      ],
       "createdAt": "2025-10-11T10:45:38Z",
       "pushedAt": "2026-01-15T21:42:36Z",
       "archived": false,
@@ -431,6 +610,20 @@
       "topics": [],
       "createdAt": "2020-04-08T12:23:05Z",
       "pushedAt": "2020-04-08T19:30:20Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "espetro/Handy",
+      "description": "A free, open source, and extensible speech-to-text application that works completely offline.",
+      "url": "https://github.com/espetro/Handy",
+      "homepage": "https://handy.computer",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-10-05T22:07:35Z",
+      "pushedAt": "2026-10-06T06:13:53Z",
       "archived": false,
       "fork": true
     },
@@ -503,8 +696,8 @@
       "license": "",
       "topics": [],
       "createdAt": "2026-09-25T16:16:34Z",
-      "pushedAt": "2026-09-25T23:08:30Z",
-      "archived": false,
+      "pushedAt": "2026-10-05T09:33:24Z",
+      "archived": true,
       "fork": false
     },
     {
@@ -528,10 +721,10 @@
       "homepage": "",
       "stars": 0,
       "language": "TypeScript",
-      "license": "NOASSERTION",
+      "license": "",
       "topics": [],
       "createdAt": "2026-05-15T10:48:10Z",
-      "pushedAt": "2026-09-24T22:32:01Z",
+      "pushedAt": "2026-11-29T09:37:08Z",
       "archived": false,
       "fork": false
     },
@@ -548,6 +741,20 @@
       "pushedAt": "2020-07-16T11:15:08Z",
       "archived": false,
       "fork": false
+    },
+    {
+      "id": "espetro/Lilo",
+      "description": "A Mac browser on WebKit, not another Chromium, that still runs Chrome extensions. Arc-style Spaces, terminal tabs, and a built-in MCP server so your AI agents browse beside you. MIT, no account.",
+      "url": "https://github.com/espetro/Lilo",
+      "homepage": "https://getlilo.app",
+      "stars": 0,
+      "language": "Swift",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-18T02:11:43Z",
+      "pushedAt": "2026-11-30T06:21:27Z",
+      "archived": false,
+      "fork": true
     },
     {
       "id": "espetro/LiveTranscriber",
@@ -568,7 +775,7 @@
       "description": "LLM & Kev inference in C/C++",
       "url": "https://github.com/espetro/llama.cpp",
       "homepage": "https://espetro.github.io/llama.cpp/",
-      "stars": 3,
+      "stars": 5,
       "language": "C++",
       "license": "MIT",
       "topics": [],
@@ -583,6 +790,34 @@
       }
     },
     {
+      "id": "espetro/luma-ui",
+      "description": "Luma clone in React Native + Expo: an interactive, high-fidelity recreation of the events feed and create flow, with a live web demo.",
+      "url": "https://github.com/espetro/luma-ui",
+      "homepage": "https://migrant620.github.io/luma/",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-29T01:28:18Z",
+      "pushedAt": "2026-11-06T04:32:34Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "espetro/mailcheap",
+      "description": "Newsletters where you pay for the emails you send, not for dormant subscribers, at a fraction of the price of beehiiv and the like. Open source: self-host it, or use mailcheap.ai.",
+      "url": "https://github.com/espetro/mailcheap",
+      "homepage": "https://mailcheap.ai",
+      "stars": 0,
+      "language": "JavaScript",
+      "license": "AGPL-3.0",
+      "topics": [],
+      "createdAt": "2026-10-16T11:27:18Z",
+      "pushedAt": "2026-10-16T19:16:29Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/maki",
       "description": "An efficient AI coding agent extendable by neovim-like Lua plugins",
       "url": "https://github.com/espetro/maki",
@@ -592,7 +827,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-08-27T14:39:15Z",
-      "pushedAt": "2026-09-04T14:53:33Z",
+      "pushedAt": "2026-11-06T18:04:24Z",
       "archived": false,
       "fork": true
     },
@@ -642,7 +877,11 @@
       "stars": 1,
       "language": "TypeScript",
       "license": "",
-      "topics": ["ai", "creative", "portfolio"],
+      "topics": [
+        "ai",
+        "creative",
+        "portfolio"
+      ],
       "createdAt": "2025-06-25T12:19:46Z",
       "pushedAt": "2026-01-15T23:20:40Z",
       "archived": false,
@@ -714,7 +953,7 @@
       "license": "",
       "topics": [],
       "createdAt": "2026-09-13T19:29:00Z",
-      "pushedAt": "2026-09-13T21:32:42Z",
+      "pushedAt": "2026-10-21T11:32:10Z",
       "archived": false,
       "fork": false
     },
@@ -723,7 +962,7 @@
       "description": "Noema iOS app source files",
       "url": "https://github.com/espetro/noema-ios",
       "homepage": "https://noemaai.com",
-      "stars": 2,
+      "stars": 4,
       "language": "",
       "license": "MIT",
       "topics": [],
@@ -731,6 +970,20 @@
       "pushedAt": "2025-09-19T13:10:53Z",
       "archived": false,
       "fork": false
+    },
+    {
+      "id": "espetro/nostream",
+      "description": "A Nostr Relay written in TypeScript",
+      "url": "https://github.com/espetro/nostream",
+      "homepage": "",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-10-07T21:55:22Z",
+      "pushedAt": "2026-10-18T20:28:47Z",
+      "archived": false,
+      "fork": true
     },
     {
       "id": "espetro/notchprompt",
@@ -747,6 +1000,20 @@
       "fork": true
     },
     {
+      "id": "espetro/npkill",
+      "description": "Easily find and remove old and heavy node_modules 📦, artifacts, caches and dev leftovers 🧹",
+      "url": "https://github.com/espetro/npkill",
+      "homepage": "https://npkill.js.org",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-25T21:14:44Z",
+      "pushedAt": "2026-11-29T02:42:14Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/orca",
       "description": "Orca is the ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription. Available on desktop, mobile and VPS.",
       "url": "https://github.com/espetro/orca",
@@ -756,7 +1023,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-08-28T14:03:17Z",
-      "pushedAt": "2026-09-14T18:16:20Z",
+      "pushedAt": "2026-11-30T06:23:12Z",
       "archived": false,
       "fork": true
     },
@@ -842,6 +1109,34 @@
       "fork": false
     },
     {
+      "id": "espetro/pyscriptc",
+      "description": "Compile annotated Python to native binaries. Typed subset, opt-in CPython fallback.",
+      "url": "https://github.com/espetro/pyscriptc",
+      "homepage": "pyscriptc.pages.dev",
+      "stars": 0,
+      "language": "",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-11-26T05:00:21Z",
+      "pushedAt": "2026-11-26T05:10:44Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "espetro/readinglist",
+      "description": "",
+      "url": "https://github.com/espetro/readinglist",
+      "homepage": "https://marc.io/readinglist",
+      "stars": 0,
+      "language": "Swift",
+      "license": "NOASSERTION",
+      "topics": [],
+      "createdAt": "2026-10-17T15:04:58Z",
+      "pushedAt": "2026-10-17T18:19:02Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/refined",
       "description": "Near-zero-overhead refinement types for Python",
       "url": "https://github.com/espetro/refined",
@@ -890,6 +1185,20 @@
       "fork": true
     },
     {
+      "id": "espetro/scriptc",
+      "description": "TypeScript-to-Native Compiler",
+      "url": "https://github.com/espetro/scriptc",
+      "homepage": "https://scriptc.dev",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-10-13T21:38:03Z",
+      "pushedAt": "2026-11-30T02:15:48Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/seamlessux",
       "description": "Your users are already telling you what is broken. Seamless UX helps you understand it. ",
       "url": "https://github.com/espetro/seamlessux",
@@ -902,6 +1211,20 @@
       "pushedAt": "2026-09-20T14:21:54Z",
       "archived": false,
       "fork": true
+    },
+    {
+      "id": "espetro/sfx",
+      "description": "Simple fx",
+      "url": "https://github.com/espetro/sfx",
+      "homepage": "",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-10-19T14:32:21Z",
+      "pushedAt": "2026-10-19T15:59:05Z",
+      "archived": false,
+      "fork": false
     },
     {
       "id": "espetro/SimpleHTR",
@@ -918,6 +1241,20 @@
       "fork": true
     },
     {
+      "id": "espetro/SmarterSubagents",
+      "description": "",
+      "url": "https://github.com/espetro/SmarterSubagents",
+      "homepage": "https://neo-smarter-subagent.vercel.app",
+      "stars": 0,
+      "language": "",
+      "license": "",
+      "topics": [],
+      "createdAt": "2026-11-01T00:43:11Z",
+      "pushedAt": "2026-10-31T23:49:32Z",
+      "archived": false,
+      "fork": false
+    },
+    {
       "id": "espetro/sparkler",
       "description": "An UI to Apache Spark",
       "url": "https://github.com/espetro/sparkler",
@@ -925,7 +1262,11 @@
       "stars": 0,
       "language": "Java",
       "license": "Apache-2.0",
-      "topics": ["apache-spark", "cross-platform", "easy-to-use"],
+      "topics": [
+        "apache-spark",
+        "cross-platform",
+        "easy-to-use"
+      ],
       "createdAt": "2018-06-30T14:58:02Z",
       "pushedAt": "2018-06-30T17:38:58Z",
       "archived": false,
@@ -955,14 +1296,28 @@
       "license": "AGPL-3.0",
       "topics": [],
       "createdAt": "2026-03-11T13:43:28Z",
-      "pushedAt": "2026-10-03T20:53:57Z",
+      "pushedAt": "2026-11-10T05:17:24Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
-        "tag": "v0.9.0",
-        "url": "https://github.com/espetro/stash/releases/tag/v0.9.0",
-        "publishedAt": "2026-08-23T14:27:27Z"
+        "tag": "v0.10.5",
+        "url": "https://github.com/espetro/stash/releases/tag/v0.10.5",
+        "publishedAt": "2026-10-07T16:39:37Z"
       }
+    },
+    {
+      "id": "espetro/t3code",
+      "description": "",
+      "url": "https://github.com/espetro/t3code",
+      "homepage": "https://t3.codes",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-03T06:35:17Z",
+      "pushedAt": "2026-11-30T02:16:29Z",
+      "archived": false,
+      "fork": true
     },
     {
       "id": "espetro/tauri-pilot",
@@ -1021,6 +1376,20 @@
       "fork": true
     },
     {
+      "id": "espetro/valibot",
+      "description": "The modular and type safe schema library for validating structural data 🤖",
+      "url": "https://github.com/espetro/valibot",
+      "homepage": "https://valibot.dev",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-10-15T20:48:59Z",
+      "pushedAt": "2026-11-04T05:26:38Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/vibeapp-development",
       "description": "",
       "url": "https://github.com/espetro/vibeapp-development",
@@ -1044,7 +1413,7 @@
       "license": "AGPL-3.0",
       "topics": [],
       "createdAt": "2026-06-05T17:34:39Z",
-      "pushedAt": "2026-06-08T15:01:01Z",
+      "pushedAt": "2026-11-26T23:21:57Z",
       "archived": false,
       "fork": false
     },
@@ -1087,11 +1456,25 @@
       }
     },
     {
+      "id": "espetro/zed",
+      "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
+      "url": "https://github.com/espetro/zed",
+      "homepage": "https://zed.dev",
+      "stars": 0,
+      "language": "",
+      "license": "NOASSERTION",
+      "topics": [],
+      "createdAt": "2026-11-26T20:25:36Z",
+      "pushedAt": "2026-11-26T20:39:07Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "sigilco/agentplugins",
       "description": "Write AI agent plugins once, ship to multiple agents (Claude Code, OpenCode, Pi, and more). One manifest, any adapters.",
       "url": "https://github.com/sigilco/agentplugins",
       "homepage": "https://agentplugins.pages.dev/",
-      "stars": 10,
+      "stars": 11,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "topics": [
@@ -1105,9 +1488,14 @@
         "plugins"
       ],
       "createdAt": "2026-06-05T17:36:52Z",
-      "pushedAt": "2026-07-02T08:41:14Z",
+      "pushedAt": "2026-10-08T12:22:54Z",
       "archived": false,
-      "fork": false
+      "fork": false,
+      "latestRelease": {
+        "tag": "v0.6.1",
+        "url": "https://github.com/sigilco/agentplugins/releases/tag/v0.6.1",
+        "publishedAt": "2026-06-30T14:12:56Z"
+      }
     },
     {
       "id": "sigilco/agentplugins-autoresearch",
@@ -1208,6 +1596,50 @@
       "fork": false
     },
     {
+      "id": "sigilco/chttp",
+      "description": "Minimal HTTP library for blazing-fast performance and type-safety",
+      "url": "https://github.com/sigilco/chttp",
+      "homepage": "https://chttpjs.pages.dev/",
+      "stars": 1,
+      "language": "C",
+      "license": "Apache-2.0",
+      "topics": [
+        "scriptc"
+      ],
+      "createdAt": "2026-10-11T11:27:19Z",
+      "pushedAt": "2026-11-11T17:59:50Z",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "id": "sigilco/cutils",
+      "description": "TypeScript utilities with blazing-fast performance",
+      "url": "https://github.com/sigilco/cutils",
+      "homepage": "https://cutilsjs.pages.dev",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-10-15T17:52:47Z",
+      "pushedAt": "2026-11-23T22:12:10Z",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "id": "sigilco/find-my-way",
+      "description": "A crazy fast HTTP router",
+      "url": "https://github.com/sigilco/find-my-way",
+      "homepage": "",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-10-11T11:00:16Z",
+      "pushedAt": "2026-10-11T11:55:18Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "sigilco/homebrew-tap-agentplugins",
       "description": "Homebrew tap for AgentPlugins",
       "url": "https://github.com/sigilco/homebrew-tap-agentplugins",
@@ -1231,7 +1663,7 @@
       "license": "",
       "topics": [],
       "createdAt": "2026-06-23T21:25:56Z",
-      "pushedAt": "2026-09-30T06:39:47Z",
+      "pushedAt": "2026-10-03T21:16:49Z",
       "archived": false,
       "fork": false
     },
@@ -1239,27 +1671,69 @@
       "id": "sigilco/intl-ai",
       "description": "AI-powered i18n translation plugin for all bundlers",
       "url": "https://github.com/sigilco/intl-ai",
-      "homepage": "https://intl-ai.illo.fyi",
+      "homepage": "https://intl-ai.pages.dev/",
       "stars": 1,
       "language": "Rust",
       "license": "NOASSERTION",
       "topics": [],
       "createdAt": "2026-03-16T15:52:09Z",
-      "pushedAt": "2026-10-03T20:47:50Z",
+      "pushedAt": "2026-11-10T03:39:57Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
-        "tag": "v0.6.0",
-        "url": "https://github.com/sigilco/intl-ai/releases/tag/v0.6.0",
-        "publishedAt": "2026-09-30T06:38:49Z"
+        "tag": "v0.7.0",
+        "url": "https://github.com/sigilco/intl-ai/releases/tag/v0.7.0",
+        "publishedAt": "2026-10-03T21:15:55Z"
       }
+    },
+    {
+      "id": "sigilco/karro",
+      "description": "",
+      "url": "https://github.com/sigilco/karro",
+      "homepage": "",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "",
+      "topics": [],
+      "createdAt": "2026-10-08T13:02:35Z",
+      "pushedAt": "2026-10-08T23:11:25Z",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "id": "sigilco/pyrefly",
+      "description": "A fast type checker and language server for Python",
+      "url": "https://github.com/sigilco/pyrefly",
+      "homepage": "http://pyrefly.org/",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-02T07:14:06Z",
+      "pushedAt": "2026-11-02T09:47:49Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "sigilco/pyright",
+      "description": "Static Type Checker for Python",
+      "url": "https://github.com/sigilco/pyright",
+      "homepage": "",
+      "stars": 0,
+      "language": "",
+      "license": "NOASSERTION",
+      "topics": [],
+      "createdAt": "2026-10-18T08:24:16Z",
+      "pushedAt": "2026-10-19T08:53:04Z",
+      "archived": false,
+      "fork": true
     },
     {
       "id": "sigilco/pyscriptc",
       "description": "Compile annotated Python to native binaries. Typed subset, opt-in CPython fallback.",
       "url": "https://github.com/sigilco/pyscriptc",
       "homepage": "pyscriptc.pages.dev",
-      "stars": 7,
+      "stars": 25,
       "language": "Python",
       "license": "Apache-2.0",
       "topics": [
@@ -1273,14 +1747,70 @@
         "zig"
       ],
       "createdAt": "2026-10-14T16:57:06Z",
-      "pushedAt": "2026-11-05T21:49:22Z",
+      "pushedAt": "2026-11-30T06:24:45Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
-        "tag": "v0.7.0",
-        "url": "https://github.com/sigilco/pyscriptc/releases/tag/v0.7.0",
-        "publishedAt": "2026-10-27T19:32:29Z"
+        "tag": "v0.10.0",
+        "url": "https://github.com/sigilco/pyscriptc/releases/tag/v0.10.0",
+        "publishedAt": "2026-11-17T05:48:10Z"
       }
+    },
+    {
+      "id": "sigilco/rou3",
+      "description": "🌳 Lightweight and fast rou(ter) for JavaScript",
+      "url": "https://github.com/sigilco/rou3",
+      "homepage": "",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-10-12T19:55:00Z",
+      "pushedAt": "2026-10-12T20:02:40Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "sigilco/tarima",
+      "description": "Events app",
+      "url": "https://github.com/sigilco/tarima",
+      "homepage": "tarima.illo.fyi",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "",
+      "topics": [],
+      "createdAt": "2026-10-04T18:29:31Z",
+      "pushedAt": "2026-11-06T12:21:34Z",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "id": "sigilco/unplugin-scriptc",
+      "description": "Bring the TypeScript-to-Native Compiler to your build pipeline",
+      "url": "https://github.com/sigilco/unplugin-scriptc",
+      "homepage": "https://unplugin-scriptc.pages.dev/",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-10-13T11:15:02Z",
+      "pushedAt": "2026-10-18T17:58:49Z",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "id": "sigilco/vite",
+      "description": "Next generation frontend tooling. It's fast!",
+      "url": "https://github.com/sigilco/vite",
+      "homepage": "http://vite.dev",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-10-08T22:26:49Z",
+      "pushedAt": "2026-10-08T22:27:24Z",
+      "archived": false,
+      "fork": true
     }
   ]
 }
