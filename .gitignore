@@ -31,3 +31,8 @@ pnpm-debug.log*
 
 # git worktrees
 .worktrees/
+
+# tweet drafts are local-only (never committed)
+content/tweets/drafts/
+content/tweets/threads/
+
