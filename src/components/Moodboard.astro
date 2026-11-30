@@ -1,0 +1,499 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { createLogItems } from "@lib/log";
+import { sortWorks } from "@lib/works";
+
+interface Props {
+  works: CollectionEntry<"works">[];
+  posts: CollectionEntry<"posts">[];
+  notes: CollectionEntry<"notes">[];
+}
+
+const { works, posts, notes } = Astro.props;
+
+// Board categories: the two visible "what I do" buckets, per the brief.
+// OSS and own projects all live under "Project"; posts and notes under "Log".
+type BoardItem = {
+  id: string;
+  kind: "Project" | "Log";
+  name: string;
+  summary: string;
+  href: string;
+  repo?: string;
+  tag?: string;
+  featured: boolean;
+  seeded: string;
+};
+
+const projectItems: BoardItem[] = sortWorks(
+  works.filter((work) => !work.data.draft),
+).map((work) => ({
+  id: work.id,
+  kind: "Project" as const,
+  name: work.data.name,
+  summary: work.data.summary,
+  href: `/projects/${work.id}/`,
+  repo: work.data.repo?.id,
+  tag: work.data.labels.surface,
+  featured: Boolean(work.data.highlight),
+  seeded: `${work.data.since ?? "2000-01-01"} ${work.id}`,
+}));
+
+const logItems: BoardItem[] = createLogItems(posts, notes, works)
+  .filter((item) => Boolean(item.title))
+  .slice(0, 24)
+  .map((item) => ({
+    id: item.id,
+    kind: "Log" as const,
+    name: item.title,
+    summary: item.description ?? "",
+    href: item.href ?? "/log/",
+    tag: item.kind,
+    featured: item.featured,
+    seeded: `${item.date.toISOString()} ${item.id}`,
+  }));
+
+// Build-time seeded shuffle (mulberry32 on the id + date hash): different on
+// every deploy, stable within a build. Priority stays OSS → project → log by
+// weighting the featured/pinned cards toward the front of the deck.
+const seededRandom = (seedText: string) => {
+  let h = 1779033703;
+  for (let i = 0; i < seedText.length; i += 1) {
+    h = Math.imul(h ^ seedText.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return () => {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+};
+
+const shuffleSeeded = <T,>(items: T[], seedText: string) => {
+  const rand = seededRandom(seedText);
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+
+const deckSeed = new Date().toISOString().slice(0, 10);
+
+// Featured cards first-ish, then a seeded shuffle inside each band so OSS and
+// highlighted work tends to surface before log entries without a fixed order.
+const deck = [
+  ...shuffleSeeded(
+    [...projectItems].sort((a, b) => Number(b.featured) - Number(a.featured)),
+    `proj-${deckSeed}`,
+  ),
+  ...shuffleSeeded(logItems, `log-${deckSeed}`),
+];
+---
+
+<div class="board" id="board" data-deck={JSON.stringify(deck)}>
+  {
+    deck.map((item, index) => (
+      <a
+        class={`board-card k-${item.kind.toLowerCase()}${item.featured ? " is-featured" : ""}`}
+        href={item.href}
+        data-board-item
+        data-index={index}
+        data-kind={item.kind}
+        data-name={item.name}
+        data-summary={item.summary}
+        data-repo={item.repo ?? ""}
+        data-tag={item.tag ?? ""}
+        data-href={item.href}
+      >
+        <span class="board-card-tag">{item.kind}</span>
+        <span class="board-card-name">{item.name}</span>
+        {item.summary && (
+          <span class="board-card-summary">{item.summary}</span>
+        )}
+        <span class="board-card-meta">
+          {item.repo && <span>{item.repo}</span>}
+          {item.tag && <span>{item.tag}</span>}
+        </span>
+      </a>
+    ))
+  }
+  <p class="board-empty" data-board-empty hidden>
+    Nothing matches that filter.
+  </p>
+</div>
+
+<div class="board-info" id="board-info" hidden aria-live="polite">
+  <div class="board-info-head">
+    <span class="board-info-tag" data-info="kind"></span>
+    <button
+      class="board-info-close"
+      type="button"
+      data-board-info-close
+      aria-label="Close info card">×</button
+    >
+  </div>
+  <a class="board-info-name" data-info="name" href="#"></a>
+  <p class="board-info-summary" data-info="summary"></p>
+  <div class="board-info-links">
+    <a data-info="href" href="#">Open →</a>
+    <a data-info="repo" data-repo-link href="#">GitHub ↗</a>
+  </div>
+  <div class="board-info-nav">
+    <button type="button" data-board-prev aria-label="Previous card">←</button>
+    <span class="board-info-count" data-info="count"></span>
+    <button type="button" data-board-next aria-label="Next card">→</button>
+  </div>
+</div>
+
+<script>
+  const board = document.getElementById("board");
+  const info = document.getElementById("board-info");
+
+  if (board && info) {
+    const cards = (): HTMLElement[] =>
+      [
+        ...board.querySelectorAll<HTMLElement>("[data-board-item]"),
+      ].filter((card) => !card.hidden);
+
+    const set = (key: string, value: string, href?: string) => {
+      const el = info.querySelector<HTMLElement>(`[data-info="${key}"]`);
+      if (!el) return;
+      if (el instanceof HTMLAnchorElement && href) {
+        el.textContent = value;
+        el.href = href;
+        el.hidden = !value;
+      } else {
+        el.textContent = value;
+        el.hidden = !value;
+      }
+    };
+
+    let current = -1;
+    const open = (index: number) => {
+      const list = cards();
+      if (index < 0 || index >= list.length) return;
+      current = index;
+      const card = list[index];
+      const data = card.dataset;
+      set("kind", data.kind ?? "");
+      set("name", data.name ?? "", data.href);
+      set("summary", data.summary ?? "");
+      set("href", "Open →", data.href);
+      set("repo", data.repo ? `${data.repo} ↗` : "", "");
+      const repoLink = info.querySelector<HTMLAnchorElement>(
+        '[data-info="repo"]',
+      );
+      if (repoLink) {
+        if (data.repo) {
+          repoLink.href = `https://github.com/${data.repo}`;
+          repoLink.hidden = false;
+          repoLink.textContent = `${data.repo} ↗`;
+        } else {
+          repoLink.hidden = true;
+        }
+      }
+      const count = info.querySelector<HTMLElement>('[data-info="count"]');
+      if (count) count.textContent = `${index + 1} / ${list.length}`;
+      info.hidden = false;
+      card.classList.add("is-open");
+      list.forEach((other) => {
+        if (other !== card) other.classList.remove("is-open");
+      });
+    };
+
+    const close = () => {
+      current = -1;
+      info.hidden = true;
+      board
+        .querySelectorAll(".is-open")
+        .forEach((el) => el.classList.remove("is-open"));
+    };
+
+    board.addEventListener("click", (event) => {
+      const card = (event.target as HTMLElement).closest<HTMLElement>(
+        "[data-board-item]",
+      );
+      if (!card) return;
+      // First click focuses (opens the info card); a second click navigates.
+      const index = cards().indexOf(card);
+      if (current === index) return;
+      event.preventDefault();
+      open(index);
+    });
+
+    info
+      .querySelector("[data-board-info-close]")
+      ?.addEventListener("click", close);
+    info
+      .querySelector("[data-board-prev]")
+      ?.addEventListener("click", () => open(current - 1));
+    info
+      .querySelector("[data-board-next]")
+      ?.addEventListener("click", () => open(current + 1));
+
+    document.addEventListener("keydown", (event) => {
+      if (info.hidden) return;
+      if (event.key === "Escape") close();
+      if (event.key === "ArrowLeft") open(current - 1);
+      if (event.key === "ArrowRight") open(current + 1);
+    });
+
+    // Expose a tiny filter hook for the floating search bar.
+    window.addEventListener("board:filter", (event) => {
+      const query = (
+        (event as CustomEvent<string>).detail ?? ""
+      ).trim().toLowerCase();
+      let visible = 0;
+      board
+        .querySelectorAll<HTMLElement>("[data-board-item]")
+        .forEach((card) => {
+          const haystack = [
+            card.dataset.name,
+            card.dataset.summary,
+            card.dataset.repo,
+            card.dataset.tag,
+            card.dataset.kind,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          const show =
+            !query ||
+            haystack.includes(query.replace(/^kind:/, "")) ||
+            (query.startsWith("kind:")
+              ? (card.dataset.kind ?? "")
+                  .toLowerCase()
+                  .includes(query.slice(5))
+              : false);
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+      const empty = board.querySelector<HTMLElement>("[data-board-empty]");
+      if (empty) empty.hidden = visible > 0;
+      if (!visible) close();
+    });
+  }
+</script>
+
+<style>
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    align-content: start;
+  }
+
+  .board-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.3s var(--spring),
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .board-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .board-card.is-featured {
+    grid-column: span 2;
+    border-color: var(--border-strong);
+  }
+
+  .board-card.is-open {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  .board-card-tag {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: var(--size-micro);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .k-project .board-card-tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .k-log .board-card-tag {
+    background: var(--back-burner-soft);
+    color: var(--back-burner);
+  }
+
+  .board-card-name {
+    font: 650 15px/1.25 var(--display);
+    letter-spacing: -0.01em;
+  }
+
+  .board-card-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    color: var(--muted-strong);
+    font-size: var(--size-meta);
+    line-height: 1.45;
+  }
+
+  .board-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--muted);
+    font-size: var(--size-micro);
+    font-weight: 600;
+  }
+
+  .board-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--size-meta);
+  }
+
+  .board-info {
+    position: sticky;
+    top: 16px;
+    margin-top: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .board-info[hidden] {
+    display: none;
+  }
+
+  .board-info-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .board-info-tag {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: var(--size-micro);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .board-info-close {
+    border: 0;
+    background: none;
+    color: var(--muted-strong);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .board-info-name {
+    display: block;
+    margin: 2px 0 6px;
+    color: var(--fg);
+    font: 700 17px/1.2 var(--display);
+    letter-spacing: -0.015em;
+    text-decoration: none;
+  }
+
+  .board-info-name:hover {
+    text-decoration: underline;
+  }
+
+  .board-info-summary {
+    margin: 0 0 10px;
+    color: var(--muted-strong);
+    font-size: var(--size-meta);
+    line-height: 1.5;
+  }
+
+  .board-info-links {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: var(--size-meta);
+    font-weight: 600;
+  }
+
+  .board-info-links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .board-info-links a[hidden] {
+    display: none;
+  }
+
+  .board-info-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .board-info-nav button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-elevated);
+    color: var(--fg-soft);
+    cursor: pointer;
+  }
+
+  .board-info-nav button:hover {
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
+
+  .board-info-count {
+    color: var(--muted);
+    font-size: var(--size-micro);
+    font-weight: 600;
+  }
+
+  @media (max-width: 560px) {
+    .board {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .board-card.is-featured {
+      grid-column: span 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .board-card,
+    .board-card.is-open {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

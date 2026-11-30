@@ -1,0 +1,136 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { PROJECTS } from "@consts";
+import { getCollection } from "astro:content";
+import { formatSurfaceLabel, sortWorks } from "@lib/works";
+
+const allWorks = await getCollection("works");
+const works = sortWorks(allWorks.filter((work) => !work.data.draft));
+---
+
+<Layout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
+  <section class="projects-page">
+    <h1>Projects</h1>
+    <p class="anno">
+      Everything I build: products, tools, models and experiments. Open source
+      is marked as such; each card links to its own page.
+    </p>
+    <div class="grid">
+      {
+        works.map((work) => (
+          <a class="card" href={`/projects/${work.id}/`}>
+            <span class="card-head">
+              <strong>{work.data.name}</strong>
+              <span class="status s-{work.data.status}">{work.data.status}</span>
+            </span>
+            <span class="card-summary">{work.data.summary}</span>
+            <span class="card-meta">
+              {work.data.labels.source === "open" && <span>open source</span>}
+              {work.data.labels.surface && (
+                <span>{formatSurfaceLabel(work.data.labels.surface)}</span>
+              )}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .projects-page {
+    padding: 72px 0 96px;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font: 700 34px/1.05 var(--display);
+    letter-spacing: -0.03em;
+  }
+
+  .anno {
+    margin: 0 0 24px;
+    color: var(--muted-strong);
+    font-size: var(--size-meta);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.3s var(--spring),
+      border-color 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-head strong {
+    font: 650 15px/1.2 var(--display);
+  }
+
+  .status {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: var(--size-micro);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .s-live {
+    background: var(--live-soft);
+    color: var(--live);
+  }
+
+  .s-building,
+  .s-maintained {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .s-archived {
+    background: var(--border);
+    color: var(--muted-strong);
+  }
+
+  .card-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    color: var(--muted-strong);
+    font-size: var(--size-meta);
+    line-height: 1.45;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    color: var(--muted);
+    font-size: var(--size-micro);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import contributions from "../data/contributions.json";
+
+interface CalendarDay {
+  date: string;
+  count: number;
+}
+
+const days = (contributions.calendar as CalendarDay[] | undefined) ?? [];
+
+// GitHub weeks run Sunday→Saturday; pad the first week so the grid aligns.
+const total = days.reduce((sum, day) => sum + day.count, 0);
+const levelOf = (count: number) =>
+  count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4;
+
+const cells = days.map((day) => ({
+  ...day,
+  level: levelOf(day.count),
+  label: `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`,
+}));
+
+const compact = new Intl.NumberFormat("en", { notation: "compact" });
+---
+
+{
+  cells.length > 0 && (
+    <div class="heatmap">
+      <p class="heatmap-head">
+        Shipping, most days <strong>{compact.format(total)}</strong>{" "}
+        <span class="anno">last 12 months · public</span>
+      </p>
+      <div
+        class="heatmap-grid"
+        role="img"
+        aria-label={`Contribution heatmap: ${total} public contributions in the last 12 months`}
+      >
+        {cells.map((cell) => (
+          <span
+            class={`heatmap-cell l${cell.level}`}
+            title={cell.label}
+            aria-hidden="true"
+          />
+        ))}
+      </div>
+      <div class="heatmap-scale" aria-hidden="true">
+        Less
+        {[0, 1, 2, 3, 4].map((level) => (
+          <span class={`heatmap-cell l${level}`} />
+        ))}
+        More
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .heatmap {
+    min-width: 0;
+  }
+
+  .heatmap-head {
+    margin: 0 0 8px;
+    font-size: var(--size-meta);
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .heatmap-head .anno {
+    font-weight: 400;
+  }
+
+  .heatmap-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 9px);
+    grid-auto-columns: 9px;
+    gap: 2px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .heatmap-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .heatmap-cell {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+
+  .heatmap-cell.l1 {
+    background: color-mix(in srgb, var(--back-burner) 30%, transparent);
+  }
+
+  .heatmap-cell.l2 {
+    background: color-mix(in srgb, var(--back-burner) 55%, transparent);
+  }
+
+  .heatmap-cell.l3 {
+    background: color-mix(in srgb, var(--back-burner) 80%, transparent);
+  }
+
+  .heatmap-cell.l4 {
+    background: var(--back-burner);
+  }
+
+  .heatmap-scale {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: var(--size-micro);
+  }
+
+  .heatmap-scale .heatmap-cell {
+    margin: 0 1px;
+  }
+</style>
