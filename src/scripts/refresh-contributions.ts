@@ -282,6 +282,7 @@ async function main() {
   const data = {
     generatedAt: new Date().toISOString(),
     prs: prs.map((pr) => ({ ...pr, repoStars: repoStars.get(pr.repo)! })),
+    calendar: await fetchCalendar(),
   };
   const outPath = path.resolve(
     import.meta.dirname,
@@ -290,6 +291,56 @@ async function main() {
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(data, null, 2)}\n`, "utf-8");
   console.log(`Wrote ${data.prs.length} contributions to ${outPath}`);
+}
+
+// Public contribution calendar (last 12 months) from the GraphQL API —
+// public contributions only; private ones need a token with repo scope.
+interface CalendarDay {
+  date: string;
+  count: number;
+}
+
+async function fetchCalendar(): Promise<CalendarDay[]> {
+  const query = `query($user: String!) {
+    user(login: $user) {
+      contributionsCollection {
+        contributionCalendar {
+          weeks { contributionDays { date contributionCount } }
+        }
+      }
+    }
+  }`;
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      ...requestHeaders(),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query, variables: { user: GITHUB.USER } }),
+  });
+  if (!response.ok) throw apiError(response, "https://api.github.com/graphql");
+  const body = (await response.json()) as {
+    data?: {
+      user?: {
+        contributionsCollection?: {
+          contributionCalendar?: {
+            weeks?: {
+              contributionDays?: { date: string; contributionCount: number }[];
+            }[];
+          };
+        };
+      };
+    };
+  };
+  const weeks =
+    body.data?.user?.contributionsCollection?.contributionCalendar?.weeks ??
+    [];
+  return weeks.flatMap((week) =>
+    (week.contributionDays ?? []).map((day) => ({
+      date: day.date,
+      count: day.contributionCount,
+    })),
+  );
 }
 
 main().catch((error: unknown) => {
