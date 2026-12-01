@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T06:25:39.615Z",
+  "generatedAt": "2026-12-01T14:48:43.572Z",
   "repos": [
     {
       "id": "espetro/_ros-nodes",
@@ -222,7 +222,7 @@
         "web-search"
       ],
       "createdAt": "2026-09-14T16:15:24Z",
-      "pushedAt": "2026-11-05T22:29:53Z",
+      "pushedAt": "2026-12-01T05:40:37Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
@@ -257,7 +257,7 @@
       "createdAt": "2025-09-14T12:03:19Z",
       "pushedAt": "2025-09-09T12:54:08Z",
       "archived": false,
-      "fork": true
+      "fork": false
     },
     {
       "id": "espetro/commander.js",
@@ -289,30 +289,36 @@
     },
     {
       "id": "espetro/coordinate",
-      "description": "Durable per-device job queue for agents and scripts. One SQLite row, one static binary: caps, priorities, park/wake, retries, event stream. macOS, Linux, Windows.",
+      "description": "Scale to 1,000 agents on hardware you own. A durable local queue for coding agents and background jobs that survives crashes and reboots, from your laptop to your own servers.",
       "url": "https://github.com/espetro/coordinate",
       "homepage": "coordinated.pages.dev",
       "stars": 1,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "topics": [
+        "agent-client-protocol",
         "agent-orchestration",
         "ai-agents",
+        "claude-code",
         "cli",
+        "codex",
+        "coding-agents",
         "devtools",
+        "durable-agents",
         "durable-execution",
+        "edge-computing",
         "job-queue",
         "job-scheduler",
         "local-first",
-        "process-manager",
+        "opencode",
+        "self-hosted",
         "single-binary",
         "sqlite",
         "task-queue",
-        "typescript",
-        "workflow-automation"
+        "typescript"
       ],
       "createdAt": "2026-11-23T17:59:51Z",
-      "pushedAt": "2026-11-27T05:44:37Z",
+      "pushedAt": "2026-12-01T06:24:13Z",
       "archived": false,
       "fork": false
     },
@@ -419,11 +425,11 @@
       "url": "https://github.com/espetro/doop",
       "homepage": "https://doop.design",
       "stars": 0,
-      "language": "",
+      "language": "TypeScript",
       "license": "AGPL-3.0",
       "topics": [],
       "createdAt": "2026-11-29T10:19:25Z",
-      "pushedAt": "2026-11-30T06:17:48Z",
+      "pushedAt": "2026-12-01T09:24:31Z",
       "archived": false,
       "fork": true
     },
@@ -467,7 +473,7 @@
         "portfolio"
       ],
       "createdAt": "2026-01-15T21:19:17Z",
-      "pushedAt": "2026-11-30T06:24:17Z",
+      "pushedAt": "2026-12-01T02:44:02Z",
       "archived": false,
       "fork": false
     },
@@ -565,7 +571,7 @@
       "license": "Apache-2.0",
       "topics": [],
       "createdAt": "2026-11-25T19:58:36Z",
-      "pushedAt": "2026-11-29T10:28:35Z",
+      "pushedAt": "2026-12-01T02:22:09Z",
       "archived": false,
       "fork": true
     },
@@ -624,6 +630,20 @@
       "topics": [],
       "createdAt": "2026-10-05T22:07:35Z",
       "pushedAt": "2026-10-06T06:13:53Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "espetro/hermes-agent",
+      "description": "The agent that grows with you",
+      "url": "https://github.com/espetro/hermes-agent",
+      "homepage": "https://hermes-agent.nousresearch.com",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-11-30T19:06:33Z",
+      "pushedAt": "2026-11-30T19:03:40Z",
       "archived": false,
       "fork": true
     },
@@ -1023,7 +1043,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-08-28T14:03:17Z",
-      "pushedAt": "2026-11-30T06:23:12Z",
+      "pushedAt": "2026-12-01T12:02:46Z",
       "archived": false,
       "fork": true
     },
@@ -1194,7 +1214,7 @@
       "license": "Apache-2.0",
       "topics": [],
       "createdAt": "2026-10-13T21:38:03Z",
-      "pushedAt": "2026-11-30T02:15:48Z",
+      "pushedAt": "2026-12-01T14:45:44Z",
       "archived": false,
       "fork": true
     },
@@ -1315,7 +1335,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-11-03T06:35:17Z",
-      "pushedAt": "2026-11-30T02:16:29Z",
+      "pushedAt": "2026-12-01T08:39:31Z",
       "archived": false,
       "fork": true
     },
@@ -1329,7 +1349,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-04-09T09:21:58Z",
-      "pushedAt": "2026-04-29T11:24:49Z",
+      "pushedAt": "2026-12-01T01:37:41Z",
       "archived": false,
       "fork": true
     },
@@ -1677,7 +1697,7 @@
       "license": "NOASSERTION",
       "topics": [],
       "createdAt": "2026-03-16T15:52:09Z",
-      "pushedAt": "2026-11-10T03:39:57Z",
+      "pushedAt": "2026-12-01T03:45:11Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
@@ -1733,7 +1753,7 @@
       "description": "Compile annotated Python to native binaries. Typed subset, opt-in CPython fallback.",
       "url": "https://github.com/sigilco/pyscriptc",
       "homepage": "pyscriptc.pages.dev",
-      "stars": 25,
+      "stars": 26,
       "language": "Python",
       "license": "Apache-2.0",
       "topics": [
@@ -1747,7 +1767,7 @@
         "zig"
       ],
       "createdAt": "2026-10-14T16:57:06Z",
-      "pushedAt": "2026-11-30T06:24:45Z",
+      "pushedAt": "2026-11-30T19:28:44Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
@@ -1794,7 +1814,7 @@
       "license": "Apache-2.0",
       "topics": [],
       "createdAt": "2026-10-13T11:15:02Z",
-      "pushedAt": "2026-10-18T17:58:49Z",
+      "pushedAt": "2026-12-01T05:14:24Z",
       "archived": false,
       "fork": false
     },
