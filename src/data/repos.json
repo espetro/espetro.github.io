@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:48:43.572Z",
+  "generatedAt": "2026-12-06T06:11:52.853Z",
   "repos": [
     {
       "id": "espetro/_ros-nodes",
@@ -292,7 +292,7 @@
       "description": "Scale to 1,000 agents on hardware you own. A durable local queue for coding agents and background jobs that survives crashes and reboots, from your laptop to your own servers.",
       "url": "https://github.com/espetro/coordinate",
       "homepage": "coordinated.pages.dev",
-      "stars": 1,
+      "stars": 3,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "topics": [
@@ -318,7 +318,7 @@
         "typescript"
       ],
       "createdAt": "2026-11-23T17:59:51Z",
-      "pushedAt": "2026-12-01T06:24:13Z",
+      "pushedAt": "2026-12-02T21:05:40Z",
       "archived": false,
       "fork": false
     },
@@ -410,7 +410,7 @@
         "webrtc"
       ],
       "createdAt": "2026-09-03T12:19:01Z",
-      "pushedAt": "2026-11-29T00:48:32Z",
+      "pushedAt": "2026-12-03T01:01:48Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
@@ -429,7 +429,7 @@
       "license": "AGPL-3.0",
       "topics": [],
       "createdAt": "2026-11-29T10:19:25Z",
-      "pushedAt": "2026-12-01T09:24:31Z",
+      "pushedAt": "2026-12-02T20:46:28Z",
       "archived": false,
       "fork": true
     },
@@ -473,7 +473,7 @@
         "portfolio"
       ],
       "createdAt": "2026-01-15T21:19:17Z",
-      "pushedAt": "2026-12-01T02:44:02Z",
+      "pushedAt": "2026-12-01T14:48:45Z",
       "archived": false,
       "fork": false
     },
@@ -662,6 +662,20 @@
       "fork": false
     },
     {
+      "id": "espetro/hop",
+      "description": "Free, open-source menu bar toolkit for macOS. SwiftUI, no telemetry, MIT.",
+      "url": "https://github.com/espetro/hop",
+      "homepage": "https://hop.tools",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-12-03T22:16:26Z",
+      "pushedAt": "2026-12-05T10:47:35Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/HTLM",
       "description": "Fine-tuned 350M browser-agent model (LFM2.5-350M). 91.2% action accuracy on Mind2Web, runs in-browser via wllama WebAssembly.",
       "url": "https://github.com/espetro/HTLM",
@@ -772,9 +786,23 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-11-18T02:11:43Z",
-      "pushedAt": "2026-11-30T06:21:27Z",
+      "pushedAt": "2026-12-03T00:55:17Z",
       "archived": false,
       "fork": true
+    },
+    {
+      "id": "espetro/lilo-plugins",
+      "description": "",
+      "url": "https://github.com/espetro/lilo-plugins",
+      "homepage": "",
+      "stars": 0,
+      "language": "JavaScript",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-12-02T03:04:35Z",
+      "pushedAt": "2026-12-02T03:04:50Z",
+      "archived": false,
+      "fork": false
     },
     {
       "id": "espetro/LiveTranscriber",
@@ -1043,7 +1071,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-08-28T14:03:17Z",
-      "pushedAt": "2026-12-01T12:02:46Z",
+      "pushedAt": "2026-12-01T23:58:26Z",
       "archived": false,
       "fork": true
     },
@@ -1214,7 +1242,7 @@
       "license": "Apache-2.0",
       "topics": [],
       "createdAt": "2026-10-13T21:38:03Z",
-      "pushedAt": "2026-12-01T14:45:44Z",
+      "pushedAt": "2026-12-06T03:15:34Z",
       "archived": false,
       "fork": true
     },
@@ -1335,7 +1363,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-11-03T06:35:17Z",
-      "pushedAt": "2026-12-01T08:39:31Z",
+      "pushedAt": "2026-12-01T23:43:59Z",
       "archived": false,
       "fork": true
     },
@@ -1420,20 +1448,6 @@
       "topics": [],
       "createdAt": "2025-12-11T15:57:50Z",
       "pushedAt": "2025-12-11T16:01:00Z",
-      "archived": false,
-      "fork": false
-    },
-    {
-      "id": "espetro/voce",
-      "description": "Wait and see",
-      "url": "https://github.com/espetro/voce",
-      "homepage": "",
-      "stars": 0,
-      "language": "Python",
-      "license": "AGPL-3.0",
-      "topics": [],
-      "createdAt": "2026-06-05T17:34:39Z",
-      "pushedAt": "2026-11-26T23:21:57Z",
       "archived": false,
       "fork": false
     },
@@ -1641,7 +1655,7 @@
       "license": "Apache-2.0",
       "topics": [],
       "createdAt": "2026-10-15T17:52:47Z",
-      "pushedAt": "2026-11-23T22:12:10Z",
+      "pushedAt": "2026-12-02T20:37:19Z",
       "archived": false,
       "fork": false
     },
@@ -1767,7 +1781,7 @@
         "zig"
       ],
       "createdAt": "2026-10-14T16:57:06Z",
-      "pushedAt": "2026-11-30T19:28:44Z",
+      "pushedAt": "2026-12-06T05:53:26Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
