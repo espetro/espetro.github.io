@@ -3,10 +3,12 @@ import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
 import Header from "./Header";
 import Loader from "./Loader";
+import Search from "./Search";
 import Selected from "./Selected";
 import SphereDrive from "./SphereDrive";
 import Stage from "./Stage";
 import { visibleCards } from "./filtering";
+import { useSearchVersion } from "./search";
 import { setState, useExplorer } from "./store";
 import { track } from "./track";
 import { MOBILE_MAX, type ExplorerCard, type StageMetrics } from "./types";
@@ -50,9 +52,10 @@ export default function Explorer({
 }: ExplorerProps) {
   const metrics = useMetrics();
   const { filter, tag, family, query, view } = useExplorer();
+  const searchVersion = useSearchVersion();
   const ids = useMemo(
     () => visibleCards(cards, { filter, tag, family, query }).map((c) => c.id),
-    [cards, filter, tag, family, query],
+    [cards, filter, tag, family, query, searchVersion],
   );
 
   useEffect(() => {
@@ -80,6 +83,7 @@ export default function Explorer({
           <SphereDrive cards={cards} metrics={metrics} />
           {view === "home" && <h1 className="xp-tagline">{tagline}</h1>}
           {view === "home" && <Controls />}
+          <Search cards={cards} />
           <Selected cards={cards} ids={ids} />
         </>
       )}
