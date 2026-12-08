@@ -5,14 +5,36 @@ import { HOME } from "@consts";
 import { getCollection } from "astro:content";
 import { createExplorerData } from "@lib/explorer";
 
-const [works, upstream, posts, notes] = await Promise.all([
+const [works, upstream, posts, notes, about] = await Promise.all([
   getCollection("works"),
   getCollection("upstream"),
   getCollection("posts"),
   getCollection("notes"),
+  getCollection("about"),
 ]);
 const { cards } = await createExplorerData({ works, upstream, posts, notes });
 const tagline = "I build AI products people love, and the plumbing under them.";
+
+// --- About view content (collection `about`, see content/about/) ---
+const aboutSections = about
+  .slice()
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    label: entry.data.label,
+    color: entry.data.color,
+    html: (entry.body ?? "").trim(),
+  }));
+const aboutLinks = [
+  {
+    label: "let’s talk ↗",
+    url: "https://calendar.app.google/BFczRPo5PoRThqLK8",
+  },
+  { label: "email ↗", url: "mailto:hey@illo.fyi" },
+  { label: "github ↗", url: "https://github.com/espetro" },
+  { label: "linkedin ↗", url: "https://linkedin.com/in/quinoterrasa" },
+  { label: "x ↗", url: "https://x.com/josocjoq" },
+];
+// --- end about view content ---
 ---
 
 <ExplorerLayout title="Home" description={HOME.DESCRIPTION}>
@@ -20,7 +42,8 @@ const tagline = "I build AI products people love, and the plumbing under them.";
     client:load
     cards={cards}
     avatar="/avatar.jpg"
-    aboutHtml=""
+    aboutSections={aboutSections}
+    aboutLinks={aboutLinks}
     tagline={tagline}
   />
   <!-- Every item stays a plain link for crawlers and visitors without JavaScript. -->

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import About from "./About";
+import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
 import Header from "./Header";
 import Selected from "./Selected";
@@ -13,7 +13,8 @@ import "./explorer.css";
 export interface ExplorerProps {
   cards: ExplorerCard[];
   avatar: string;
-  aboutHtml: string;
+  aboutSections: AboutSection[];
+  aboutLinks: AboutLink[];
   tagline: string;
 }
 
@@ -41,7 +42,8 @@ const useMetrics = (): StageMetrics => {
 export default function Explorer({
   cards,
   avatar,
-  aboutHtml,
+  aboutSections,
+  aboutLinks,
   tagline,
 }: ExplorerProps) {
   const metrics = useMetrics();
@@ -69,7 +71,7 @@ export default function Explorer({
     <div className="xp" data-view={view}>
       <Header avatar={avatar} />
       {view === "about" ? (
-        <About html={aboutHtml} />
+        <About sections={aboutSections} links={aboutLinks} />
       ) : (
         <>
           <Stage cards={cards} ids={ids} metrics={metrics} onOpen={open} />

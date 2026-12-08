@@ -137,4 +137,14 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { works, upstream, repos, notes, posts };
+// One file per about-view box; the markdown body is the box text.
+const about = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./content/about" }),
+  schema: z.object({
+    label: z.string(),
+    color: z.enum(["app", "model", "oss", "log", "ink", "sky", "coral"]),
+    order: z.number().int().positive(),
+  }),
+});
+
+export const collections = { works, upstream, repos, notes, posts, about };
