@@ -1,7 +1,7 @@
 import type { LayoutFn } from "../types";
-import grid from "./grid";
+import { layoutShape } from "./shape";
 
-/** STUB: owned by the heart package. Falls back to the grid until then. */
-const heart: LayoutFn = (input) => grid(input);
+/** Heart layout: cards resampled along a heart outline (prototype port). */
+const heart: LayoutFn = (input) => layoutShape("heart", input);
 
 export default heart;

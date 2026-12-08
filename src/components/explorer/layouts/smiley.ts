@@ -1,7 +1,7 @@
 import type { LayoutFn } from "../types";
-import grid from "./grid";
+import { layoutShape } from "./shape";
 
-/** STUB: owned by the smiley package. Falls back to the grid until then. */
-const smiley: LayoutFn = (input) => grid(input);
+/** Smiley layout: outline ring, eyes and mouth fitted to the stage (prototype port). */
+const smiley: LayoutFn = (input) => layoutShape("smiley", input);
 
 export default smiley;
