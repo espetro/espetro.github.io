@@ -59,6 +59,10 @@ const works = defineCollection({
         .object({ order: z.number().int().positive(), proof: z.string() })
         .optional(),
       cover: image().optional(),
+      // Card art. Without it the explorer draws a poster.
+      preview: z
+        .object({ still: image(), tall: image().optional() })
+        .optional(),
       // Poster headline; omit to show the name.
       hero: z
         .object({ value: z.string().max(8), label: z.string() })
@@ -66,6 +70,21 @@ const works = defineCollection({
       clip: z.string().optional(),
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       draft: z.boolean().default(false),
+    }),
+});
+
+// One folder per upstream repo; the markdown body is the contribution note.
+// Counts and stars live in src/data/upstream.json (generated).
+const upstream = defineCollection({
+  loader: glob({ pattern: "*/index.md", base: "./content/upstream" }),
+  schema: ({ image }) =>
+    z.object({
+      repo: z.string().regex(/^[^/]+\/[^/]+$/),
+      description: z.string(),
+      rank: z.string().optional(),
+      stack: z.array(z.string()).default([]),
+      preview: z.object({ still: image(), tall: image().optional() }),
+      avatar: image(),
     }),
 });
 
@@ -118,4 +137,4 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { works, repos, notes, posts };
+export const collections = { works, upstream, repos, notes, posts };
