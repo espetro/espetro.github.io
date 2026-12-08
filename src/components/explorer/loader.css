@@ -1,0 +1,48 @@
+/* Loader overlay, ported from the prototype's #loader. */
+.xp .xp-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #e9e8e3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.xp .xp-loader-shot {
+  width: min(420px, 76%);
+  aspect-ratio: 1.45;
+}
+.xp .xp-loader-bar {
+  width: min(420px, 76%);
+  height: 3px;
+  background: #0000001a;
+}
+.xp .xp-loader-bar i {
+  display: block;
+  height: 100%;
+  background: #161616;
+  transition: width 0.15s linear;
+}
+.xp .xp-loader-read {
+  font-size: 12px;
+  opacity: 0.6;
+}
+.xp .xp-loader-skip {
+  position: absolute;
+  bottom: 26px;
+  right: 26px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.xp .xp-loader-skip:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp .xp-loader-bar i {
+    transition: none;
+  }
+}

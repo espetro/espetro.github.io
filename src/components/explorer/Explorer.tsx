@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
 import Header from "./Header";
+import Loader from "./Loader";
 import Selected from "./Selected";
 import Stage from "./Stage";
 import { visibleCards } from "./filtering";
@@ -80,6 +81,7 @@ export default function Explorer({
           <Selected cards={cards} ids={ids} />
         </>
       )}
+      <Loader cards={cards} />
     </div>
   );
 }
