@@ -69,7 +69,6 @@ export default function Loader({ cards }: { cards: ExplorerCard[] }) {
       iv.current = undefined;
       setState({ loading: false });
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!active || cards.length === 0) return null;
