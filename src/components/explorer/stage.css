@@ -1,0 +1,63 @@
+/* Stage-owned styles: the selection frame and the bottom fade. Imported by Stage.tsx. */
+
+.xp-sel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1.5px solid;
+  pointer-events: none;
+  z-index: 400;
+  transition: all 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.xp-stage.spin .xp-sel {
+  transition: none;
+}
+.xp-sel i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1.5px solid;
+  border-color: inherit;
+}
+.xp-sel span {
+  position: absolute;
+  left: -1.5px;
+  white-space: nowrap;
+  color: #fff;
+  padding: 3px 7px;
+  font:
+    11px ui-monospace,
+    Menlo,
+    monospace;
+  max-width: max(100%, 240px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xp-sel .top {
+  bottom: 100%;
+}
+.xp-sel .bot {
+  top: 100%;
+}
+.xp-sel.right span {
+  left: auto;
+  right: -1.5px;
+}
+
+.xp-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84px;
+  background: linear-gradient(#e9e8e300, #e9e8e3 60%);
+  z-index: 11;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-sel {
+    transition: none;
+  }
+}
