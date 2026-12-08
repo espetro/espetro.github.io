@@ -175,6 +175,8 @@
   z-index: 501;
   pointer-events: none;
   overflow: hidden;
+  border-radius: max(3px, 1.6%);
+  box-shadow: 0 6px 18px #0000001a;
 }
 .xp-focus-pan .xp-pan {
   position: absolute;

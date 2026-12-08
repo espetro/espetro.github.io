@@ -39,7 +39,9 @@ const withFetch = (
   const original = globalThis.fetch;
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = String(input);
-    const id = decodeURIComponent(url.replace("/explorer/items/", "").replace(".json", ""));
+    const id = decodeURIComponent(
+      url.replace("/explorer/items/", "").replace(".json", ""),
+    );
     calls.push(id);
     if (respond) return { ok: true, json: async () => respond(id) } as Response;
     if (id === "broken") return { ok: false, status: 500 } as Response;

@@ -409,8 +409,8 @@ export default function Selected({
           style={
             viewport.mobile
               ? {
-                  top: box.top + box.height - 30,
-                  left: box.left + box.width - 30,
+                  top: box.top + 16,
+                  left: box.left + box.width - 58,
                   right: "auto",
                   bottom: "auto",
                 }
@@ -446,7 +446,7 @@ export default function Selected({
         </button>
       </div>
 
-      {detail?.tallImage && !viewport.mobile ? (
+      {detail?.tallImage ? (
         <div
           className="xp-focus-pan"
           style={{
