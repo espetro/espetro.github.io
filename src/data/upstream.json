@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-07T00:00:00.000Z",
+  "generatedAt": "2026-12-08T02:46:23.422Z",
   "repos": [
     {
       "repo": "stablyai/orca",
-      "stars": 163375,
-      "merged": 0,
-      "open": 0,
-      "coAuthoredCommits": 0
+      "stars": 163677,
+      "merged": 1,
+      "open": 4,
+      "coAuthoredCommits": 1
     },
     {
       "repo": "Effect-TS/effect",
@@ -17,9 +17,9 @@
     },
     {
       "repo": "vercel-labs/scriptc",
-      "stars": 6726,
+      "stars": 6727,
       "merged": 0,
-      "open": 0,
+      "open": 17,
       "coAuthoredCommits": 29
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "repo": "doop-design/doop",
-      "stars": 2613,
+      "stars": 2614,
       "merged": 0,
       "open": 1,
       "coAuthoredCommits": 0
@@ -47,7 +47,7 @@
       "repo": "Alexays/Lilo",
       "stars": 69,
       "merged": 64,
-      "open": 0,
+      "open": 1,
       "coAuthoredCommits": 0
     },
     {

@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import {
   hasCoAuthorTrailer,
+  mergeUpstreamStats,
   upstreamRepos,
 } from "./refresh-contributions.ts";
 
@@ -110,4 +111,76 @@ test("upstreamRepos reads one repo per content folder", async (t) => {
 
 test("upstreamRepos returns empty for a missing directory", async () => {
   assert.deepEqual(await upstreamRepos("/does/not/exist"), []);
+});
+
+test("mergeUpstreamStats keeps the cached counts of a failed repo", () => {
+  const fresh = [
+    {
+      repo: "stablyai/orca",
+      stars: 163658,
+      merged: 1,
+      open: 4,
+      coAuthoredCommits: 1,
+    },
+  ];
+  const cached = [
+    {
+      repo: "vercel-labs/scriptc",
+      stars: 6726,
+      merged: 0,
+      open: 0,
+      coAuthoredCommits: 29,
+    },
+  ];
+  // The scriptc refresh failed, so its cached counts stand in: no zeros.
+  assert.deepEqual(mergeUpstreamStats(fresh, cached), [
+    {
+      repo: "stablyai/orca",
+      stars: 163658,
+      merged: 1,
+      open: 4,
+      coAuthoredCommits: 1,
+    },
+    {
+      repo: "vercel-labs/scriptc",
+      stars: 6726,
+      merged: 0,
+      open: 0,
+      coAuthoredCommits: 29,
+    },
+  ]);
+});
+
+test("mergeUpstreamStats prefers the fresh counts of a refreshed repo", () => {
+  const fresh = [
+    {
+      repo: "vercel-labs/scriptc",
+      stars: 6727,
+      merged: 0,
+      open: 17,
+      coAuthoredCommits: 29,
+    },
+  ];
+  const cached = [
+    {
+      repo: "vercel-labs/scriptc",
+      stars: 6726,
+      merged: 0,
+      open: 0,
+      coAuthoredCommits: 29,
+    },
+  ];
+  assert.deepEqual(mergeUpstreamStats(fresh, cached), fresh);
+});
+
+test("mergeUpstreamStats sorts by stars, descending", () => {
+  const stats = [
+    { repo: "b/b", stars: 10, merged: 0, open: 0, coAuthoredCommits: 0 },
+    { repo: "a/a", stars: 100, merged: 0, open: 0, coAuthoredCommits: 0 },
+    { repo: "c/c", stars: 50, merged: 0, open: 0, coAuthoredCommits: 0 },
+  ];
+  assert.deepEqual(
+    mergeUpstreamStats(stats, []).map((repo) => repo.repo),
+    ["a/a", "c/c", "b/b"],
+  );
 });

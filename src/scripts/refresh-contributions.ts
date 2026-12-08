@@ -106,15 +106,19 @@ async function waitForSearchBudget(): Promise<void> {
 // Search endpoints are the only rate-limited ones used here; retry them
 // after the budget resets.
 async function ghSearchJson<T>(url: string): Promise<T> {
+  let lastStatus = 0;
   for (let attempt = 0; attempt < 5; attempt++) {
     const response = await fetch(url, { headers: requestHeaders() });
     if (response.ok) return (await response.json()) as T;
+    lastStatus = response.status;
     if (response.status !== 403 && response.status !== 429) {
       throw apiError(response, url);
     }
     await waitForSearchBudget();
   }
-  throw apiError(response, url);
+  throw new Error(
+    `GitHub API request failed: ${lastStatus} ${url} (rate limit did not recover)`,
+  );
 }
 
 // Authored and co-authored counts as shipped work: the authored query catches
@@ -366,32 +370,50 @@ async function readUpstreamCache(): Promise<UpstreamCache | null> {
   }
 }
 
+// A failed or rate-limited request must not overwrite good data with zeros:
+// the fresh counts and the cached ones are merged per repo, and a repo whose
+// refresh failed keeps the counts it had. Repos in neither set are dropped.
+export function mergeUpstreamStats(
+  fresh: UpstreamStats[],
+  cached: UpstreamStats[],
+): UpstreamStats[] {
+  const merged = new Map<string, UpstreamStats>();
+  for (const repo of fresh) merged.set(repo.repo, repo);
+  for (const repo of cached) {
+    if (!merged.has(repo.repo)) merged.set(repo.repo, repo);
+  }
+  // Sort by stars, descending.
+  return [...merged.values()].sort((a, b) => b.stars - a.stars);
+}
+
 async function writeUpstream(
   repos: string[],
   previous: UpstreamCache | null,
 ): Promise<void> {
-  const old = new Map(previous?.repos.map((repo) => [repo.repo, repo]));
-  const stats: UpstreamStats[] = [];
+  const fresh: UpstreamStats[] = [];
+  const failed = new Set<string>();
   for (const repo of repos) {
     try {
-      stats.push(await upstreamStatsFor(repo));
+      fresh.push(await upstreamStatsFor(repo));
     } catch (error) {
-      const cached = old.get(repo);
-      if (cached) {
-        console.warn(
-          `Could not refresh ${repo}; preserving cached counts: ${
-            error instanceof Error ? error.message : error
-          }`,
-        );
-        stats.push(cached);
-      } else {
-        throw error;
-      }
+      console.warn(
+        `Could not refresh ${repo}: ${
+          error instanceof Error ? error.message : error
+        }`,
+      );
+      failed.add(repo);
     }
   }
-  // Sort by stars, descending.
-  stats.sort((a, b) => b.stars - a.stars);
-  const cache: UpstreamCache = { generatedAt: new Date().toISOString(), repos: stats };
+  // Keep the previous counts for the repos whose refresh failed, so a
+  // rate-limited run never replaces good data with zeros.
+  const cached = (previous?.repos ?? []).filter((repo) =>
+    failed.has(repo.repo),
+  );
+  const stats = mergeUpstreamStats(fresh, cached);
+  const cache: UpstreamCache = {
+    generatedAt: new Date().toISOString(),
+    repos: stats,
+  };
   await mkdir(path.dirname(UPSTREAM_OUT), { recursive: true });
   await writeFile(UPSTREAM_OUT, `${JSON.stringify(cache, null, 2)}\n`, "utf-8");
   console.log(`Wrote ${stats.length} upstream repos to ${UPSTREAM_OUT}`);
