@@ -62,7 +62,7 @@ export default function SelectionFrame({
   const h = p.h * p.s + 10;
   return (
     <div
-      className={`xp-sel${p.x > viewportWidth * 0.66 ? "right" : ""}`}
+      className={`xp-sel${p.x > viewportWidth * 0.66 ? " right" : ""}`}
       style={{
         width: w,
         height: h,
