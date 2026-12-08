@@ -1,0 +1,128 @@
+/* Contribution heatmap band (#heat) and the open to work sticker (#otw).
+   Ports the prototype styles of engine3.js. Base .xp styles live in explorer.css. */
+.xp-heat {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 0 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  z-index: 12;
+  background: var(--xp-bg);
+}
+.xp-heat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 80px;
+  background: linear-gradient(#e9e8e300, var(--xp-bg));
+  pointer-events: none;
+}
+.xp-heat-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+}
+.xp-heat-cell {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: #0000001a;
+}
+.xp-heat-cell[data-level="1"] {
+  background: #9ad5ad;
+}
+.xp-heat-cell[data-level="2"] {
+  background: #5ab97b;
+}
+.xp-heat-cell[data-level="3"] {
+  background: #2f9455;
+}
+.xp-heat-cell[data-level="4"] {
+  background: #00733b;
+}
+.xp-heat-blank {
+  visibility: hidden;
+}
+.xp-heat-caption {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+}
+.xp-otw {
+  position: fixed;
+  left: 50%;
+  margin-left: -42px;
+  bottom: 8px;
+  z-index: 22;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transform: rotate(-12deg);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.1;
+}
+.xp-otw small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.xp-otw-rocket {
+  display: none;
+}
+.xp-otw:focus-visible {
+  outline: 2px solid var(--xp-ink);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .xp-heat {
+    padding-bottom: 90px;
+  }
+  .xp-heat::before {
+    height: 68px;
+  }
+  .xp-heat-grid {
+    gap: 1px;
+  }
+  .xp-heat-cell {
+    width: 5px;
+    height: 5px;
+  }
+  .xp-otw {
+    left: auto;
+    right: 14px;
+    margin: 0;
+    top: 62px;
+    bottom: auto;
+    width: 80px;
+    height: 80px;
+    font-size: 11px;
+    transform: rotate(10deg);
+  }
+  .xp-otw small {
+    margin-top: 2px;
+    font-size: 9px;
+  }
+  .xp-otw-rocket {
+    display: block;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  /* The sticker sits on the right, so the tagline moves left of it. */
+  .xp:has(.xp-otw) .xp-tagline {
+    right: 112px;
+    text-align: left;
+    margin: 0;
+  }
+}

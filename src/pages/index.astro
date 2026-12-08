@@ -4,6 +4,7 @@ import Explorer from "@components/explorer/Explorer";
 import { HOME } from "@consts";
 import { getCollection } from "astro:content";
 import { createExplorerData } from "@lib/explorer";
+import { compactHeatmap } from "@components/explorer/Heatmap";
 
 const [works, upstream, posts, notes, about] = await Promise.all([
   getCollection("works"),
@@ -12,7 +13,13 @@ const [works, upstream, posts, notes, about] = await Promise.all([
   getCollection("notes"),
   getCollection("about"),
 ]);
-const { cards } = await createExplorerData({ works, upstream, posts, notes });
+const { cards, heatmap } = await createExplorerData({
+  works,
+  upstream,
+  posts,
+  notes,
+});
+const heatmapData = compactHeatmap(heatmap);
 const tagline = "I build AI products people love, and the plumbing under them.";
 
 // --- About view content (collection `about`, see content/about/) ---
@@ -59,6 +66,7 @@ const cardsByType = typeOrder
     aboutSections={aboutSections}
     aboutLinks={aboutLinks}
     tagline={tagline}
+    heatmap={heatmapData}
   />
   <!-- Every item stays a plain link for crawlers and visitors without JavaScript. -->
   <nav class="xp-links" aria-label="All items">

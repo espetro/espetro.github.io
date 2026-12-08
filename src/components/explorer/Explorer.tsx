@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
+import Heatmap, { type ExplorerHeatmapData } from "./Heatmap";
 import Header from "./Header";
+import OpenToWork from "./OpenToWork";
 import Selected from "./Selected";
 import Stage from "./Stage";
 import { visibleCards } from "./filtering";
@@ -16,6 +18,7 @@ export interface ExplorerProps {
   aboutSections: AboutSection[];
   aboutLinks: AboutLink[];
   tagline: string;
+  heatmap: ExplorerHeatmapData;
 }
 
 const useMetrics = (): StageMetrics => {
@@ -45,6 +48,7 @@ export default function Explorer({
   aboutSections,
   aboutLinks,
   tagline,
+  heatmap,
 }: ExplorerProps) {
   const metrics = useMetrics();
   const { filter, tag, family, query, view } = useExplorer();
@@ -77,6 +81,12 @@ export default function Explorer({
           <Stage cards={cards} ids={ids} metrics={metrics} onOpen={open} />
           {view === "home" && <h1 className="xp-tagline">{tagline}</h1>}
           {view === "home" && <Controls />}
+          {view === "home" &&
+            (filter === "oss" ? (
+              <Heatmap heatmap={heatmap} mobile={metrics.mobile} />
+            ) : (
+              <OpenToWork />
+            ))}
           <Selected cards={cards} ids={ids} />
         </>
       )}
