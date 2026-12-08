@@ -1,7 +1,14 @@
 export const TECH_FAMILIES = {
   frontend: {
     label: "Frontend",
-    technologies: ["React", "React Native", "Expo", "Astro", "R/Shiny", "Svelte"],
+    technologies: [
+      "React",
+      "React Native",
+      "Expo",
+      "Astro",
+      "R/Shiny",
+      "Svelte",
+    ],
   },
   backend: {
     label: "Backend",

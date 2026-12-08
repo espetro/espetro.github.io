@@ -101,6 +101,7 @@ const sourceLabel = (source: "open" | "closed" | "private" | undefined) => {
 const detailHref = (id: string) => `/explorer/items/${id}.json`;
 const workHref = (id: string) => `/projects/${id}/`;
 const postHref = (id: string) => `/log/${id}/`;
+const noteHref = (id: string) => `/log/#log-note-${id}`;
 const repoUrl = (repo: string) => `https://github.com/${repo}`;
 
 const cardOf = (detail: ExplorerDetail): ExplorerCard => ({
@@ -156,7 +157,11 @@ const workDetails = async (
         if (["web", "mobile", "extension"].includes(work.data.labels.surface)) {
           families.add("frontend");
         }
-        if (["desktop", "macos", "ios", "android"].includes(work.data.labels.surface)) {
+        if (
+          ["desktop", "macos", "ios", "android"].includes(
+            work.data.labels.surface,
+          )
+        ) {
           families.add("native-apps");
         }
         if (["api", "mcp", "bot"].includes(work.data.labels.surface)) {
@@ -234,7 +239,9 @@ const workDetails = async (
   );
 
 const statsByRepo = new Map(
-  upstreamStats.repos.map((stats) => [stats.repo.toLowerCase(), stats] as const),
+  upstreamStats.repos.map(
+    (stats) => [stats.repo.toLowerCase(), stats] as const,
+  ),
 );
 
 const pullsByRepo = new Map<string, ExplorerContributionPull[]>();
@@ -385,7 +392,9 @@ const logDetails = (
         stack: [],
         traits: post.data.tags,
         families: [],
-        links: [{ label: "Read the log", url: postHref(post.id), kind: "page" }],
+        links: [
+          { label: "Read the log", url: postHref(post.id), kind: "page" },
+        ],
         date: post.data.date.toISOString().slice(0, 10),
         logKind: "post",
         project,
@@ -397,7 +406,7 @@ const logDetails = (
   const noteDetails = notes.map((note) => {
     const project = projectFor(note.data.project?.id);
     const text = noteText(note);
-    const href = note.data.link?.url ?? "/log/";
+    const href = note.data.link?.url ?? noteHref(note.id);
     const detail = withSearchText({
       id: note.id,
       type: "log",
@@ -421,7 +430,11 @@ const logDetails = (
               url: note.data.link.url,
               kind: "external" as const,
             }
-          : { label: "Open the log", url: "/log/", kind: "page" as const },
+          : {
+              label: "Open the log",
+              url: noteHref(note.id),
+              kind: "page" as const,
+            },
       ],
       date: note.data.date.toISOString().slice(0, 10),
       logKind: "note",
