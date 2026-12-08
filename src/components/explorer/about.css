@@ -7,7 +7,7 @@
   inset: 0;
   overflow: auto;
   padding: 92px 20px 90px;
-  z-index: 10;
+  z-index: auto;
 }
 .xp-about-box {
   max-width: 560px;
