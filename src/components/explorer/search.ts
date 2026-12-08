@@ -8,10 +8,7 @@ export interface SearchEntry {
 
 /** Case and diacritic insensitive fold: "São" and "sao" become the same tokens. */
 export const foldSearchText = (value: string) =>
-  value
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
+  value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 const TOKEN_SPLIT = /[^\p{L}\p{N}]+/u;
 
@@ -37,7 +34,11 @@ const subscribe = (l: () => void) => {
 
 /** Bumps whenever the lazy search index (re)loads so memoized filters recompute. */
 export const useSearchVersion = (): number =>
-  useSyncExternalStore(subscribe, () => indexVersion, () => 0);
+  useSyncExternalStore(
+    subscribe,
+    () => indexVersion,
+    () => 0,
+  );
 
 /** Installs the index entries (also used by tests). */
 export const setSearchIndex = (entries: SearchEntry[]) => {

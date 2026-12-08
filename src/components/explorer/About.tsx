@@ -1,7 +1,14 @@
 import { setState } from "./store";
 import "./about.css";
 
-export type AboutColor = "app" | "model" | "oss" | "log" | "ink" | "sky" | "coral";
+export type AboutColor =
+  | "app"
+  | "model"
+  | "oss"
+  | "log"
+  | "ink"
+  | "sky"
+  | "coral";
 
 export interface AboutSection {
   label: string;

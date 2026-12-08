@@ -1,4 +1,5 @@
 import { setState, useExplorer } from "./store";
+import { track } from "./track";
 import { FILTERS, LAYOUTS, type FilterId } from "./types";
 import "./controls.css";
 
@@ -11,17 +12,15 @@ const scrollStageTop = () => {
 export default function Controls() {
   const { layout, filter, tag, family } = useExplorer();
   const stepLayout = (d: number) => {
-    setState({
-      layout:
-        LAYOUTS[
-          (LAYOUTS.indexOf(layout) + d + LAYOUTS.length) % LAYOUTS.length
-        ],
-      pinned: true,
-    });
+    const next =
+      LAYOUTS[(LAYOUTS.indexOf(layout) + d + LAYOUTS.length) % LAYOUTS.length];
+    setState({ layout: next, pinned: true });
+    track("layout_changed", { layout: next });
     scrollStageTop();
   };
   const setFilter = (f: FilterId) => {
     setState({ filter: f, tag: null, family: null });
+    track("filter_changed", { filter: f });
     scrollStageTop();
   };
   const chip = tag

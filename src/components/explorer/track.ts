@@ -37,6 +37,7 @@ export interface FilterChangedProps {
 /** A tag sticker was selected. */
 export interface TagSelectedProps {
   tag: string;
+  family?: string | null;
 }
 
 /** An item was opened. `via` is how it was reached (layout, search, sticker). */
@@ -50,13 +51,14 @@ export interface ItemFocusedProps {
 /** An opened item was closed again. `dwell_ms` is how long it stayed open. */
 export interface ItemClosedProps {
   item: string;
-  dwell_ms: number;
+  dwell_ms: number | null;
   via?: string;
 }
 
 /** A link inside an item was followed. `target` is the kind of link. */
 export interface ItemLinkClickedProps {
-  item: string;
+  item: string | null;
+  label?: string;
   type?: ExplorerItemType;
   target?: string;
 }

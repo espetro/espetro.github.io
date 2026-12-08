@@ -47,15 +47,20 @@ export const shapePath = (kind: ShapeKind, n: number): Pt[] => {
       const t = (i / 200) * Math.PI * 2;
       return [
         Math.pow(Math.sin(t), 3),
-        -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 15 -
+        -(
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t)
+        ) /
+          15 -
           0.12,
       ] as Pt;
     });
     return resample(path, n, true);
   }
   const eyes = n >= 36 ? 6 : n >= 14 ? 4 : Math.min(2, n);
-  const mouth =
-    n >= 14 ? Math.round((n - eyes) * 0.24) : Math.max(0, n - eyes);
+  const mouth = n >= 14 ? Math.round((n - eyes) * 0.24) : Math.max(0, n - eyes);
   const ring = Math.max(0, n - eyes - mouth);
   const out = Array.from({ length: ring }, (_, k) => {
     const a = (k / ring) * Math.PI * 2 - Math.PI / 2;
@@ -64,7 +69,11 @@ export const shapePath = (kind: ShapeKind, n: number): Pt[] => {
   const E: Pt[] =
     eyes === 6
       ? [-0.5, -0.28, -0.06].flatMap(
-          (y) => [[-0.32, y], [0.32, y]] as Pt[],
+          (y) =>
+            [
+              [-0.32, y],
+              [0.32, y],
+            ] as Pt[],
         )
       : eyes === 4
         ? [
@@ -73,7 +82,12 @@ export const shapePath = (kind: ShapeKind, n: number): Pt[] => {
             [-0.32, -0.16],
             [0.32, -0.16],
           ]
-        : ([[-0.35, -0.3], [0.35, -0.3]] as Pt[]).slice(0, eyes);
+        : (
+            [
+              [-0.35, -0.3],
+              [0.35, -0.3],
+            ] as Pt[]
+          ).slice(0, eyes);
   const arc = Array.from({ length: 60 }, (_, i) => {
     const a = ((150 - i * 2) * Math.PI) / 180;
     return [Math.cos(a) * 0.66, Math.sin(a) * 0.62 - 0.02] as Pt;
@@ -82,7 +96,10 @@ export const shapePath = (kind: ShapeKind, n: number): Pt[] => {
 };
 
 /** Shared placement math for the smiley and heart layouts (prototype shape branch). */
-export const layoutShape = (kind: ShapeKind, input: LayoutInput): LayoutResult => {
+export const layoutShape = (
+  kind: ShapeKind,
+  input: LayoutInput,
+): LayoutResult => {
   const { ids, mobile } = input;
   const n = ids.length;
   const { cx, cy, aw, ah } = shapeFrame(input);

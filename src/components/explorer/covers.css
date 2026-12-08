@@ -161,10 +161,8 @@
 /* ---------- note ---------- */
 
 .xp .xp-cover .note {
-  background: #fffdf6 repeating-linear-gradient(
-    #0000 0 10.5cqw,
-    #c23d0018 10.5cqw 10.8cqw
-  );
+  background: #fffdf6
+    repeating-linear-gradient(#0000 0 10.5cqw, #c23d0018 10.5cqw 10.8cqw);
   border-left: 2.4cqw solid #c23d00;
 }
 .xp .xp-cover .note small {

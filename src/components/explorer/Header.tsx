@@ -1,4 +1,5 @@
 import { setState } from "./store";
+import { track } from "./track";
 
 const ROLES = [
   "founder",
@@ -29,6 +30,7 @@ export default function Header({ avatar }: { avatar: string }) {
           onClick={(e) => {
             e.preventDefault();
             setState({ view: "about", focusId: null });
+            track("about_opened");
           }}
         >
           about me

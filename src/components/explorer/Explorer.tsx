@@ -9,7 +9,7 @@ import SphereDrive from "./SphereDrive";
 import Stage from "./Stage";
 import { visibleCards } from "./filtering";
 import { useSearchVersion } from "./search";
-import { setState, useExplorer } from "./store";
+import { getState, setState, useExplorer } from "./store";
 import { track } from "./track";
 import { MOBILE_MAX, type ExplorerCard, type StageMetrics } from "./types";
 import "./explorer.css";
@@ -61,14 +61,17 @@ export default function Explorer({
   useEffect(() => {
     document.documentElement.classList.add("xp-on");
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setState({ view: "home", focusId: null });
+      if (e.key === "Escape" && getState().view === "about")
+        setState({ view: "home" });
     };
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);
   }, []);
 
   const open = (id: string) => {
-    track("item_focused", { item: id });
+    const { layout } = getState();
+    const type = cards.find((c) => c.id === id)?.type;
+    track("item_focused", { item: id, type, layout, via: "click" });
     setState({ view: "focus", focusId: id, selectedId: id });
   };
 

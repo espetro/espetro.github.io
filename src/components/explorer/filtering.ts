@@ -2,8 +2,7 @@ import { normalizeExplorerKey } from "@lib/explorer/taxonomy";
 import { cardMatchesQuery } from "./search";
 import type { ExplorerCard, ExplorerState } from "./types";
 
-const stars = (c: ExplorerCard) =>
-  c.cover.kind === "oss" ? c.cover.stars : 0;
+const stars = (c: ExplorerCard) => (c.cover.kind === "oss" ? c.cover.stars : 0);
 
 /** Cards that pass the current filter, tag chip and search. OSS sorts by stars. Owned by the filters package. */
 export const visibleCards = (

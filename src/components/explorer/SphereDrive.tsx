@@ -40,8 +40,7 @@ export default function SphereDrive({
   const suppressClick = useRef(false);
 
   const ids = useMemo(
-    () =>
-      visibleCards(cards, { filter, tag, family, query }).map((c) => c.id),
+    () => visibleCards(cards, { filter, tag, family, query }).map((c) => c.id),
     [cards, filter, tag, family, query],
   );
 

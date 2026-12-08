@@ -67,7 +67,9 @@ test("type filter keeps only matching item types", () => {
     "app1",
     "app2",
   ]);
-  assert.deepEqual(ids(visibleCards(cards, state({ filter: "log" }))), ["log1"]);
+  assert.deepEqual(ids(visibleCards(cards, state({ filter: "log" }))), [
+    "log1",
+  ]);
   assert.equal(visibleCards(cards, state()).length, 4);
 });
 
@@ -77,10 +79,7 @@ test("tag chip filters through the resolved family in filterKeys", () => {
     card("rust-app", "app", ["app", "rust", "systems"]),
     card("react-oss", "oss", ["oss", "react", "frontend"]),
   ];
-  const out = visibleCards(
-    cards,
-    state({ tag: "React", family: "frontend" }),
-  );
+  const out = visibleCards(cards, state({ tag: "React", family: "frontend" }));
   assert.deepEqual(ids(out), ["react-app", "react-oss"]);
 });
 

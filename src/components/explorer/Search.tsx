@@ -58,7 +58,9 @@ export default function Search({ cards }: { cards: ExplorerCard[] }) {
   if (view !== "home") return null;
 
   const empty =
-    open && query.trim() !== "" && visibleCards(cards, { filter, tag, family, query }).length === 0;
+    open &&
+    query.trim() !== "" &&
+    visibleCards(cards, { filter, tag, family, query }).length === 0;
 
   if (!open) {
     return (

@@ -18,7 +18,7 @@ export default function Cover({
 }) {
   const cover = card.cover;
   return (
-    <div className={`xp-cover${small ? " xp-cover-small" : ""}`}>
+    <div className={`xp-cover${small ? "xp-cover-small" : ""}`}>
       {cover.kind === "screenshot" ? (
         <ScreenshotCover card={card} cover={cover} small={small} />
       ) : null}
