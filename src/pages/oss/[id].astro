@@ -46,8 +46,9 @@ const formatDate = (iso: string) =>
 ---
 
 <Layout title={`${repo} · Upstream`} description={entry.data.description}>
-  <article class="oss">
-    <a class="back" href="/">← Home</a>
+  <a class="back" href="/projects/">← All projects</a>
+  <article class="oss sheet" style="--tab: var(--type-oss)">
+    <p class="sheet-tab">open source</p>
     <h1>{detail.title}</h1>
     <div class="meta">
       <span class="status upstream">Upstream</span>
@@ -150,29 +151,16 @@ const formatDate = (iso: string) =>
     }
 
     <nav class="next" aria-label="More upstream work">
-      <a href="/">← Home</a>
+      <a href="/projects/">← All projects</a>
       {next && <a href={`/oss/${next.id}/`}>Next: {next.repo} →</a>}
     </nav>
   </article>
 </Layout>
 
 <style>
-  .oss {
-    max-width: 640px;
-    padding-top: 96px;
-  }
-
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--muted-strong);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .back:hover {
-    color: var(--fg);
+  .oss h1 {
+    margin-top: 0;
+    overflow-wrap: anywhere;
   }
 
   h1 {

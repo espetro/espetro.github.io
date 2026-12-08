@@ -22,7 +22,7 @@ const { title, description } = Astro.props;
 </html>
 
 <style is:global>
-  html,
+  html:has(body.explorer-body),
   body.explorer-body {
     height: 100%;
     overflow: hidden;

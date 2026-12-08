@@ -1,7 +1,7 @@
 ---
 import Head from "@components/Head.astro";
 import Footer from "@components/Footer.astro";
-import PillNav from "@components/PillNav.astro";
+import Header, { type Section } from "@components/explorer/Header";
 
 interface Props {
   title: string;
@@ -12,28 +12,18 @@ interface Props {
 }
 
 const { title, description, image, ogType, jsonLd } = Astro.props;
-const showNewsletter = Astro.url.pathname === "/";
+const [, first] = Astro.url.pathname.split("/");
+const section = (
+  first === "oss"
+    ? "projects"
+    : ["projects", "log", "about"].includes(first)
+      ? first
+      : undefined
+) as Section | undefined;
 ---
 
 <html lang="en">
   <head>
-    <script is:inline>
-      try {
-        const storedTheme = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        document.documentElement.classList.toggle(
-          "dark",
-          storedTheme ? storedTheme === "dark" : prefersDark,
-        );
-      } catch {
-        document.documentElement.classList.toggle(
-          "dark",
-          window.matchMedia("(prefers-color-scheme: dark)").matches,
-        );
-      }
-    </script>
     <Head
       title={title}
       description={description}
@@ -43,139 +33,30 @@ const showNewsletter = Astro.url.pathname === "/";
     />
   </head>
   <body>
-    <div class="egg" id="egg" inert aria-hidden="true">
-      <div>
-        <div class="egg-in" role="region" aria-label="Back room">
-          <strong>You found the back room.</strong>
-          <label><input type="checkbox" id="egg-notes" /> Design notes</label>
-          <label><input type="checkbox" id="egg-grid" /> Layout grid</label>
-          <button class="egg-close" type="button">Close</button>
-        </div>
-      </div>
+    <div class="topbar">
+      <Header client:load current={section} />
     </div>
-    <button
-      class="curl"
-      type="button"
-      data-egg
-      aria-label="Peel back the page"
-      aria-controls="egg"
-      aria-expanded="false"></button>
-    <PillNav />
     <main class="wrap">
       <slot />
     </main>
-    <Footer showNewsletter={showNewsletter} />
+    <Footer />
   </body>
 </html>
 
 <style>
+  /* solid backdrop so scrolled text never runs under the fixed header */
+  .topbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-nav);
+    height: 84px;
+    background: var(--bg);
+  }
+
   .wrap {
     width: min(100%, var(--column));
     margin-inline: auto;
-    padding: 0 20px;
-  }
-
-  .egg {
-    display: grid;
-    grid-template-rows: 0fr;
-    background: var(--bg-elevated);
-    transition: grid-template-rows 0.6s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .egg.open {
-    grid-template-rows: 1fr;
-    box-shadow: inset 0 -1px 0 var(--border);
-  }
-
-  .egg > div {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .egg-in {
-    display: flex;
-    max-width: var(--column);
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 26px;
-    margin: 0 auto;
-    padding: 22px 20px 20px;
-    color: var(--muted-strong);
-    font-size: 13px;
-  }
-
-  .egg-in strong {
-    flex-basis: 100%;
-    color: var(--fg);
-    font: 650 16px/1.2 var(--display);
-    letter-spacing: -0.01em;
-  }
-
-  .egg-in label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--fg-soft);
-    cursor: pointer;
-    font-weight: 600;
-  }
-
-  .egg-in input {
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    accent-color: var(--accent);
-  }
-
-  .egg-close {
-    margin-left: auto;
-    padding: 5px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    background: none;
-    color: var(--muted-strong);
-    cursor: pointer;
-    font: 600 12px var(--text);
-  }
-
-  .egg-close:hover {
-    border-color: var(--fg);
-    color: var(--fg);
-  }
-
-  .curl {
-    position: fixed;
-    z-index: var(--z-curl);
-    top: 0;
-    right: 0;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 0;
-    background:
-      linear-gradient(45deg, #e6e0d6 0%, #fbfaf7 47%, transparent 50%),
-      linear-gradient(225deg, var(--accent) 0 50%, transparent 50%);
-    cursor: pointer;
-    filter: drop-shadow(-1px 2px 2px rgb(0 0 0 / 14%));
-    transform-origin: top right;
-    transition: transform 0.45s var(--spring);
-  }
-
-  .curl:hover,
-  .curl:focus-visible,
-  .curl[aria-expanded="true"] {
-    transform: scale(1.75);
-  }
-
-  :global(.dark) .curl {
-    background:
-      linear-gradient(45deg, #2a2622 0%, #3a3530 47%, transparent 50%),
-      linear-gradient(225deg, var(--accent) 0 50%, transparent 50%);
-  }
-
-  .curl:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    padding: 104px 16px 0;
   }
 
   @media (min-width: 760px) {
@@ -184,10 +65,13 @@ const showNewsletter = Astro.url.pathname === "/";
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .egg,
-    .curl {
-      transition: none;
+  @media (max-width: 600px) {
+    .topbar {
+      height: 66px;
+    }
+
+    .wrap {
+      padding-top: 84px;
     }
   }
 </style>

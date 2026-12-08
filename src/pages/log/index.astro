@@ -34,20 +34,15 @@ const years = [...byYear.keys()].sort((a, b) => Number(b) - Number(a));
   description="Notes and essays on products, AI, agents, and the work of shipping."
 >
   <div class="log-page">
-    <a class="back" href="/">← Home</a>
     <h1>Log</h1>
     <p class="intro">
       Notes and essays on products, AI, agents, and the work of shipping.
     </p>
-    <p class="anno">
-      Posts are published at immutable /log/[id] paths; short notes are authored
-      in content/notes and shown inline.
-    </p>
     <NewsletterCallout />
     {
       years.map((year) => (
-        <section class="year">
-          <h2>{year}</h2>
+        <section class="year sheet" style="--tab: var(--type-log)">
+          <h2 class="sheet-tab">{year}</h2>
           <LogList entries={byYear.get(year) ?? []} />
         </section>
       ))
@@ -56,23 +51,8 @@ const years = [...byYear.keys()].sort((a, b) => Number(b) - Number(a));
 </Layout>
 
 <style>
-  .log-page {
-    max-width: 680px;
-    padding-top: 96px;
-  }
-
-  .back {
-    color: var(--muted-strong);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .back:hover {
-    color: var(--fg);
-  }
-
   h1 {
-    margin: 20px 0 8px;
+    margin: 0 0 8px;
     font: 700 42px/1.05 var(--display);
     letter-spacing: -0.035em;
   }
@@ -84,14 +64,10 @@ const years = [...byYear.keys()].sort((a, b) => Number(b) - Number(a));
   }
 
   .year {
-    margin-top: 32px;
+    padding-block: 4px;
   }
 
-  .year h2 {
-    margin: 0 0 10px;
-    color: var(--muted);
-    font: 700 11px/1.4 var(--text);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .year :global(.entry:last-child) {
+    border-bottom: 0;
   }
 </style>

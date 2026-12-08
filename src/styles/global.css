@@ -1,17 +1,23 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+/* light only: keep dark: utilities tied to a class that is never set */
 @variant dark (&:where(.dark, .dark *));
 @import "@fontsource-variable/host-grotesk";
 
-/* ── Design Tokens: Light Mode ─────────────────────────────────────── */
+/* ── Design Tokens ─────────────────────────────────────── */
 :root {
   /* Colors */
-  --bg: #faf9f6;
-  --bg-elevated: #f0ede7;
+  --bg: #e9e8e3;
+  --sheet: #fbfaf8;
+  --type-app: #2f4bff;
+  --type-model: #b0189e;
+  --type-oss: #00733b;
+  --type-log: #c23d00;
+  --bg-elevated: #f1efea;
   --fg: #1a1a1a;
   --fg-soft: #3d3d3d;
-  --muted: #8a8580;
-  --muted-strong: #6a6660;
+  --muted: #66625c;
+  --muted-strong: #4c4944;
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.14);
   --accent: #ff6b6b;
@@ -25,9 +31,8 @@
 
   /* Typography */
   --display: "Host Grotesk Variable", "Host Grotesk", var(--text);
-  --text:
-    "Helvetica Neue", Helvetica, Inter, system-ui, -apple-system, "Segoe UI",
-    Arial, sans-serif;
+  --text: "Host Grotesk Variable", system-ui, sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
   --size-micro: 11px;
   --size-meta: 13px;
   --size-body: 15px;
@@ -53,8 +58,6 @@
   --glass-blur: blur(20px) saturate(160%);
 
   --z-nav: 5;
-  --z-curl: 6;
-  --z-grid: 50;
 
   /* Layout: single centered column at every breakpoint (mobile-first) */
   --column: 680px;
@@ -74,48 +77,6 @@
 
   /* Base */
   color-scheme: light;
-}
-
-/* ── Design Tokens: Dark Mode ──────────────────────────────────────── */
-.dark {
-  --bg: #0c0b0a;
-  --bg-elevated: #181614;
-  --fg: #f0ede7;
-  --fg-soft: #c8c5be;
-  --muted: #7a766f;
-  --muted-strong: #9a958d;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --accent: #ffb8a3;
-  --accent-soft: rgba(255, 184, 163, 0.15);
-  --live: rgb(122, 217, 183);
-  --live-soft: rgba(122, 217, 183, 0.15);
-
-  /* Back-burner: split-complementary from --accent (~0° hue → 155°) */
-  --back-burner: rgb(122, 217, 183);
-  --back-burner-soft: rgba(122, 217, 183, 0.15);
-
-  /* Glass */
-  --glass-bg: rgba(24, 22, 20, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-active-bg: rgba(255, 255, 255, 0.1);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-
-  /* Shiki: Dark */
-  --astro-code-foreground: #fafafa;
-  --astro-code-background: #09090b;
-  --astro-code-token-comment: #a19595;
-  --astro-code-token-keyword: #f47067;
-  --astro-code-token-string: #00a99a;
-  --astro-code-token-function: #6eafad;
-  --astro-code-token-constant: #b3cceb;
-  --astro-code-token-parameter: #4e8fdf;
-  --astro-code-token-string-expression: #bf7db6;
-  --astro-code-token-punctuation: #8996a3;
-  --astro-code-token-link: #8d85ff;
-
-  color-scheme: dark;
 }
 
 /* ── Base Styles ────────────────────────────────────────────────────── */
@@ -164,48 +125,34 @@ button {
   font: inherit;
 }
 
-html.theme-transitioning::view-transition-old(root),
-html.theme-transitioning::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* ── Sheets: the framed, tabbed boxes of content pages ─────────────── */
+.sheet {
+  position: relative;
+  margin-top: 40px;
+  padding: 22px 18px;
+  border: 1.5px solid var(--tab, var(--fg));
+  background: var(--sheet);
 }
 
-.anno {
-  display: none;
-  margin: 6px 0;
-  padding: 4px 8px;
-  border: 1px dashed rgb(122 90 248 / 40%);
-  border-radius: 6px;
-  background: rgb(122 90 248 / 8%);
-  color: #7a5af8;
-  font:
-    500 11px/1.4 ui-monospace,
-    monospace;
+.sheet-tab {
+  position: absolute;
+  bottom: 100%;
+  left: -1.5px;
+  margin: 0;
+  padding: 3px 7px;
+  background: var(--tab, var(--fg));
+  color: #fff;
+  font: 11px/1.5 var(--mono);
 }
 
-.show-anno .anno {
-  display: block;
+@media (min-width: 760px) {
+  .sheet {
+    padding: 28px;
+  }
 }
 
-body.show-grid::after {
-  position: fixed;
-  z-index: var(--z-grid);
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgb(255 107 107 / 10%) 0 1px,
-      transparent 1px 8px
-    ),
-    linear-gradient(
-      to right,
-      transparent calc(50% - var(--column) / 2),
-      rgb(122 90 248 / 6%) calc(50% - var(--column) / 2)
-        calc(50% + var(--column) / 2),
-      transparent calc(50% + var(--column) / 2)
-    );
-  content: "";
-  pointer-events: none;
+.wrap > .back {
+  font: 12px var(--mono);
 }
 
 /* ── Reduced Motion ─────────────────────────────────────────────────── */

@@ -1,0 +1,138 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import Cover from "@components/explorer/Cover";
+import { cardShape } from "@components/explorer/layouts/cardShape";
+import { createExplorerData } from "@lib/explorer";
+
+const [works, upstream, posts, notes] = await Promise.all([
+  getCollection("works"),
+  getCollection("upstream"),
+  getCollection("posts"),
+  getCollection("notes"),
+]);
+const { cards, details } = await createExplorerData({
+  works,
+  upstream,
+  posts,
+  notes,
+});
+const summaries = new Map(details.map((detail) => [detail.id, detail.tagline]));
+const groups = [
+  { type: "app", title: "apps" },
+  { type: "model", title: "models" },
+  { type: "oss", title: "open source contributions" },
+]
+  .map((group) => ({
+    ...group,
+    cards: cards.filter((card) => card.type === group.type),
+  }))
+  .filter((group) => group.cards.length > 0);
+const description =
+  "Apps, models and open source contributions by Quino Terrasa.";
+---
+
+<Layout title="Projects" description={description}>
+  <div class="projects">
+    <h1>Projects</h1>
+    <p class="intro">{description}</p>
+    {
+      groups.map((group) => (
+        <section style={`--tab: var(--type-${group.type})`}>
+          <h2>
+            {group.title} · {group.cards.length}
+          </h2>
+          <ul>
+            {group.cards.map((card) => (
+              <li>
+                <a href={card.href}>
+                  <div
+                    class="face"
+                    style={`aspect-ratio: ${cardShape(card.id, card.cover.kind).ratio}`}
+                    aria-hidden="true"
+                  >
+                    <Cover card={card} small={false} />
+                  </div>
+                  <h3>{card.title}</h3>
+                  <p>{summaries.get(card.id)}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Layout>
+
+<style>
+  .projects {
+    margin-inline: calc(50% - min(50vw, 540px) + 16px);
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font: 700 42px/1.05 var(--display);
+    letter-spacing: -0.035em;
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--fg-soft);
+  }
+
+  h2 {
+    display: inline-block;
+    margin: 36px 0 14px;
+    padding: 3px 7px;
+    background: var(--tab);
+    color: #fff;
+    font: 11px/1.5 var(--mono);
+  }
+
+  ul {
+    columns: 3 240px;
+    column-gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    break-inside: avoid;
+    margin-bottom: 20px;
+  }
+
+  a {
+    display: block;
+  }
+
+  .face {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border: 1.5px solid transparent;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 6px 18px #0000001a;
+    container-type: inline-size;
+  }
+
+  a:hover .face,
+  a:focus-visible .face {
+    border-color: var(--tab);
+  }
+
+  h3 {
+    margin: 8px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  li p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+</style>

@@ -73,8 +73,12 @@ const scaleLabel =
   description={seoDescription}
   image={work.data.cover?.src}
 >
-  <article class="project">
-    <a class="back" href="/#work">← All work</a>
+  <a class="back" href="/projects/">← All projects</a>
+  <article
+    class="project sheet"
+    style={`--tab: var(--type-${work.data.labels.surface === "model" ? "model" : "app"})`}
+  >
+    <p class="sheet-tab">project · {work.data.status}</p>
     <h1>
       {work.data.name}
       {
@@ -93,10 +97,6 @@ const scaleLabel =
       {work.data.since && <span>Since {formatSince(work.data.since)}</span>}
     </div>
     <p class="lede">{work.data.summary}</p>
-    <p class="anno">
-      The project summary, status, scale and primary action come from
-      content/works/{work.id}/index.md.
-    </p>
     <div class="actions">
       <a
         class="primary"
@@ -177,11 +177,6 @@ const scaleLabel =
               </>
             )}
           </dl>
-          <p class="anno">
-            Source, license, stars and latest release are read from the cached
-            repos collection in src/data/repos.json. Works without a public repo
-            omit those facts.
-          </p>
         </>
       )
     }
@@ -190,18 +185,13 @@ const scaleLabel =
       logEntries.length > 0 && (
         <>
           <h2>In the log</h2>
-          <p class="anno">
-            This list comes from posts and notes whose project reference points
-            to
-            {` ${work.id}`}.
-          </p>
           <LogList entries={logEntries} showProject={false} />
         </>
       )
     }
 
     <nav class="next" aria-label="More work">
-      <a href="/#work">← All work</a>
+      <a href="/projects/">← All projects</a>
       {
         nextWork && (
           <a href={`/projects/${nextWork.id}/`}>Next: {nextWork.data.name} →</a>
@@ -212,22 +202,8 @@ const scaleLabel =
 </Layout>
 
 <style>
-  .project {
-    max-width: 640px;
-    padding-top: 96px;
-  }
-
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--muted-strong);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .back:hover {
-    color: var(--fg);
+  h1 {
+    margin-top: 0;
   }
 
   h1 {
