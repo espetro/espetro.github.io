@@ -1,0 +1,13 @@
+{
+  "name": "webmcp-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-dependency helpers to register WebMCP tools in a page and advertise them to agents",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./discovery": "./src/discovery.ts"
+  }
+}
