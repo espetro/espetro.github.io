@@ -1,6 +1,8 @@
+import { useState } from "react";
+import Search from "./SearchBox";
 import { setState, useExplorer } from "./store";
 import { track } from "./track";
-import { FILTERS, LAYOUTS, type FilterId } from "./types";
+import { FILTERS, LAYOUTS, type ExplorerCard, type FilterId } from "./types";
 import "./controls.css";
 
 const scrollStageTop = () => {
@@ -9,8 +11,9 @@ const scrollStageTop = () => {
 };
 
 /** Layout picker and filter bar with tag chip. Ports engine3.js setLayout/setFilter. */
-export default function Controls() {
-  const { layout, filter, tag, family } = useExplorer();
+export default function Controls({ cards }: { cards: ExplorerCard[] }) {
+  const { layout, filter, tag, family, query } = useExplorer();
+  const [searching, setSearching] = useState(query !== "");
   const stepLayout = (d: number) => {
     const next =
       LAYOUTS[(LAYOUTS.indexOf(layout) + d + LAYOUTS.length) % LAYOUTS.length];
@@ -54,7 +57,7 @@ export default function Controls() {
         </button>
       </div>
       <div className="ctl xp-filters">
-        {chip ? (
+        {searching ? null : chip ? (
           <button
             className="on"
             aria-pressed={true}
@@ -74,6 +77,7 @@ export default function Controls() {
             </button>
           ))
         )}
+        <Search cards={cards} open={searching} setOpen={setSearching} />
       </div>
     </>
   );

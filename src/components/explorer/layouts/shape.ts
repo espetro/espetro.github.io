@@ -1,3 +1,4 @@
+import { hash, sizeOf } from "./cardShape";
 import type { LayoutInput, LayoutResult, Placement } from "../types";
 
 export type ShapeKind = "smiley" | "heart";
@@ -100,30 +101,41 @@ export const layoutShape = (
   kind: ShapeKind,
   input: LayoutInput,
 ): LayoutResult => {
-  const { ids, mobile } = input;
+  const { ids, mobile, shapes, zoom = 1, noise = 0 } = input;
   const n = ids.length;
   const { cx, cy, aw, ah } = shapeFrame(input);
   const fit = Math.min(1, Math.sqrt(26 / Math.max(n, 1)));
-  const w = (mobile ? 46 : 88) * Math.max(fit, 0.76);
-  const h = w / 1.45;
+  const w = (mobile ? 46 : 92) * Math.max(fit, 0.76) * zoom;
+  // shapes need to stay legible as an outline, so sizes vary half as much
+  const sizes = ids.map((id) => {
+    const shape = shapes?.[id];
+    return sizeOf(
+      w,
+      shape && { ratio: shape.ratio, scale: 1 + (shape.scale - 1) * 0.5 },
+    );
+  });
+  const maxW = Math.max(w, ...sizes.map((size) => size.w));
+  const h = Math.max(w / 1.45, ...sizes.map((size) => size.h));
   const sx = mobile ? 1 : 1.2;
   const sy = mobile ? 1.22 : 1;
   const pts = shapePath(kind, n);
   const R = Math.min(
-    (aw - w) / 2 / sx,
+    (aw - maxW) / 2 / sx,
     (ah - h) / (kind === "heart" ? 1.9 : 2) / sy,
   );
   const placements: Record<string, Placement> = {};
   ids.forEach((id, k) => {
     placements[id] = {
-      x: cx + pts[k][0] * R * sx,
-      y: cy + pts[k][1] * R * sy,
-      w,
-      h,
+      x: cx + pts[k][0] * R * sx + ((hash(id) % 21) - 10) * noise * 0.6,
+      y: cy + pts[k][1] * R * sy + ((hash(id) % 17) - 8) * noise * 0.6,
+      ...sizes[k],
       s: 1,
       o: 1,
       z: 1,
     };
   });
-  return { placements };
+  return {
+    placements,
+    field: { x: cx, y: cy, w: R * sx * 2, h: R * sy * 2 },
+  };
 };

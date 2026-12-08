@@ -44,8 +44,9 @@ const readingTimeLabel = post.body ? readingTime(post.body) : undefined;
   ogType="article"
   jsonLd={blogPostingSchema}
 >
-  <article class="post">
-    <a class="back" href="/log/">← All log</a>
+  <a class="back" href="/log/">← All log</a>
+  <article class="post sheet" style="--tab: var(--type-log)">
+    <p class="sheet-tab">log</p>
     <div class="meta">
       <time datetime={post.data.date.toISOString()}>
         {
@@ -79,24 +80,12 @@ const readingTimeLabel = post.body ? readingTime(post.body) : undefined;
 
 <style>
   .post {
-    max-width: 700px;
-    padding-top: 96px;
-  }
-
-  .back {
-    color: var(--muted-strong);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .back:hover {
-    color: var(--fg);
+    overflow-wrap: break-word;
   }
 
   .meta {
     display: flex;
     gap: 12px;
-    margin-top: 26px;
     color: var(--muted);
     font-size: 12px;
     font-weight: 600;

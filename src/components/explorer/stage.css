@@ -61,3 +61,89 @@
     transition: none;
   }
 }
+
+.xp-field {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 380;
+  border: 1px solid #16161699;
+  pointer-events: none;
+  font:
+    11px ui-monospace,
+    Menlo,
+    monospace;
+}
+.xp-field span {
+  position: absolute;
+  white-space: nowrap;
+  background: #161616;
+  color: #fff;
+  padding: 3px 7px;
+}
+.xp-field .knob {
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.xp-field .tl,
+.xp-field .tr,
+.xp-field .name {
+  top: -10px;
+}
+.xp-field .bl,
+.xp-field .br,
+.xp-field .shape {
+  bottom: -10px;
+}
+.xp-field .tl,
+.xp-field .bl {
+  left: -24px;
+}
+.xp-field .tr,
+.xp-field .br {
+  right: -24px;
+}
+.xp-field .name {
+  left: 96px;
+}
+.xp-field .shape {
+  left: 50%;
+  translate: -50% 0;
+}
+@media (max-width: 600px) {
+  .xp-field .tl,
+  .xp-field .tr,
+  .xp-field .shape {
+    display: none;
+  }
+  .xp-field .name {
+    left: -1px;
+  }
+  .xp-field .bl,
+  .xp-field .br {
+    left: -1px;
+    right: auto;
+  }
+  .xp-field .br {
+    left: auto;
+    right: -1px;
+  }
+}
+/* keeps the header and tagline readable over a scrolled grid */
+.xp-topfade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(var(--xp-bg) 70%, transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+@media (max-width: 600px) {
+  .xp-topfade {
+    height: 180px;
+  }
+}

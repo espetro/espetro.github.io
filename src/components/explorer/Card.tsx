@@ -1,17 +1,23 @@
 import { memo } from "react";
 import Cover from "./Cover";
-import type { ExplorerCard, Placement } from "./types";
+import type { ExplorerCard } from "./types";
 
 interface Props {
   card: ExplorerCard;
-  place: Placement;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  s: number;
+  o: number;
+  z: number;
   small: boolean;
   onOpen: (id: string) => void;
   onHover: (id: string | null) => void;
 }
 
 /** One positioned card. A real link, so middle click and no-JS keep working. */
-function Card({ card, place: p, small, onOpen, onHover }: Props) {
+function Card({ card, x, y, w, h, s, o, z, small, onOpen, onHover }: Props) {
   return (
     <a
       className="it"
@@ -25,13 +31,17 @@ function Card({ card, place: p, small, onOpen, onHover }: Props) {
         onOpen(card.id);
       }}
       onPointerEnter={(e) => e.pointerType === "mouse" && onHover(card.id)}
-      onPointerLeave={() => onHover(null)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && onHover(null)}
+      onFocus={(e) =>
+        e.currentTarget.matches(":focus-visible") && onHover(card.id)
+      }
+      onBlur={() => onHover(null)}
       style={{
-        width: p.w,
-        height: p.h,
-        opacity: p.o,
-        zIndex: p.z,
-        transform: `translate(${p.x - p.w / 2}px,${p.y - p.h / 2}px) scale(${p.s})`,
+        width: w,
+        height: h,
+        opacity: o,
+        zIndex: z,
+        transform: `translate(${x - w / 2}px,${y - h / 2}px) scale(${s})`,
       }}
     >
       <div className="face">

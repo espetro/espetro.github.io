@@ -3,7 +3,7 @@ import type { ExplorerState } from "./types";
 
 const initial: ExplorerState = {
   view: "home",
-  layout: "grid",
+  layout: "sphere",
   filter: "all",
   tag: null,
   family: null,
@@ -12,6 +12,9 @@ const initial: ExplorerState = {
   focusId: null,
   pinned: false,
   rot: 0.4,
+  zoom: 1,
+  noise: 0.22,
+  depth: 0.25,
   loading: false,
 };
 

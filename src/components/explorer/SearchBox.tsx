@@ -13,11 +13,21 @@ const isTyping = (target: EventTarget | null) =>
     target.tagName === "TEXTAREA" ||
     target.isContentEditable);
 
-/** Search button that expands into an input; owns the lazy search index fetch. */
-export default function Search({ cards }: { cards: ExplorerCard[] }) {
-  const { filter, tag, family, query, view } = useExplorer();
-  const [open, setOpen] = useState(false);
-  const [text, setText] = useState("");
+/**
+ * Search is one more item of the filter pill; opening it swaps the filters for
+ * an input. It closes on Escape, on the ×, or when left empty.
+ */
+export default function Search({
+  cards,
+  open,
+  setOpen,
+}: {
+  cards: ExplorerCard[];
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) {
+  const { filter, tag, family, query } = useExplorer();
+  const [text, setText] = useState(query);
   const inputRef = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -41,7 +51,7 @@ export default function Search({ cards }: { cards: ExplorerCard[] }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "/" && view === "home" && !isTyping(e.target)) {
+      if (e.key === "/" && !isTyping(e.target)) {
         e.preventDefault();
         openSearch();
       } else if (e.key === "Escape" && open) {
@@ -53,9 +63,7 @@ export default function Search({ cards }: { cards: ExplorerCard[] }) {
       removeEventListener("keydown", onKey);
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [open, view]);
-
-  if (view !== "home") return null;
+  }, [open]);
 
   const empty =
     open &&
@@ -66,50 +74,42 @@ export default function Search({ cards }: { cards: ExplorerCard[] }) {
     return (
       <button
         type="button"
-        className="xp-search xp-search-btn"
+        className="xp-search-btn"
         aria-label="search"
         onClick={openSearch}
       >
-        search
+        <span aria-hidden="true">⌕</span>
+        <span className="word"> search</span>
       </button>
     );
   }
 
   return (
-    <div className="xp-search xp-search-open">
+    <div className="xp-search-open">
       <input
         ref={inputRef}
-        type="text"
-        role="searchbox"
         className="xp-search-input"
-        placeholder="search…"
+        type="search"
         aria-label="search items"
+        placeholder="search…"
         value={text}
         onChange={(e) => {
           setText(e.target.value);
           commit(e.target.value);
         }}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") {
-            e.stopPropagation();
-            close();
-          }
+        onBlur={(e) => {
+          if (e.target.value.trim() === "") close();
         }}
       />
-      {text !== "" && (
-        <button
-          type="button"
-          className="xp-search-clear"
-          aria-label="clear search"
-          onClick={() => {
-            setText("");
-            commit("");
-          }}
-        >
-          ×
-        </button>
-      )}
-      {empty && <span className="xp-search-empty">no match</span>}
+      <button
+        type="button"
+        className="xp-search-clear"
+        aria-label="close search"
+        onClick={close}
+      >
+        ×
+      </button>
+      {empty && <span className="xp-search-empty">no results</span>}
     </div>
   );
 }

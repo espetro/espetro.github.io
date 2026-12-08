@@ -57,9 +57,7 @@ const { term } = Astro.props;
       script.setAttribute(`data-${name}`, value);
     }
 
-    script.dataset.theme = document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
+    script.dataset.theme = "light";
     root.append(script);
   };
 
