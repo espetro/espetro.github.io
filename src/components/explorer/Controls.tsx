@@ -1,10 +1,16 @@
 import { setState, useExplorer } from "./store";
-import { FILTERS, LAYOUTS } from "./types";
+import { FILTERS, LAYOUTS, type FilterId } from "./types";
+import "./controls.css";
 
-/** STUB: owned by the filters package for the filter/tag chip; layout picker is final. */
+const scrollStageTop = () => {
+  const stage = document.querySelector<HTMLElement>(".xp-stage");
+  if (stage) stage.scrollTop = 0;
+};
+
+/** Layout picker and filter bar with tag chip. Ports engine3.js setLayout/setFilter. */
 export default function Controls() {
-  const { layout, filter, tag } = useExplorer();
-  const stepLayout = (d: number) =>
+  const { layout, filter, tag, family } = useExplorer();
+  const stepLayout = (d: number) => {
     setState({
       layout:
         LAYOUTS[
@@ -12,33 +18,58 @@ export default function Controls() {
         ],
       pinned: true,
     });
+    scrollStageTop();
+  };
+  const setFilter = (f: FilterId) => {
+    setState({ filter: f, tag: null, family: null });
+    scrollStageTop();
+  };
+  const chip = tag
+    ? family && family !== tag
+      ? `${tag} → ${family} ×`
+      : `${tag} ×`
+    : null;
   return (
     <>
       <div className="ctl xp-layouts">
-        <button onClick={() => stepLayout(-1)} aria-label="previous layout">
+        <button
+          onClick={() => stepLayout(-1)}
+          aria-label="previous layout"
+          aria-pressed={false}
+        >
           ‹
         </button>
-        <button className="on" onClick={() => stepLayout(1)}>
+        <button
+          className="on"
+          onClick={() => stepLayout(1)}
+          aria-pressed={true}
+        >
           {layout}
         </button>
-        <button onClick={() => stepLayout(1)} aria-label="next layout">
+        <button
+          onClick={() => stepLayout(1)}
+          aria-label="next layout"
+          aria-pressed={false}
+        >
           ›
         </button>
       </div>
       <div className="ctl xp-filters">
-        {tag ? (
+        {chip ? (
           <button
             className="on"
-            onClick={() => setState({ tag: null, family: null, filter: "all" })}
+            aria-pressed={true}
+            onClick={() => setFilter("all")}
           >
-            {tag} ×
+            {chip}
           </button>
         ) : (
           FILTERS.map((f) => (
             <button
               key={f.id}
               className={filter === f.id ? "on" : ""}
-              onClick={() => setState({ filter: f.id })}
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
             >
               {f.label}
             </button>
