@@ -1,5 +1,5 @@
-import { setState } from "./store";
-import { track } from "./track";
+import { useEffect, useState } from "react";
+import "./header.css";
 
 const ROLES = [
   "founder",
@@ -11,30 +11,47 @@ const ROLES = [
   "OSS contributor",
 ];
 
-/** STUB: owned by the shell. Avatar, name, cycling role, nav. */
-export default function Header({ avatar }: { avatar: string }) {
+export type Section = "projects" | "log" | "about";
+
+const NAV: { id: Section; href: string; label: string }[] = [
+  { id: "projects", href: "/projects/", label: "projects" },
+  { id: "log", href: "/log/", label: "log" },
+  { id: "about", href: "/about/", label: "about me" },
+];
+
+/** Avatar, name (as in og.png), cycling role and real page links. Site wide. */
+export default function Header({ current }: { current?: Section }) {
+  const [role, setRole] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(
+      () => setRole((r) => (r + 1) % ROLES.length),
+      2600,
+    );
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <header className="xp-header">
       <a href="/" className="who">
-        <img src={avatar} alt="" />
+        <img src="/avatar.jpg" alt="" width={52} height={52} />
         <div>
-          <b>Quino Terrasa</b>
-          <span>{ROLES[0]}</span>
+          <b>
+            Quino <em>Terrasa.</em>
+          </b>
+          <span>{ROLES[role]}</span>
         </div>
       </a>
-      <nav>
-        <a href="/projects">projects</a>
-        <a href="/log">log</a>
-        <a
-          href="/about"
-          onClick={(e) => {
-            e.preventDefault();
-            setState({ view: "about", focusId: null });
-            track("about_opened");
-          }}
-        >
-          about me
-        </a>
+      <nav aria-label="Main">
+        {NAV.map((item) => (
+          <a
+            key={item.id}
+            href={item.href}
+            aria-current={current === item.id ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
       </nav>
     </header>
   );

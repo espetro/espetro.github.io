@@ -4,8 +4,8 @@ Client state lives in `store.ts` (`useExplorer()` returns the whole state, `setS
 
 | Module        | Files                                                                |
 | ------------- | -------------------------------------------------------------------- |
-| shell         | `Explorer.tsx`, `Header.tsx`, `explorer.css`, `store.ts`, `types.ts` |
-| grid          | `Stage.tsx`, `Card.tsx`, `layouts/grid.ts`                           |
+| shell         | `Explorer.tsx`, `Header.tsx` (site wide), `explorer.css`, `store.ts`, `types.ts` |
+| grid          | `Stage.tsx`, `Card.tsx`, `layouts/grid.ts`, `layouts/cardShape.ts`                         |
 | covers        | `Cover.tsx`, `covers/*`                                              |
 | selected view | `Selected.tsx`, `focusBox.ts`, `detail.ts`                           |
 | shape layouts | `layouts/sphere.ts`, `smiley.ts`, `heart.ts`                         |

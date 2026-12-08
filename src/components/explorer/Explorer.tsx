@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
 import Heatmap from "./Heatmap";
 import Header from "./Header";
 import Loader from "./Loader";
 import OpenToWork from "./OpenToWork";
-import Search from "./Search";
 import Selected from "./Selected";
 import SphereDrive from "./SphereDrive";
 import Stage from "./Stage";
@@ -19,9 +17,6 @@ import "./explorer.css";
 
 export interface ExplorerProps {
   cards: ExplorerCard[];
-  avatar: string;
-  aboutSections: AboutSection[];
-  aboutLinks: AboutLink[];
   tagline: string;
   heatmap: ExplorerHeatmapData;
 }
@@ -47,14 +42,7 @@ const useMetrics = (): StageMetrics => {
 };
 
 /** Client root of the home page. Module owners: see README in this folder. */
-export default function Explorer({
-  cards,
-  avatar,
-  aboutSections,
-  aboutLinks,
-  tagline,
-  heatmap,
-}: ExplorerProps) {
+export default function Explorer({ cards, tagline, heatmap }: ExplorerProps) {
   const metrics = useMetrics();
   const { filter, tag, family, query, view } = useExplorer();
   const searchVersion = useSearchVersion();
@@ -64,13 +52,10 @@ export default function Explorer({
   );
 
   useEffect(() => {
-    document.documentElement.classList.add("xp-on");
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && getState().view === "about")
-        setState({ view: "home" });
-    };
-    addEventListener("keydown", key);
-    return () => removeEventListener("keydown", key);
+    // client side navigation swaps <html> attributes, so set both here
+    document.documentElement.classList.add("js", "xp-on");
+    // the store outlives the page: come back to the field, not a stale focus
+    return () => setState({ view: "home", focusId: null, selectedId: null });
   }, []);
 
   const open = (id: string) => {
@@ -82,25 +67,18 @@ export default function Explorer({
 
   return (
     <div className="xp" data-view={view}>
-      <Header avatar={avatar} />
-      {view === "about" ? (
-        <About sections={aboutSections} links={aboutLinks} />
-      ) : (
-        <>
-          <Stage cards={cards} ids={ids} metrics={metrics} onOpen={open} />
-          <SphereDrive cards={cards} metrics={metrics} />
-          {view === "home" && <h1 className="xp-tagline">{tagline}</h1>}
-          {view === "home" && <Controls />}
-          <Search cards={cards} />
-          {view === "home" &&
-            (filter === "oss" ? (
-              <Heatmap heatmap={heatmap} mobile={metrics.mobile} />
-            ) : (
-              <OpenToWork />
-            ))}
-          <Selected cards={cards} ids={ids} />
-        </>
-      )}
+      <Header />
+      <Stage cards={cards} ids={ids} metrics={metrics} onOpen={open} />
+      <SphereDrive />
+      {view === "home" && <h1 className="xp-tagline">{tagline}</h1>}
+      {view === "home" && <Controls cards={cards} />}
+      {view === "home" &&
+        (filter === "oss" ? (
+          <Heatmap heatmap={heatmap} mobile={metrics.mobile} />
+        ) : (
+          <OpenToWork />
+        ))}
+      <Selected cards={cards} ids={ids} />
       <Loader cards={cards} />
     </div>
   );

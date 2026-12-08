@@ -178,6 +178,13 @@
   overflow: hidden;
   border-radius: max(3px, 1.6%);
   box-shadow: 0 6px 18px #0000001a;
+  /* appear only once the card has travelled to its place */
+  animation: xp-pan-in 0.25s 0.75s both;
+}
+@keyframes xp-pan-in {
+  from {
+    opacity: 0;
+  }
 }
 .xp-focus-pan .xp-pan {
   position: absolute;

@@ -173,7 +173,7 @@ export default function Selected({
     lastId.current = null;
     if (!previous) return;
     const target = document.querySelector(`.it[data-id="${previous}"]`);
-    if (target instanceof HTMLElement) target.focus();
+    if (target instanceof HTMLElement) target.focus({ preventScroll: true });
   }, [focusId]);
 
   // Clicking away from a focused item returns to the layout and never
