@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
+import Heatmap from "./Heatmap";
 import Header from "./Header";
 import Loader from "./Loader";
+import OpenToWork from "./OpenToWork";
 import Search from "./Search";
 import Selected from "./Selected";
 import SphereDrive from "./SphereDrive";
 import Stage from "./Stage";
 import { visibleCards } from "./filtering";
+import type { ExplorerHeatmapData } from "./heat";
 import { useSearchVersion } from "./search";
 import { getState, setState, useExplorer } from "./store";
 import { track } from "./track";
@@ -20,6 +23,7 @@ export interface ExplorerProps {
   aboutSections: AboutSection[];
   aboutLinks: AboutLink[];
   tagline: string;
+  heatmap: ExplorerHeatmapData;
 }
 
 const useMetrics = (): StageMetrics => {
@@ -49,6 +53,7 @@ export default function Explorer({
   aboutSections,
   aboutLinks,
   tagline,
+  heatmap,
 }: ExplorerProps) {
   const metrics = useMetrics();
   const { filter, tag, family, query, view } = useExplorer();
@@ -87,6 +92,12 @@ export default function Explorer({
           {view === "home" && <h1 className="xp-tagline">{tagline}</h1>}
           {view === "home" && <Controls />}
           <Search cards={cards} />
+          {view === "home" &&
+            (filter === "oss" ? (
+              <Heatmap heatmap={heatmap} mobile={metrics.mobile} />
+            ) : (
+              <OpenToWork />
+            ))}
           <Selected cards={cards} ids={ids} />
         </>
       )}
