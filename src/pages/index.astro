@@ -13,6 +13,20 @@ const [works, upstream, posts, notes] = await Promise.all([
 ]);
 const { cards } = await createExplorerData({ works, upstream, posts, notes });
 const tagline = "I build AI products people love, and the plumbing under them.";
+const typeLabels: Record<string, string> = {
+  app: "Apps",
+  model: "Models",
+  oss: "Upstream",
+  log: "Log",
+};
+const typeOrder = ["app", "model", "oss", "log"];
+const cardsByType = typeOrder
+  .map((type) => ({
+    type,
+    label: typeLabels[type],
+    items: cards.filter((card) => card.type === type),
+  }))
+  .filter((group) => group.items.length > 0);
 ---
 
 <ExplorerLayout title="Home" description={HOME.DESCRIPTION}>
@@ -25,15 +39,23 @@ const tagline = "I build AI products people love, and the plumbing under them.";
   />
   <!-- Every item stays a plain link for crawlers and visitors without JavaScript. -->
   <nav class="xp-links" aria-label="All items">
-    <ul>
-      {
-        cards.map((card) => (
-          <li>
-            <a href={card.href}>{card.title}</a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      cardsByType.map((group) => (
+        <section>
+          <h2>{group.label}</h2>
+          <ul>
+            {group.items.map((card) => (
+              <li>
+                <a href={card.href}>
+                  <span class="xp-type">{typeLabels[card.type]}</span>{" "}
+                  {card.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </nav>
 </ExplorerLayout>
 
@@ -54,5 +76,50 @@ const tagline = "I build AI products people love, and the plumbing under them.";
     overflow: auto;
     padding: 90px 24px;
     background: #e9e8e3;
+    color: #17181c;
+    font-family: system-ui, sans-serif;
+  }
+
+  html:not(.xp-on) .xp-links section {
+    margin-bottom: 28px;
+  }
+
+  html:not(.xp-on) .xp-links h2 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  html:not(.xp-on) .xp-links ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  html:not(.xp-on) .xp-links li {
+    padding: 4px 0;
+  }
+
+  html:not(.xp-on) .xp-links a {
+    color: inherit;
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  html:not(.xp-on) .xp-links a:hover {
+    text-decoration: underline;
+  }
+
+  .xp-type {
+    display: inline-block;
+    min-width: 52px;
+    color: var(--muted, #6b6f76);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 </style>
