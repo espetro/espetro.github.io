@@ -3,6 +3,7 @@ import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
 import Header from "./Header";
 import Selected from "./Selected";
+import SphereDrive from "./SphereDrive";
 import Stage from "./Stage";
 import { visibleCards } from "./filtering";
 import { setState, useExplorer } from "./store";
@@ -75,6 +76,7 @@ export default function Explorer({
       ) : (
         <>
           <Stage cards={cards} ids={ids} metrics={metrics} onOpen={open} />
+          <SphereDrive cards={cards} metrics={metrics} />
           {view === "home" && <h1 className="xp-tagline">{tagline}</h1>}
           {view === "home" && <Controls />}
           <Selected cards={cards} ids={ids} />
