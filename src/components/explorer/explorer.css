@@ -78,6 +78,14 @@
   font-weight: 500;
   pointer-events: none;
 }
+/* Between phone and desktop the centered tagline would run into the nav;
+   drop it below the header row and keep it clear of the search pill. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .xp-tagline {
+    top: 76px;
+    max-width: min(520px, calc(100vw - 220px));
+  }
+}
 .xp-stage {
   position: fixed;
   inset: 0;
