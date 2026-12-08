@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "validate": "tsx validate.ts",
     "refresh:contributions": "tsx src/scripts/refresh-contributions.ts",
+    "test": "node --import tsx --test src/**/*.test.ts",
     "refresh:repos": "tsx src/scripts/refresh-repos.ts",
     "works:new": "tsx src/scripts/works-new.ts"
   },

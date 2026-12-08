@@ -8,15 +8,10 @@ const UPSTREAM_DIR = path.resolve(import.meta.dirname, "../../content/upstream")
 const UPSTREAM_OUT = path.resolve(import.meta.dirname, "../data/upstream.json");
 
 // Identities the user publishes under, matched against the Co-authored-by
-// trailer. GitHub's commit search indexes the trailer text, so searching by
-// the GitHub username or the noreply email finds the same commits; the local
-// check below keeps only real trailer lines.
-const COAUTHOR_IDENTITIES = [
-  "espetro",
-  "26749475+espetro@users.noreply.github.com",
-  "josocjoq",
-  "oss@illo.fyi",
-];
+// trailer. GitHub's commit search indexes the whole trailer text, so a single
+// search per identity finds the commits; the noreply email
+// (26749475+espetro@users.noreply.github.com) is covered by "espetro".
+const COAUTHOR_IDENTITIES = ["espetro", "josocjoq", "oss@illo.fyi"];
 
 interface SearchResultItem {
   title: string;
@@ -87,6 +82,41 @@ async function ghJson<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+// The search API allows only 30 requests a minute. A refresh needs more than
+// that across the tracked repos, so wait out the limit instead of falling
+// back to stale counts. `x-ratelimit-remaining` tells us when the budget is
+// spent; `x-ratelimit-reset` says when it comes back.
+async function waitForSearchBudget(): Promise<void> {
+  const response = await fetch(`${API_URL}/rate_limit`, {
+    headers: requestHeaders(),
+  });
+  if (!response.ok) return;
+  const body = (await response.json()) as {
+    resources?: { search?: { remaining: number; reset: number } };
+  };
+  const search = body.resources?.search;
+  if (!search || search.remaining > 0) return;
+  const waitSeconds = Math.max(1, search.reset - Math.floor(Date.now() / 1000));
+  console.warn(
+    `Search rate limit exhausted; waiting ${waitSeconds}s before retrying.`,
+  );
+  await new Promise((resolve) => setTimeout(resolve, waitSeconds * 1000 + 1000));
+}
+
+// Search endpoints are the only rate-limited ones used here; retry them
+// after the budget resets.
+async function ghSearchJson<T>(url: string): Promise<T> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const response = await fetch(url, { headers: requestHeaders() });
+    if (response.ok) return (await response.json()) as T;
+    if (response.status !== 403 && response.status !== 429) {
+      throw apiError(response, url);
+    }
+    await waitForSearchBudget();
+  }
+  throw apiError(response, url);
+}
+
 // Authored and co-authored counts as shipped work: the authored query catches
 // PRs opened by the user; the mentions query catches PRs opened by others that
 // credit the user's work via a Co-authored-by trailer (verified per commit
@@ -130,22 +160,15 @@ interface CommitMessage {
 }
 
 // A mentions hit is co-authored when one of the PR's commits carries a
-// Co-authored-by trailer naming the user. Match the literal email in angle
-// brackets — the canonical trailer shape — for each identity the user
-// publishes under. The wrapper name and case are irrelevant after the
-// message is lower-cased. Search returns issue-style API URLs; swap
-// /issues/ for /pulls/ to hit the commits endpoint.
+// Co-authored-by trailer naming the user. The trailer name and case are
+// irrelevant; the identities the user publishes under are matched instead.
+// Search returns issue-style API URLs; swap /issues/ for /pulls/ to hit the
+// commits endpoint.
 async function isCoAuthored(apiUrl: string): Promise<boolean> {
   const commits = await ghJson<CommitMessage[]>(
     apiUrl.replace("/issues/", "/pulls/") + "/commits",
   );
-  const needles = COAUTHOR_IDENTITIES.map((identity) =>
-    identity.toLowerCase(),
-  );
-  return commits.some(({ commit }) => {
-    const message = commit.message.toLowerCase();
-    return needles.some((needle) => message.includes(needle));
-  });
+  return commits.some(({ commit }) => hasCoAuthorTrailer(commit.message));
 }
 
 interface TimelineCrossReference {
@@ -184,7 +207,7 @@ async function linkedPrsForClosedIssues(): Promise<SearchResultItem[]> {
   url.searchParams.set("sort", "updated");
   url.searchParams.set("order", "desc");
   url.searchParams.set("per_page", "50");
-  const { items } = await ghJson<{ items: SearchResultItem[] }>(
+  const { items } = await ghSearchJson<{ items: SearchResultItem[] }>(
     url.toString(),
   );
 
@@ -219,13 +242,21 @@ async function linkedPrsForClosedIssues(): Promise<SearchResultItem[]> {
 // The tracked upstream repos are content: one folder per repo under
 // content/upstream, each index.md carrying a `repo: owner/name` frontmatter
 // line. Adding a folder is all it takes to track a new repo.
-async function upstreamRepos(): Promise<string[]> {
-  const entries = await readdir(UPSTREAM_DIR, { withFileTypes: true });
+export async function upstreamRepos(
+  upstreamDir: string = UPSTREAM_DIR,
+): Promise<string[]> {
+  let entries;
+  try {
+    entries = await readdir(upstreamDir, { withFileTypes: true });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
   const repos: string[] = [];
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     const source = await readFile(
-      path.join(UPSTREAM_DIR, entry.name, "index.md"),
+      path.join(upstreamDir, entry.name, "index.md"),
       "utf-8",
     );
     const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -241,7 +272,7 @@ async function upstreamRepos(): Promise<string[]> {
 // one of the user's identities. Matching the trailer line (not just the
 // needle anywhere in the message) avoids counting commits that merely
 // mention the user in the body.
-function hasCoAuthorTrailer(message: string): boolean {
+export function hasCoAuthorTrailer(message: string): boolean {
   for (const line of message.split("\n")) {
     const trimmed = line.trim().toLowerCase();
     if (!trimmed.startsWith("co-authored-by:")) continue;
@@ -276,7 +307,9 @@ async function coAuthoredCommitsFor(
     const url = new URL(`${API_URL}/search/commits`);
     url.searchParams.set("q", `repo:${repo} co-authored-by:${identity}`);
     url.searchParams.set("per_page", "100");
-    const page = await ghJson<{ items: CommitSearchItem[] }>(url.toString());
+    const page = await ghSearchJson<{ items: CommitSearchItem[] }>(
+      url.toString(),
+    );
     for (const item of page.items ?? []) seen.set(item.sha, item);
   }
 
@@ -315,7 +348,9 @@ async function searchTotal(query: string): Promise<number> {
   const url = new URL(`${API_URL}/search/issues`);
   url.searchParams.set("q", query);
   url.searchParams.set("per_page", "1");
-  const { total_count } = await ghJson<{ total_count: number }>(url.toString());
+  const { total_count } = await ghSearchJson<{ total_count: number }>(
+    url.toString(),
+  );
   return total_count;
 }
 
@@ -370,10 +405,10 @@ async function main() {
     mergedMentioned,
     linkedPrs,
   ] = await Promise.all([
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("authored", "open")),
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("authored", "merged")),
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "open")),
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "merged")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("authored", "open")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("authored", "merged")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "open")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "merged")),
     linkedPrsForClosedIssues(),
   ]);
 
@@ -516,7 +551,11 @@ async function fetchCalendar(): Promise<CalendarDay[]> {
   );
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-});
+// Only run when invoked directly, so tests can import the helpers above
+// without hitting the network.
+if (process.argv[1] && import.meta.filename === path.resolve(process.argv[1])) {
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  });
+}
