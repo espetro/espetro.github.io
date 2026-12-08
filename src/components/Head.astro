@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import Main from "../scripts/Main.astro";
+import WebMcp from "../scripts/WebMcp.astro";
 
 interface Props {
   title: string;
@@ -96,3 +97,4 @@ const personSchema = {
 <ClientRouter />
 
 <Main />
+<WebMcp />

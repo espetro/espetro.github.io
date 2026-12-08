@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { SITE } from "@consts";
+import { AGENT_SKILL } from "@lib/agent-skill";
 import { createLogItems } from "@lib/log";
 import { publishedWorks, sortWorks } from "@lib/works";
 
@@ -35,6 +36,9 @@ export const GET: APIRoute = async ({ site }) => {
     `# ${SITE.TITLE}`,
     "",
     `> ${SITE.DESCRIPTION}`,
+    "",
+    "## For agents",
+    `- [Agent skill and WebMCP tools](${new URL(AGENT_SKILL.path, site!).href})`,
     "",
     "## Contact",
     `- Email: ${SITE.EMAIL}`,

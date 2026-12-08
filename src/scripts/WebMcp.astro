@@ -1,0 +1,10 @@
+<script>
+  // Runs once per visit: the document, and so the registration, survives
+  // client-side navigation.
+  import { registerTools } from "webmcp-tools";
+  import { siteTools } from "@lib/agent-tools";
+
+  registerTools(siteTools, {
+    onError: (error, tool) => console.warn(`WebMCP: ${tool.name}`, error),
+  });
+</script>
