@@ -9,7 +9,8 @@ const STAR_FLOOR = 50;
  * Upstream work: the project's preview on top, and a dark bar with the owner
  * avatar, the repo name, the owner (muted) and the star count. Stars are
  * hidden under fifty. The yellow standing badge shows the rank, when there is
- * one.
+ * one. Small covers drop the badge and the extra text, they are read at a
+ * glance.
  */
 export default function OssCover({
   card,
@@ -25,9 +26,7 @@ export default function OssCover({
       <div className="pvw">
         <img
           className="pv"
-          src={
-            small ? cover.thumbnails.small.src : cover.thumbnails.grid.src
-          }
+          src={small ? cover.thumbnails.small.src : cover.thumbnails.grid.src}
           alt={`${card.title} preview`}
           loading="lazy"
           decoding="async"
@@ -39,8 +38,8 @@ export default function OssCover({
       <div className="by">
         <img src={cover.avatar.src} alt="" loading="lazy" decoding="async" />
         <b>{card.title}</b>
-        <span className="ow">{cover.owner}</span>
-        {cover.stars >= STAR_FLOOR ? (
+        {small ? null : <span className="ow">{cover.owner}</span>}
+        {!small && cover.stars >= STAR_FLOOR ? (
           <em>★ {compactStars(cover.stars)}</em>
         ) : null}
       </div>

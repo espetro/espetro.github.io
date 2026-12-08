@@ -22,9 +22,8 @@ export default function PosterCover({
   const [a, b, ink] = cover.palette;
   const hasName = cover.headline !== card.title;
   const headline = cover.headline;
-  const max = small ? MAX_FONT_SMALL : MAX_FONT;
   const size = Math.min(
-    max,
+    small ? MAX_FONT_SMALL : MAX_FONT,
     (hasName ? 118 : 140) / Math.max(headline.length, 1),
   );
   const blob = card.title.length % 3;
@@ -37,7 +36,7 @@ export default function PosterCover({
       {small ? null : <i className={`blob b${blob}`} />}
       <small>{cover.label}</small>
       <b style={{ fontSize: `${size}cqw` }}>{headline}</b>
-      {hasName ? <small className="nm">{card.title}</small> : null}
+      {hasName && !small ? <small className="nm">{card.title}</small> : null}
     </div>
   );
 }

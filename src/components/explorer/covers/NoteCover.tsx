@@ -6,6 +6,7 @@ type Cover = Extract<ExplorerCard["cover"], { kind: "note" }>;
 export default function NoteCover({
   card,
   cover,
+  small,
 }: {
   card: ExplorerCard;
   cover: Cover;
@@ -15,7 +16,9 @@ export default function NoteCover({
     <div className="c note">
       <small>{cover.date}</small>
       <b>{card.title}</b>
-      <span>{cover.projectName ? `on ${cover.projectName}` : "log"}</span>
+      <span>
+        {small ? null : cover.projectName ? `on ${cover.projectName}` : "log"}
+      </span>
     </div>
   );
 }

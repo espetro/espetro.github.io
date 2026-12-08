@@ -193,21 +193,49 @@
 
 /* ---------- small covers (shape layouts) ---------- */
 
+/* Shape layout cards are small, so the type gets bigger relative to the card
+   and the decoration goes away. */
+.xp .xp-cover-small .c {
+  padding: 8cqw;
+}
 .xp .xp-cover-small .poster b {
-  font-size: 12cqw;
+  font-size: 14cqw;
+}
+.xp .xp-cover-small .poster small {
+  font-size: 9cqw;
+}
+.xp .xp-cover-small .poster .nm {
+  font-size: 10cqw;
 }
 .xp .xp-cover-small .note b {
+  font-size: 13cqw;
+  -webkit-line-clamp: 3;
+}
+.xp .xp-cover-small .note small {
   font-size: 9cqw;
-  -webkit-line-clamp: 2;
+}
+.xp .xp-cover-small .note span {
+  font-size: 9cqw;
 }
 .xp .xp-cover-small .blob {
   display: none;
 }
 .xp .xp-cover-small .by {
-  height: 22cqw;
+  height: 26cqw;
+  gap: 5cqw;
+  padding: 0 7cqw;
+  font-size: 9cqw;
+}
+.xp .xp-cover-small .by img {
+  width: 18cqw;
+  height: 18cqw;
+  border-radius: 4cqw;
+}
+.xp .xp-cover-small .by b {
+  font-size: 11cqw;
 }
 .xp .xp-cover-small .pvw {
-  height: calc(100% - 22cqw);
+  height: calc(100% - 26cqw);
 }
 
 /* ---------- fallback without container query support ---------- */
