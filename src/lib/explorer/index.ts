@@ -466,6 +466,20 @@ export const createHeatmap = (): ExplorerHeatmapCell[] =>
               : 4,
   }));
 
+const interleaveByType = (lanes: ExplorerDetail[][]) => {
+  const details: ExplorerDetail[] = [];
+  for (let index = 0; ; index += 1) {
+    let found = false;
+    for (const lane of lanes) {
+      const detail = lane[index];
+      if (!detail) continue;
+      details.push(detail);
+      found = true;
+    }
+    if (!found) return details;
+  }
+};
+
 /** Adopts content collections and generated GitHub data into explorer view data. */
 export const createExplorerData = async ({
   works,
@@ -473,11 +487,11 @@ export const createExplorerData = async ({
   posts,
   notes,
 }: ExplorerCollections): Promise<ExplorerData> => {
-  const details = [
-    ...(await workDetails(works)),
-    ...(await upstreamDetails(upstream)),
-    ...logDetails(posts, notes, publishedWorks(works)),
-  ];
+  const details = interleaveByType([
+    await workDetails(works),
+    await upstreamDetails(upstream),
+    logDetails(posts, notes, publishedWorks(works)),
+  ]);
 
   const seen = new Map<string, number>();
   for (const detail of details) {
