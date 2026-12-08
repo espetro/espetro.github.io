@@ -9,7 +9,7 @@ export const SITE: Site = {
   TITLE: "Quino Terrasa",
   DESCRIPTION:
     "Product & Forward-Deployed Engineer. I take AI ideas from a real user problem to a shipped product.",
-  EMAIL: "quinoterrasa.alibi366@passfwd.com",
+  EMAIL: "hey@illo.fyi",
   NEWSLETTER_URL:
     import.meta.env?.PUBLIC_NEWSLETTER_URL ?? "https://josocjoq.substack.com/",
   SHOW_SPEAKING: false,
