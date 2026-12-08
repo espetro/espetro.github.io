@@ -1,0 +1,302 @@
+/*
+ * Cover faces for the explorer cards. Ported from the prototype cover system
+ * (engine3.js `face()` and its css): landing still, upstream preview, poster
+ * and ruled note. Sizes use container query units, the card face is the
+ * container.
+ */
+
+.xp .xp-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.xp .xp-cover .fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.xp .xp-cover .c {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7cqw;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ---------- upstream (oss) ---------- */
+
+.xp .xp-cover .oss {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.xp .xp-cover .pvw {
+  position: relative;
+  height: calc(100% - 17cqw);
+  min-width: 0;
+}
+.xp .xp-cover .pv {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.xp .xp-cover .rank {
+  position: absolute;
+  right: 3cqw;
+  bottom: 3cqw;
+  background: #ffd84a;
+  color: #161616;
+  font-weight: 800;
+  font-size: 6cqw;
+  padding: 1.6cqw 3cqw;
+  border-radius: 2cqw;
+  transform: rotate(-3deg);
+  box-shadow: 0 1cqw 3cqw #0004;
+  max-width: calc(100% - 6cqw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xp .xp-cover .by {
+  height: 17cqw;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 0 4cqw;
+  background: #101a14;
+  color: #fff;
+  font-size: 6.2cqw;
+  white-space: nowrap;
+  min-width: 0;
+}
+.xp .xp-cover .by img {
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 2cqw;
+  background: #fff;
+  flex: none;
+}
+.xp .xp-cover .by b {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 7cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xp .xp-cover .by .ow {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  opacity: 0.6;
+  font-size: 5.4cqw;
+}
+.xp .xp-cover .by em {
+  margin-left: auto;
+  flex: none;
+  font:
+    700 6.4cqw ui-monospace,
+    Menlo,
+    monospace;
+  color: #ffd84a;
+}
+
+/* ---------- poster ---------- */
+
+.xp .xp-cover .poster {
+  position: relative;
+  isolation: isolate;
+}
+.xp .xp-cover .poster small {
+  font:
+    5.8cqw ui-monospace,
+    Menlo,
+    monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xp .xp-cover .poster b {
+  font-size: 23cqw;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xp .xp-cover .poster .nm {
+  font-size: 7.5cqw;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xp .xp-cover .blob {
+  position: absolute;
+  z-index: -1;
+  right: -8cqw;
+  top: -10cqw;
+  width: 46cqw;
+  height: 46cqw;
+  background: #ffffff38;
+  border-radius: 50%;
+}
+.xp .xp-cover .blob.b1 {
+  border-radius: 12cqw;
+  transform: rotate(24deg);
+}
+.xp .xp-cover .blob.b2 {
+  background: none;
+  border: 8cqw solid #ffffff38;
+}
+
+/* ---------- note ---------- */
+
+.xp .xp-cover .note {
+  background: #fffdf6
+    repeating-linear-gradient(#0000 0 10.5cqw, #c23d0018 10.5cqw 10.8cqw);
+  border-left: 2.4cqw solid #c23d00;
+}
+.xp .xp-cover .note small {
+  font:
+    5.8cqw ui-monospace,
+    Menlo,
+    monospace;
+  color: #c23d00;
+}
+.xp .xp-cover .note b {
+  font-size: 8.4cqw;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.xp .xp-cover .note span {
+  font-size: 5.6cqw;
+  opacity: 0.55;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- small covers (shape layouts) ---------- */
+
+/* Shape layout cards are small, so the type gets bigger relative to the card
+   and the decoration goes away. */
+.xp .xp-cover-small .c {
+  padding: 8cqw;
+}
+.xp .xp-cover-small .poster b {
+  font-size: 14cqw;
+}
+.xp .xp-cover-small .poster small {
+  font-size: 9cqw;
+}
+.xp .xp-cover-small .poster .nm {
+  font-size: 10cqw;
+}
+.xp .xp-cover-small .note b {
+  font-size: 13cqw;
+  -webkit-line-clamp: 3;
+}
+.xp .xp-cover-small .note small {
+  font-size: 9cqw;
+}
+.xp .xp-cover-small .note span {
+  font-size: 9cqw;
+}
+.xp .xp-cover-small .blob {
+  display: none;
+}
+.xp .xp-cover-small .by {
+  height: 26cqw;
+  gap: 5cqw;
+  padding: 0 7cqw;
+  font-size: 9cqw;
+}
+.xp .xp-cover-small .by img {
+  width: 18cqw;
+  height: 18cqw;
+  border-radius: 4cqw;
+}
+.xp .xp-cover-small .by b {
+  font-size: 11cqw;
+}
+.xp .xp-cover-small .pvw {
+  height: calc(100% - 26cqw);
+}
+
+/* ---------- fallback without container query support ---------- */
+
+@supports not (font-size: 1cqw) {
+  .xp .xp-cover .c {
+    padding: 7px;
+  }
+  .xp .xp-cover .pvw {
+    height: calc(100% - 28px);
+  }
+  .xp .xp-cover .rank {
+    right: 5px;
+    bottom: 5px;
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+  .xp .xp-cover .by {
+    height: 28px;
+    gap: 5px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  .xp .xp-cover .by img {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+  }
+  .xp .xp-cover .by b {
+    font-size: 12px;
+  }
+  .xp .xp-cover .by .ow {
+    font-size: 10px;
+  }
+  .xp .xp-cover .by em {
+    font-size: 11px;
+  }
+  .xp .xp-cover .poster small {
+    font-size: 10px;
+  }
+  .xp .xp-cover .poster b {
+    font-size: 44px;
+  }
+  .xp .xp-cover .poster .nm {
+    font-size: 13px;
+  }
+  .xp .xp-cover .blob {
+    right: -14px;
+    top: -18px;
+    width: 90px;
+    height: 90px;
+  }
+  .xp .xp-cover .note {
+    border-left-width: 4px;
+  }
+  .xp .xp-cover .note small {
+    font-size: 10px;
+  }
+  .xp .xp-cover .note b {
+    font-size: 16px;
+  }
+  .xp .xp-cover .note span {
+    font-size: 10px;
+  }
+}

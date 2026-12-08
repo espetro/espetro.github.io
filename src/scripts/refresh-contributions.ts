@@ -1,11 +1,17 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { GITHUB } from "../consts";
 
 const API_URL = "https://api.github.com";
 const EXCLUDED_OWNERS = ["bolojs", "browser-containers", "i-amrita"];
-const MAX_MENTIONED_TOTAL = 7;
-const MAX_MENTIONED_PER_REPO = 2;
+const UPSTREAM_DIR = path.resolve(import.meta.dirname, "../../content/upstream");
+const UPSTREAM_OUT = path.resolve(import.meta.dirname, "../data/upstream.json");
+
+// Identities the user publishes under, matched against the Co-authored-by
+// trailer. GitHub's commit search indexes the whole trailer text, so a single
+// search per identity finds the commits; the noreply email
+// (26749475+espetro@users.noreply.github.com) is covered by "espetro".
+const COAUTHOR_IDENTITIES = ["espetro", "josocjoq", "oss@illo.fyi"];
 
 interface SearchResultItem {
   title: string;
@@ -17,6 +23,7 @@ interface SearchResultItem {
 
 interface RepoDetail {
   stargazers_count: number;
+  default_branch: string;
 }
 
 interface PullRequest {
@@ -28,6 +35,19 @@ interface PullRequest {
   state: "merged" | "open";
   credit: "authored" | "co-authored" | "mentioned";
   updatedAt: string;
+}
+
+interface UpstreamStats {
+  repo: string;
+  stars: number;
+  merged: number;
+  open: number;
+  coAuthoredCommits: number;
+}
+
+interface UpstreamCache {
+  generatedAt: string;
+  repos: UpstreamStats[];
 }
 
 class RateLimitError extends Error {}
@@ -60,6 +80,45 @@ async function ghJson<T>(url: string): Promise<T> {
   const response = await fetch(url, { headers: requestHeaders() });
   if (!response.ok) throw apiError(response, url);
   return (await response.json()) as T;
+}
+
+// The search API allows only 30 requests a minute. A refresh needs more than
+// that across the tracked repos, so wait out the limit instead of falling
+// back to stale counts. `x-ratelimit-remaining` tells us when the budget is
+// spent; `x-ratelimit-reset` says when it comes back.
+async function waitForSearchBudget(): Promise<void> {
+  const response = await fetch(`${API_URL}/rate_limit`, {
+    headers: requestHeaders(),
+  });
+  if (!response.ok) return;
+  const body = (await response.json()) as {
+    resources?: { search?: { remaining: number; reset: number } };
+  };
+  const search = body.resources?.search;
+  if (!search || search.remaining > 0) return;
+  const waitSeconds = Math.max(1, search.reset - Math.floor(Date.now() / 1000));
+  console.warn(
+    `Search rate limit exhausted; waiting ${waitSeconds}s before retrying.`,
+  );
+  await new Promise((resolve) => setTimeout(resolve, waitSeconds * 1000 + 1000));
+}
+
+// Search endpoints are the only rate-limited ones used here; retry them
+// after the budget resets.
+async function ghSearchJson<T>(url: string): Promise<T> {
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const response = await fetch(url, { headers: requestHeaders() });
+    if (response.ok) return (await response.json()) as T;
+    lastStatus = response.status;
+    if (response.status !== 403 && response.status !== 429) {
+      throw apiError(response, url);
+    }
+    await waitForSearchBudget();
+  }
+  throw new Error(
+    `GitHub API request failed: ${lastStatus} ${url} (rate limit did not recover)`,
+  );
 }
 
 // Authored and co-authored counts as shipped work: the authored query catches
@@ -105,24 +164,15 @@ interface CommitMessage {
 }
 
 // A mentions hit is co-authored when one of the PR's commits carries a
-// Co-authored-by trailer naming the user. Match the literal email in angle
-// brackets — the canonical trailer shape — for each identity the user
-// publishes under. The wrapper name and case are irrelevant after the
-// message is lower-cased. Search returns issue-style API URLs; swap
-// /issues/ for /pulls/ to hit the commits endpoint.
+// Co-authored-by trailer naming the user. The trailer name and case are
+// irrelevant; the identities the user publishes under are matched instead.
+// Search returns issue-style API URLs; swap /issues/ for /pulls/ to hit the
+// commits endpoint.
 async function isCoAuthored(apiUrl: string): Promise<boolean> {
   const commits = await ghJson<CommitMessage[]>(
     apiUrl.replace("/issues/", "/pulls/") + "/commits",
   );
-  const needles = [
-    "<26749475+espetro@users.noreply.github.com>",
-    "<josocjoq+dev@pm.me>",
-    "<oss@illo.fyi>",
-  ];
-  return commits.some(({ commit }) => {
-    const message = commit.message.toLowerCase();
-    return needles.some((needle) => message.includes(needle));
-  });
+  return commits.some(({ commit }) => hasCoAuthorTrailer(commit.message));
 }
 
 interface TimelineCrossReference {
@@ -161,7 +211,7 @@ async function linkedPrsForClosedIssues(): Promise<SearchResultItem[]> {
   url.searchParams.set("sort", "updated");
   url.searchParams.set("order", "desc");
   url.searchParams.set("per_page", "50");
-  const { items } = await ghJson<{ items: SearchResultItem[] }>(
+  const { items } = await ghSearchJson<{ items: SearchResultItem[] }>(
     url.toString(),
   );
 
@@ -193,6 +243,182 @@ async function linkedPrsForClosedIssues(): Promise<SearchResultItem[]> {
   return found;
 }
 
+// The tracked upstream repos are content: one folder per repo under
+// content/upstream, each index.md carrying a `repo: owner/name` frontmatter
+// line. Adding a folder is all it takes to track a new repo.
+export async function upstreamRepos(
+  upstreamDir: string = UPSTREAM_DIR,
+): Promise<string[]> {
+  let entries;
+  try {
+    entries = await readdir(upstreamDir, { withFileTypes: true });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+  const repos: string[] = [];
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const source = await readFile(
+      path.join(upstreamDir, entry.name, "index.md"),
+      "utf-8",
+    );
+    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const repo = frontmatter?.[1]
+      .match(/^repo:\s*["']?([^"'#\s]+)["']?\s*$/m)?.[1]
+      ?.trim();
+    if (repo) repos.push(repo);
+  }
+  return repos.sort((a, b) => a.localeCompare(b));
+}
+
+// True when the commit message carries a Co-authored-by trailer line naming
+// one of the user's identities. Matching the trailer line (not just the
+// needle anywhere in the message) avoids counting commits that merely
+// mention the user in the body.
+export function hasCoAuthorTrailer(message: string): boolean {
+  for (const line of message.split("\n")) {
+    const trimmed = line.trim().toLowerCase();
+    if (!trimmed.startsWith("co-authored-by:")) continue;
+    if (
+      COAUTHOR_IDENTITIES.some((identity) =>
+        trimmed.includes(identity.toLowerCase()),
+      )
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+interface CommitSearchItem {
+  sha: string;
+  commit: { message: string };
+}
+
+// Default-branch commits that credit the user in a Co-authored-by trailer,
+// even when no PR of theirs was merged and they are not mentioned (this is
+// how vercel-labs/scriptc credits them). Candidates come from the commit
+// search, which indexes trailer text; each is confirmed locally and checked
+// to be on the repo's default branch, so a commit that only ever lived on a
+// feature branch is not counted.
+async function coAuthoredCommitsFor(
+  repo: string,
+  defaultBranch: string,
+): Promise<number> {
+  const seen = new Map<string, CommitSearchItem>();
+  for (const identity of COAUTHOR_IDENTITIES) {
+    const url = new URL(`${API_URL}/search/commits`);
+    url.searchParams.set("q", `repo:${repo} co-authored-by:${identity}`);
+    url.searchParams.set("per_page", "100");
+    const page = await ghSearchJson<{ items: CommitSearchItem[] }>(
+      url.toString(),
+    );
+    for (const item of page.items ?? []) seen.set(item.sha, item);
+  }
+
+  let count = 0;
+  for (const [sha, item] of seen) {
+    if (!hasCoAuthorTrailer(item.commit.message)) continue;
+    const compare = await ghJson<{ ahead_by?: number; behind_by?: number }>(
+      `${API_URL}/repos/${repo}/compare/${encodeURIComponent(
+        defaultBranch,
+      )}...${sha}`,
+    );
+    if (compare.ahead_by === 0) count += 1;
+  }
+  return count;
+}
+
+async function upstreamStatsFor(repo: string): Promise<UpstreamStats> {
+  const detail = await ghJson<RepoDetail>(
+    `${API_URL}/repos/${repo.split("/").map(encodeURIComponent).join("/")}`,
+  );
+  const [open, merged, coAuthoredCommits] = await Promise.all([
+    searchTotal(`repo:${repo} is:pr author:${GITHUB.USER} is:open`),
+    searchTotal(`repo:${repo} is:pr author:${GITHUB.USER} is:merged`),
+    coAuthoredCommitsFor(repo, detail.default_branch),
+  ]);
+  return {
+    repo,
+    stars: detail.stargazers_count,
+    merged,
+    open,
+    coAuthoredCommits,
+  };
+}
+
+async function searchTotal(query: string): Promise<number> {
+  const url = new URL(`${API_URL}/search/issues`);
+  url.searchParams.set("q", query);
+  url.searchParams.set("per_page", "1");
+  const { total_count } = await ghSearchJson<{ total_count: number }>(
+    url.toString(),
+  );
+  return total_count;
+}
+
+// A failed or rate-limited request must not overwrite good data with zeros:
+// read the existing cache first and keep each repo's previous counts when
+// the fresh fetch did not complete.
+async function readUpstreamCache(): Promise<UpstreamCache | null> {
+  try {
+    return JSON.parse(await readFile(UPSTREAM_OUT, "utf-8")) as UpstreamCache;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+// A failed or rate-limited request must not overwrite good data with zeros:
+// the fresh counts and the cached ones are merged per repo, and a repo whose
+// refresh failed keeps the counts it had. Repos in neither set are dropped.
+export function mergeUpstreamStats(
+  fresh: UpstreamStats[],
+  cached: UpstreamStats[],
+): UpstreamStats[] {
+  const merged = new Map<string, UpstreamStats>();
+  for (const repo of fresh) merged.set(repo.repo, repo);
+  for (const repo of cached) {
+    if (!merged.has(repo.repo)) merged.set(repo.repo, repo);
+  }
+  // Sort by stars, descending.
+  return [...merged.values()].sort((a, b) => b.stars - a.stars);
+}
+
+async function writeUpstream(
+  repos: string[],
+  previous: UpstreamCache | null,
+): Promise<void> {
+  const fresh: UpstreamStats[] = [];
+  const failed = new Set<string>();
+  for (const repo of repos) {
+    try {
+      fresh.push(await upstreamStatsFor(repo));
+    } catch (error) {
+      console.warn(
+        `Could not refresh ${repo}: ${
+          error instanceof Error ? error.message : error
+        }`,
+      );
+      failed.add(repo);
+    }
+  }
+  // Keep the previous counts for the repos whose refresh failed, so a
+  // rate-limited run never replaces good data with zeros.
+  const cached = (previous?.repos ?? []).filter((repo) =>
+    failed.has(repo.repo),
+  );
+  const stats = mergeUpstreamStats(fresh, cached);
+  const cache: UpstreamCache = {
+    generatedAt: new Date().toISOString(),
+    repos: stats,
+  };
+  await mkdir(path.dirname(UPSTREAM_OUT), { recursive: true });
+  await writeFile(UPSTREAM_OUT, `${JSON.stringify(cache, null, 2)}\n`, "utf-8");
+  console.log(`Wrote ${stats.length} upstream repos to ${UPSTREAM_OUT}`);
+}
+
 async function main() {
   const [
     openAuthored,
@@ -201,10 +427,10 @@ async function main() {
     mergedMentioned,
     linkedPrs,
   ] = await Promise.all([
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("authored", "open")),
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("authored", "merged")),
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "open")),
-    ghJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "merged")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("authored", "open")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("authored", "merged")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "open")),
+    ghSearchJson<{ items: SearchResultItem[] }>(searchUrl("mentioned", "merged")),
     linkedPrsForClosedIssues(),
   ]);
 
@@ -291,6 +517,10 @@ async function main() {
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(data, null, 2)}\n`, "utf-8");
   console.log(`Wrote ${data.prs.length} contributions to ${outPath}`);
+
+  const upstream = await upstreamRepos();
+  const previous = await readUpstreamCache();
+  await writeUpstream(upstream, previous);
 }
 
 // Public contribution calendar (last 12 months) from the GraphQL API —
@@ -343,7 +573,11 @@ async function fetchCalendar(): Promise<CalendarDay[]> {
   );
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-});
+// Only run when invoked directly, so tests can import the helpers above
+// without hitting the network.
+if (process.argv[1] && import.meta.filename === path.resolve(process.argv[1])) {
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  });
+}

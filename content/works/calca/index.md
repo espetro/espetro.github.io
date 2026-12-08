@@ -12,6 +12,9 @@ highlight:
   order: 4
   proof: v0.6.1 desktop app for macOS and Windows.
 cover: ./cover.webp
+preview:
+  still: ./still.webp
+  tall: ./tall.webp
 ---
 
 Calca is an AI-powered design tool that generates polished HTML/CSS variations from natural language descriptions. Describe any design you envision and get production-ready code with real images.

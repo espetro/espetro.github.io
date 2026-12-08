@@ -32,7 +32,13 @@ export const formatSurfaceLabel = (
 export const publishedWorks = (works: CollectionEntry<"works">[]) =>
   works.filter((work) => !work.data.draft);
 
-const workStatusOrder = ["building", "live", "maintained", "archived"] as const;
+const workStatusOrder = [
+  "building",
+  "live",
+  "maintained",
+  "paused",
+  "archived",
+] as const;
 const repoCreatedAt = new Map(
   repos.repos.map(({ id, createdAt }) => [id, Date.parse(createdAt)] as const),
 );

@@ -1,0 +1,210 @@
+/* Base styles for the explorer. Each component package adds its own css file next to its component. */
+.xp {
+  --xp-bg: #e9e8e3;
+  --xp-ink: #161616;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--xp-bg);
+  color: var(--xp-ink);
+  font-family: "Host Grotesk Variable", system-ui, sans-serif;
+  overflow: hidden;
+}
+.xp *,
+.xp *::before,
+.xp *::after {
+  box-sizing: border-box;
+}
+.xp a {
+  color: inherit;
+  text-decoration: none;
+}
+.xp button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.xp-header {
+  position: fixed;
+  left: 24px;
+  right: 24px;
+  top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 30;
+  pointer-events: none;
+}
+.xp-header > * {
+  pointer-events: auto;
+}
+.xp-header .who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.xp-header .who img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.xp-header .who b {
+  display: block;
+  font-size: 15px;
+}
+.xp-header .who span {
+  display: block;
+  font-size: 13px;
+  opacity: 0.65;
+  min-height: 17px;
+}
+.xp-header nav {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+.xp-tagline {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: 30px;
+  margin: auto;
+  max-width: 520px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  pointer-events: none;
+}
+/* Between phone and desktop the centered tagline would run into the nav;
+   drop it below the header row and keep it clear of the search pill. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .xp-tagline {
+    top: 76px;
+    max-width: min(520px, calc(100vw - 220px));
+  }
+}
+.xp-stage {
+  position: fixed;
+  inset: 0;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+.xp .it {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.75s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.4s,
+    width 0.75s,
+    height 0.75s;
+}
+.xp-stage.spin .it {
+  transition: opacity 0.2s;
+}
+.xp .face {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  container-type: inline-size;
+  border-radius: max(3px, 1.6%);
+  background: #fff;
+  box-shadow: 0 6px 18px #0000001a;
+}
+.xp .face img {
+  display: block;
+  -webkit-user-drag: none;
+}
+.xp .fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.xp .c {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7cqw;
+}
+.xp .ctl {
+  position: fixed;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: #fff;
+  border-radius: 99px;
+  padding: 2px 8px;
+  box-shadow: 0 4px 18px #0001;
+  font:
+    12px ui-monospace,
+    Menlo,
+    monospace;
+}
+.xp .ctl button {
+  padding: 8px 9px;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+.xp .ctl button.on {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.xp-layouts {
+  left: 16px;
+}
+.xp-filters {
+  right: 16px;
+}
+@media (max-width: 600px) {
+  .xp-header {
+    left: 16px;
+    right: 16px;
+    top: 14px;
+  }
+  .xp-tagline {
+    top: 68px;
+    left: 16px;
+    right: 16px;
+    font-size: 13px;
+  }
+  .xp-header nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .xp-header .who img {
+    width: 34px;
+    height: 34px;
+  }
+  .xp .ctl {
+    bottom: 12px;
+    padding: 0 6px;
+  }
+  .xp-layouts {
+    left: 10px;
+  }
+  .xp-filters {
+    right: 10px;
+  }
+  .xp .ctl button {
+    padding: 9px 4px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp .it {
+    transition: none;
+  }
+}

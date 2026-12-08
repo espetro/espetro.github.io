@@ -1,0 +1,31 @@
+---
+import Head from "@components/Head.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <Head title={title} description={description} />
+  </head>
+  <body class="explorer-body">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body.explorer-body {
+    height: 100%;
+    overflow: hidden;
+    background: #e9e8e3;
+  }
+</style>

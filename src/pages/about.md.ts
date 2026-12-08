@@ -1,63 +1,44 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { SITE } from "@consts";
-import { publishedWorks, sortWorks } from "@lib/works";
 
-const statusOrder = ["building", "live", "maintained", "archived"] as const;
+const links = [
+  {
+    label: "let’s talk",
+    url: "https://calendar.app.google/BFczRPo5PoRThqLK8",
+  },
+  { label: "email", url: "mailto:hey@illo.fyi" },
+  { label: "github", url: "https://github.com/espetro" },
+  { label: "linkedin", url: "https://linkedin.com/in/quinoterrasa" },
+  { label: "x", url: "https://x.com/josocjoq" },
+];
 
+// Bodies are stored as HTML fragments; unwrap them back to markdown-ish text.
+const toText = (html: string) =>
+  html
+    .replace(/<br\s*\/?>/g, "\n")
+    .replace(/<\/?(b|strong)>/g, "**")
+    .replace(/<\/?p>/g, "")
+    .replace(/&amp;/g, "&")
+    .trim();
+
+// Same source as the /about page and the explorer about view: the `about` collection.
 export const GET: APIRoute = async () => {
-  const works = publishedWorks(await getCollection("works"));
-  const highlighted = works
-    .filter((work) => work.data.highlight)
-    .sort(
-      (a, b) =>
-        (a.data.highlight?.order ?? Number.MAX_SAFE_INTEGER) -
-        (b.data.highlight?.order ?? Number.MAX_SAFE_INTEGER),
-    );
-  const remaining = sortWorks(works.filter((work) => !work.data.highlight));
+  const entries = (await getCollection("about")).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
   const lines = [
     "# About me",
     "",
-    "## Who I am",
+    ...entries.flatMap((entry) => [
+      `## ${entry.data.label}`,
+      "",
+      toText(entry.body ?? ""),
+      "",
+    ]),
+    "## Contact",
     "",
-    "I'm Quino Terrasa, a Product & Forward-Deployed Engineer. I build and ship agentic AI products end-to-end: from problem discovery and scoping, through implementation, to deployment and iteration alongside the people who actually use the software.",
+    ...links.map((link) => `- [${link.label}](${link.url})`),
     "",
-    "## What I do",
-    "",
-    "I take agentic AI products from 0 to 1. That means working close to the customer as a forward-deployed engineer, and also owning product decisions, UX and the technical delivery. My writing and projects sit at the intersection of AI agents, local-first software, developer tooling and UX.",
-    "",
-    "Some things I've built:",
-    "",
-    ...highlighted.map(
-      (work) =>
-        `- **[${work.data.name}](${work.data.primary.url})** — ${work.data.summary}`,
-    ),
-    "",
-    "I also write about AI agent permissions, browser extensions, performance work, ML and emulation internals on my blog.",
-    "",
-    "## Other work",
-    "",
-    ...statusOrder.flatMap((status) => {
-      const group = remaining.filter((work) => work.data.status === status);
-      return group.length === 0
-        ? []
-        : [
-            `### ${status.charAt(0).toUpperCase()}${status.slice(1)}`,
-            "",
-            ...group.map(
-              (work) =>
-                `- [${work.data.name}](${work.data.primary.url}) — ${work.data.summary}`,
-            ),
-            "",
-          ];
-    }),
-    "",
-    "## How to work with me",
-    "",
-    "I'm open to both freelance engagements and full-time roles. If you're building an agentic AI product and need someone who can own the whole loop — talking to users, shaping the product, and shipping the code — reach out.",
-    "",
-    `- Email: [${SITE.EMAIL}](mailto:${SITE.EMAIL})`,
-    `- Newsletter: ${SITE.NEWSLETTER_URL}`,
   ];
 
   return new Response(`${lines.join("\n")}\n`, {

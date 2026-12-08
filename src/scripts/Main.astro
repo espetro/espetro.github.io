@@ -1,4 +1,51 @@
 <script>
+  import posthog from "posthog-js";
+  import { POSTHOG_READY_EVENT } from "../components/explorer/track";
+
+  // The key is a deploy setting. When it is missing, a built site still uses
+  // the publishable project token, but only in production builds: in dev
+  // nothing is sent unless PUBLIC_POSTHOG_KEY is set explicitly.
+  const key =
+    import.meta.env.PUBLIC_POSTHOG_KEY ??
+    (import.meta.env.PROD
+      ? "phc_zbCBJ8yiYPrzhKTz4AisKPB4NxMY9rZ3TEdhqNuPbrWu"
+      : undefined);
+
+  // The fallback project lives in the EU region.
+  const host =
+    import.meta.env.PUBLIC_POSTHOG_HOST ??
+    (import.meta.env.PUBLIC_POSTHOG_KEY
+      ? "https://us.i.posthog.com"
+      : "https://eu.i.posthog.com");
+
+  if (key) {
+    posthog.init(key, {
+      api_host: host,
+      cookieless_mode: "always",
+      person_profiles: "never",
+    });
+
+    // The explorer module sends its events through this same instance, so
+    // expose it and never initialise PostHog twice.
+    window.posthog = posthog;
+
+    // Events sent before this point are queued and go out now.
+    window.dispatchEvent(new CustomEvent(POSTHOG_READY_EVENT));
+
+    document.addEventListener("click", (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>("[data-track]");
+      if (el)
+        posthog.capture(el.dataset.track!, { href: el.getAttribute("href") });
+    });
+  }
+
+  // Dev only: the explorer module appends the events it sends here.
+  if (import.meta.env.DEV) {
+    window.__events = [];
+  }
+</script>
+
+<script>
   let hintTimer: number | undefined;
 
   const prefersReducedMotion = () =>

@@ -1,0 +1,80 @@
+/* Search: compact pill top-left under the tagline; expands into an input. */
+.xp .xp-search {
+  position: fixed;
+  z-index: 30;
+  left: 16px;
+  top: 78px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font:
+    12px ui-monospace,
+    Menlo,
+    monospace;
+}
+.xp-search-btn {
+  background: #fff;
+  border-radius: 99px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 18px #0001;
+  opacity: 0.8;
+}
+.xp-search-btn:hover {
+  opacity: 1;
+}
+.xp-search-open {
+  background: #fff;
+  border-radius: 99px;
+  padding: 4px 10px;
+  box-shadow: 0 4px 18px #0001;
+}
+.xp-search-input {
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  width: 180px;
+  padding: 5px 2px;
+  color: var(--xp-ink);
+}
+.xp-search-input::placeholder {
+  opacity: 0.5;
+}
+.xp-search-clear {
+  padding: 4px 6px;
+  opacity: 0.55;
+  font-size: 14px;
+  line-height: 1;
+}
+.xp-search-clear:hover {
+  opacity: 1;
+}
+.xp-search-empty {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 4px;
+  white-space: nowrap;
+  font-size: 11px;
+  opacity: 0.55;
+}
+.xp-search-btn:focus-visible,
+.xp-search-clear:focus-visible,
+.xp-search-input:focus-visible {
+  outline: 2px solid var(--xp-ink);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  .xp .xp-search {
+    /* Below the tagline (bottom ~110px), above the first card row. */
+    top: 112px;
+    left: 10px;
+  }
+  .xp-search-btn {
+    opacity: 1;
+    padding: 5px 12px;
+  }
+  .xp-search-input {
+    width: 130px;
+  }
+}
