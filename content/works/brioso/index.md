@@ -1,7 +1,7 @@
 ---
 name: Brioso
 summary: An AI music generator that follows your brief. Custom royalty-free tracks, or pick from the catalog.
-status: live
+status: paused
 scale: product
 primary: { label: Try, url: https://usebrioso.com }
 labels: { surface: web, runtime: cloud, source: closed }

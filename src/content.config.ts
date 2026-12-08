@@ -8,7 +8,7 @@ const works = defineCollection({
     z.object({
       name: z.string(),
       summary: z.string(),
-      status: z.enum(["building", "live", "maintained", "archived"]),
+      status: z.enum(["building", "live", "maintained", "paused", "archived"]),
       scale: z.enum(["product", "tool", "model", "experiment"]),
       since: z.date().optional(),
       primary: z.object({
@@ -59,6 +59,10 @@ const works = defineCollection({
         .object({ order: z.number().int().positive(), proof: z.string() })
         .optional(),
       cover: image().optional(),
+      // Poster headline; omit to show the name.
+      hero: z
+        .object({ value: z.string().max(8), label: z.string() })
+        .optional(),
       clip: z.string().optional(),
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       draft: z.boolean().default(false),
