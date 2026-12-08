@@ -235,11 +235,24 @@ export default function Selected({
     detail?.upstream?.stars ??
     (card?.cover.kind === "oss" ? card.cover.stars : undefined);
 
+  // Works without a site repeat the repo url as primary and source; render
+  // each url once, in link order.
   const links = detail?.links ?? [];
-  const primary = links.find((link) => link.kind === "primary");
-  const source = links.find((link) => link.kind === "source");
-  const page = links.find((link) => link.kind === "page");
-  const external = links.filter((link) => link.kind === "external");
+  const usedUrls = new Set<string>();
+  const takeKind = (kind: string) => {
+    const link = links.find((l) => l.kind === kind && !usedUrls.has(l.url));
+    if (link) usedUrls.add(link.url);
+    return link;
+  };
+  const primary = takeKind("primary");
+  const source = takeKind("source");
+  const page = takeKind("page");
+  const external = links.filter(
+    (link) =>
+      link.kind === "external" &&
+      !usedUrls.has(link.url) &&
+      (usedUrls.add(link.url), true),
+  );
 
   const stackLabels = (detail?.stack ?? []).slice(0, 2);
   const traitLabels = (detail?.traits ?? [])
@@ -280,7 +293,11 @@ export default function Selected({
   const stamp =
     type === "oss"
       ? stars !== undefined
-        ? { kind: "stars", label: formatStars(stars), sub: "stars" }
+        ? {
+            kind: "stars",
+            label: formatStars(stars),
+            sub: stars === 1 ? "star" : "stars",
+          }
         : null
       : status
         ? { kind: status, label: status, sub: "" }

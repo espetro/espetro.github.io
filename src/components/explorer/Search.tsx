@@ -79,7 +79,8 @@ export default function Search({ cards }: { cards: ExplorerCard[] }) {
     <div className="xp-search xp-search-open">
       <input
         ref={inputRef}
-        type="search"
+        type="text"
+        role="searchbox"
         className="xp-search-input"
         placeholder="search…"
         aria-label="search items"

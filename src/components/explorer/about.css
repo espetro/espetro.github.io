@@ -39,6 +39,18 @@
 .xp[data-view="about"] .xp-header nav {
   display: none;
 }
+/* Scrolled cards must not show through the transparent header. */
+.xp[data-view="about"]::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88px;
+  background: var(--xp-bg);
+  z-index: 29;
+  pointer-events: none;
+}
 .xp-social {
   position: fixed;
   bottom: 0;

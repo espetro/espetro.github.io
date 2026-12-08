@@ -154,15 +154,16 @@
   align-items: center;
   gap: 14px;
 }
-.xp-focus-nav button {
+.xp .xp-focus-nav button {
   width: 42px;
   height: 42px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 4px 16px #0002;
   font-size: 20px;
+  opacity: 1;
 }
-.xp-focus-nav button.x {
+.xp .xp-focus-nav button.x {
   width: 52px;
   height: 52px;
   background: #161616;

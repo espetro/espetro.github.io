@@ -1,5 +1,5 @@
 /* Search: compact pill top-left under the tagline; expands into an input. */
-.xp-search {
+.xp .xp-search {
   position: fixed;
   z-index: 30;
   left: 16px;
@@ -65,9 +65,14 @@
   border-radius: 6px;
 }
 @media (max-width: 600px) {
-  .xp-search {
-    top: 136px;
+  .xp .xp-search {
+    /* Below the tagline (bottom ~110px), above the first card row. */
+    top: 112px;
     left: 10px;
+  }
+  .xp-search-btn {
+    opacity: 1;
+    padding: 5px 12px;
   }
   .xp-search-input {
     width: 130px;
