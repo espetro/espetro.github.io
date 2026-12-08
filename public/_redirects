@@ -1,3 +1,6 @@
 /posts /log 301
 /posts/* /log/:splat 301
 /work /about 301
+
+# ARD v0.91 names the catalog ard.json; scanners still read ai-catalog.json.
+/.well-known/ard.json /.well-known/ai-catalog.json 200
