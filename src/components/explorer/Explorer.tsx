@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import About, { type AboutLink, type AboutSection } from "./About";
 import Controls from "./Controls";
-import Heatmap, { type ExplorerHeatmapData } from "./Heatmap";
+import Heatmap from "./Heatmap";
 import Header from "./Header";
 import OpenToWork from "./OpenToWork";
 import Selected from "./Selected";
 import Stage from "./Stage";
 import { visibleCards } from "./filtering";
+import type { ExplorerHeatmapData } from "./heat";
 import { setState, useExplorer } from "./store";
 import { track } from "./track";
 import { MOBILE_MAX, type ExplorerCard, type StageMetrics } from "./types";
