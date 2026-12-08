@@ -162,7 +162,7 @@ export default function Stage({
       <main
         id="work"
         ref={ref}
-        className={`xp-stage${layout === "sphere" ? "spin" : ""}`}
+        className={`xp-stage${layout === "sphere" ? " spin" : ""}`}
         style={{
           overflowY: view === "home" && isGrid ? "auto" : "hidden",
           zIndex: view === "focus" ? 15 : 0,
@@ -192,7 +192,7 @@ export default function Stage({
               key={id}
               card={card}
               place={place}
-              small={!isGrid}
+              small={!isGrid && id !== focusId}
               onOpen={onOpen}
               onHover={handleHover}
             />
