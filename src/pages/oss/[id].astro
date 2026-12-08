@@ -1,0 +1,371 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import { createExplorerData, type ExplorerDetail } from "@lib/explorer";
+
+interface Props {
+  detail: ExplorerDetail;
+  entry: CollectionEntry<"upstream">;
+  next: ExplorerDetail | undefined;
+}
+
+export async function getStaticPaths() {
+  const [works, upstream, posts, notes] = await Promise.all([
+    getCollection("works"),
+    getCollection("upstream"),
+    getCollection("posts"),
+    getCollection("notes"),
+  ]);
+  const explorer = await createExplorerData({ works, upstream, posts, notes });
+  const entriesById = new Map(upstream.map((entry) => [entry.id, entry]));
+  const oss = explorer.details.filter((detail) => detail.type === "oss");
+
+  return oss.map((detail, index) => ({
+    params: { id: detail.id },
+    props: {
+      detail,
+      entry: entriesById.get(detail.id)!,
+      next: oss[index + 1],
+    },
+  }));
+}
+
+const { detail, entry, next } = Astro.props as Props;
+const { Content } = await render(entry);
+const repo = entry.data.repo;
+const [owner] = repo.split("/");
+const stats = detail.upstream;
+const starCount = stats ? new Intl.NumberFormat("en").format(stats.stars) : "0";
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  });
+---
+
+<Layout title={`${repo} · Upstream`} description={entry.data.description}>
+  <article class="oss">
+    <a class="back" href="/">← Home</a>
+    <h1>{detail.title}</h1>
+    <div class="meta">
+      <span class="status upstream">Upstream</span>
+      {entry.data.rank && <span>{entry.data.rank}</span>}
+      <span>{owner}</span>
+      {
+        entry.data.stack.length > 0 && (
+          <span>{entry.data.stack.join(" · ")}</span>
+        )
+      }
+    </div>
+    <p class="lede">{entry.data.description}</p>
+    <div class="actions">
+      <a
+        class="primary"
+        href={`https://github.com/${repo}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        View on GitHub
+        <small>github.com</small>
+      </a>
+    </div>
+    {
+      entry.data.preview.still && (
+        <figure class="cover">
+          <Image
+            src={entry.data.preview.still}
+            alt={`${repo} preview`}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      )
+    }
+
+    <h2>Contribution note</h2>
+    <div class="prose max-w-none">
+      <Content />
+    </div>
+
+    {
+      stats && (
+        <>
+          <h2>Standing</h2>
+          <dl class="facts">
+            <dt>Repository</dt>
+            <dd>
+              <a
+                href={`https://github.com/${repo}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {repo}
+              </a>
+            </dd>
+            <dt>Stars</dt>
+            <dd>{starCount}</dd>
+            <dt>Merged pulls</dt>
+            <dd>{stats.merged}</dd>
+            <dt>Open pulls</dt>
+            <dd>{stats.open}</dd>
+            <dt>Co-authored commits</dt>
+            <dd>{stats.coAuthoredCommits}</dd>
+            {entry.data.rank && (
+              <>
+                <dt>Standing</dt>
+                <dd>{entry.data.rank}</dd>
+              </>
+            )}
+            {entry.data.stack.length > 0 && (
+              <>
+                <dt>Stack</dt>
+                <dd>{entry.data.stack.join(" · ")}</dd>
+              </>
+            )}
+          </dl>
+        </>
+      )
+    }
+
+    {
+      stats && stats.recentPulls.length > 0 && (
+        <>
+          <h2>Recent pulls</h2>
+          <ul class="pulls">
+            {stats.recentPulls.map((pull) => (
+              <li>
+                <a href={pull.url} target="_blank" rel="noreferrer">
+                  {pull.title}
+                </a>
+                <span class="pull-meta">
+                  {pull.state} · {pull.credit} · {formatDate(pull.updatedAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    <nav class="next" aria-label="More upstream work">
+      <a href="/">← Home</a>
+      {next && <a href={`/oss/${next.id}/`}>Next: {next.repo} →</a>}
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .oss {
+    max-width: 640px;
+    padding-top: 96px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .back:hover {
+    color: var(--fg);
+  }
+
+  h1 {
+    margin: 20px 0 10px;
+    font: 700 40px/1.05 var(--display);
+    letter-spacing: -0.035em;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .status::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentcolor;
+    content: "";
+  }
+
+  .status.upstream {
+    color: var(--accent);
+  }
+
+  .lede {
+    margin: 16px 0 0;
+    color: var(--fg-soft);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .actions a {
+    display: inline-flex;
+    height: 42px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+      transform 0.25s var(--spring),
+      border-color 0.2s;
+  }
+
+  .actions a:active {
+    transform: scale(0.97);
+  }
+
+  .actions a.primary {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .actions a:not(.primary):hover {
+    border-color: var(--fg);
+  }
+
+  .actions small {
+    font-weight: 500;
+    opacity: 0.6;
+  }
+
+  .cover {
+    overflow: hidden;
+    margin: 28px 0 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+  }
+
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  h2 {
+    margin: 32px 0 10px;
+    font: 650 18px/1.2 var(--display);
+    letter-spacing: -0.015em;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 9px 24px;
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .facts dt {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .facts dd {
+    margin: 0;
+    color: var(--fg);
+  }
+
+  .facts dd a {
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .facts dd a:hover {
+    color: var(--accent);
+  }
+
+  .pulls {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pulls li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .pulls a {
+    font-weight: 600;
+  }
+
+  .pulls a:hover {
+    color: var(--accent);
+  }
+
+  .pull-meta {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .next {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 40px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .next a:hover {
+    color: var(--fg);
+  }
+
+  @media (max-width: 480px) {
+    .facts {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .facts dd {
+      margin-bottom: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .actions a {
+      transition: none;
+    }
+  }
+</style>

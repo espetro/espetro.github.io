@@ -102,6 +102,7 @@ const detailHref = (id: string) => `/explorer/items/${id}.json`;
 const workHref = (id: string) => `/projects/${id}/`;
 const postHref = (id: string) => `/log/${id}/`;
 const noteHref = (id: string) => `/log/#log-note-${id}`;
+const ossHref = (id: string) => `/oss/${id}/`;
 const repoUrl = (repo: string) => `https://github.com/${repo}`;
 
 const cardOf = (detail: ExplorerDetail): ExplorerCard => ({
@@ -280,7 +281,7 @@ const upstreamDetails = async (
         id: entry.id,
         type: "oss",
         title: name,
-        href: repoUrl(entry.data.repo),
+        href: ossHref(entry.id),
         detailHref: detailHref(entry.id),
         cover: {
           kind: "oss",
@@ -311,6 +312,7 @@ const upstreamDetails = async (
             url: repoUrl(entry.data.repo),
             kind: "primary",
           },
+          { label: "Details", url: ossHref(entry.id), kind: "page" },
         ],
         repo: entry.data.repo,
         owner,
@@ -406,7 +408,7 @@ const logDetails = (
   const noteDetails = notes.map((note) => {
     const project = projectFor(note.data.project?.id);
     const text = noteText(note);
-    const href = note.data.link?.url ?? noteHref(note.id);
+    const href = noteHref(note.id);
     const detail = withSearchText({
       id: note.id,
       type: "log",
@@ -424,17 +426,20 @@ const logDetails = (
       traits: ["note"],
       families: [],
       links: [
-        note.data.link
-          ? {
-              label: note.data.link.label,
-              url: note.data.link.url,
-              kind: "external" as const,
-            }
-          : {
-              label: "Open the log",
-              url: noteHref(note.id),
-              kind: "page" as const,
-            },
+        ...(note.data.link
+          ? [
+              {
+                label: note.data.link.label,
+                url: note.data.link.url,
+                kind: "external" as const,
+              },
+            ]
+          : []),
+        {
+          label: "Open the log",
+          url: noteHref(note.id),
+          kind: "page" as const,
+        },
       ],
       date: note.data.date.toISOString().slice(0, 10),
       logKind: "note",

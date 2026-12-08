@@ -5,10 +5,11 @@ import { createLogItems } from "@lib/log";
 import { publishedWorks, sortWorks } from "@lib/works";
 
 export const GET: APIRoute = async ({ site }) => {
-  const [allWorks, allPosts, notes] = await Promise.all([
+  const [allWorks, allPosts, notes, upstream] = await Promise.all([
     getCollection("works"),
     getCollection("posts"),
     getCollection("notes"),
+    getCollection("upstream"),
   ]);
   const works = publishedWorks(allWorks);
   const posts = allPosts.filter((post) => !post.data.draft);
@@ -25,6 +26,11 @@ export const GET: APIRoute = async ({ site }) => {
     return `- ${entry.date.toISOString().slice(0, 10)} · ${entry.kind}: [${entry.title}](${href})`;
   });
 
+  const upstreamLines = upstream.map(
+    (entry) =>
+      `- [${entry.data.repo}](${new URL(`/oss/${entry.id}/`, site!).href}) — ${entry.data.description}`,
+  );
+
   const lines = [
     `# ${SITE.TITLE}`,
     "",
@@ -36,6 +42,9 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "## Work",
     ...projectLines,
+    "",
+    "## Upstream",
+    ...upstreamLines,
     "",
     "## Log",
     ...logLines,
