@@ -1,12 +1,102 @@
 {
-  "generatedAt": "2026-12-08T02:45:33.402Z",
+  "generatedAt": "2026-12-11T13:57:49.303Z",
   "prs": [
+    {
+      "title": "feat(engine): add a responsive design mode to the page",
+      "url": "https://github.com/Alexays/Lilo/pull/535",
+      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/535",
+      "repo": "Alexays/Lilo",
+      "repoStars": 69,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-12-10T23:17:47Z"
+    },
+    {
+      "title": "Add the wasm32-wasip2 target wrapping the preview1 core into a WASI 0.2 component",
+      "url": "https://github.com/vercel-labs/scriptc/pull/5280",
+      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/5280",
+      "repo": "vercel-labs/scriptc",
+      "repoStars": 6777,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-12-10T20:41:35Z"
+    },
+    {
+      "title": "Make validate-package.py compilable by pyscriptc",
+      "url": "https://github.com/blader/humanizer/pull/371",
+      "apiUrl": "https://api.github.com/repos/blader/humanizer/issues/371",
+      "repo": "blader/humanizer",
+      "repoStars": 79442,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-12-10T17:51:52Z"
+    },
+    {
+      "title": "perf(github): defer review comment reactions out of the hot thread reads",
+      "url": "https://github.com/pingdotgg/t3code/pull/52331",
+      "apiUrl": "https://api.github.com/repos/pingdotgg/t3code/issues/52331",
+      "repo": "pingdotgg/t3code",
+      "repoStars": 96583,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-12-10T16:10:01Z"
+    },
+    {
+      "title": "fix(server): pull request activity skips the review-threads read when there are none",
+      "url": "https://github.com/pingdotgg/t3code/pull/52022",
+      "apiUrl": "https://api.github.com/repos/pingdotgg/t3code/issues/52022",
+      "repo": "pingdotgg/t3code",
+      "repoStars": 96583,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-12-09T23:21:46Z"
+    },
+    {
+      "title": "perf(shared): verify DPoP proofs with WebCrypto instead of @noble/curves",
+      "url": "https://github.com/pingdotgg/t3code/pull/52044",
+      "apiUrl": "https://api.github.com/repos/pingdotgg/t3code/issues/52044",
+      "repo": "pingdotgg/t3code",
+      "repoStars": 96583,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-12-09T23:20:25Z"
+    },
+    {
+      "title": "test: wait for the read-ahead request",
+      "url": "https://github.com/pithings/unkernel/pull/289",
+      "apiUrl": "https://api.github.com/repos/pithings/unkernel/issues/289",
+      "repo": "pithings/unkernel",
+      "repoStars": 7227,
+      "state": "open",
+      "credit": "authored",
+      "updatedAt": "2026-12-09T10:02:58Z"
+    },
+    {
+      "title": "fix(server): plain directories no longer warn during baseline capture",
+      "url": "https://github.com/pingdotgg/t3code/pull/51743",
+      "apiUrl": "https://api.github.com/repos/pingdotgg/t3code/issues/51743",
+      "repo": "pingdotgg/t3code",
+      "repoStars": 96583,
+      "state": "merged",
+      "credit": "authored",
+      "updatedAt": "2026-12-09T09:14:31Z"
+    },
+    {
+      "title": "feat: configure how full the context gets before auto-summarizing",
+      "url": "https://github.com/charmbracelet/crush/pull/4558",
+      "apiUrl": "https://api.github.com/repos/charmbracelet/crush/pulls/4558",
+      "repo": "charmbracelet/crush",
+      "repoStars": 29373,
+      "state": "merged",
+      "credit": "mentioned",
+      "updatedAt": "2026-12-08T09:04:59Z"
+    },
     {
       "title": "l10n: configurable intl-ai fill for unmaintained locales",
       "url": "https://github.com/antonyshakirov/hop/pull/75",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/75",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-07T23:52:06Z"
@@ -16,7 +106,7 @@
       "url": "https://github.com/antonyshakirov/hop/pull/74",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/74",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-07T03:36:10Z"
@@ -26,7 +116,7 @@
       "url": "https://github.com/antonyshakirov/hop/pull/73",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/73",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-07T03:35:57Z"
@@ -36,7 +126,7 @@
       "url": "https://github.com/antonyshakirov/hop/pull/72",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/72",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-07T03:35:48Z"
@@ -46,27 +136,17 @@
       "url": "https://github.com/antonyshakirov/hop/pull/68",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/68",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-07T03:34:34Z"
-    },
-    {
-      "title": "Make validate-package.py compilable by pyscriptc",
-      "url": "https://github.com/blader/humanizer/pull/371",
-      "apiUrl": "https://api.github.com/repos/blader/humanizer/issues/371",
-      "repo": "blader/humanizer",
-      "repoStars": 78082,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-07T01:46:05Z"
     },
     {
       "title": "UX: type scale, proportional docs, shared search matcher, ⌘K palette",
       "url": "https://github.com/antonyshakirov/hop/pull/71",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/71",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-07T00:44:31Z"
@@ -76,7 +156,7 @@
       "url": "https://github.com/antonyshakirov/hop/pull/70",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/70",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T23:50:53Z"
@@ -86,27 +166,17 @@
       "url": "https://github.com/antonyshakirov/hop/pull/69",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/69",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T23:50:51Z"
-    },
-    {
-      "title": "feat(engine): add a responsive design mode to the page",
-      "url": "https://github.com/Alexays/Lilo/pull/535",
-      "apiUrl": "https://api.github.com/repos/Alexays/Lilo/issues/535",
-      "repo": "Alexays/Lilo",
-      "repoStars": 69,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-06T23:16:47Z"
     },
     {
       "title": "feat(compiler): accept glibc 2.31 Linux targets",
       "url": "https://github.com/vercel-labs/scriptc/pull/4963",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4963",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T23:02:56Z"
@@ -116,7 +186,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4960",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4960",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T21:39:29Z"
@@ -126,7 +196,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/3446",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/3446",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T21:31:04Z"
@@ -136,7 +206,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4648",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4648",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T21:08:23Z"
@@ -146,7 +216,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4944",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4944",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T21:04:24Z"
@@ -156,7 +226,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4937",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4937",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T20:53:37Z"
@@ -166,7 +236,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4956",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4956",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T20:47:23Z"
@@ -176,7 +246,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4351",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4351",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T20:35:55Z"
@@ -186,7 +256,7 @@
       "url": "https://github.com/antonyshakirov/hop/pull/67",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/67",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T20:10:17Z"
@@ -196,7 +266,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4942",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4942",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T19:34:06Z"
@@ -206,7 +276,7 @@
       "url": "https://github.com/antonyshakirov/hop/pull/65",
       "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/65",
       "repo": "antonyshakirov/hop",
-      "repoStars": 183,
+      "repoStars": 185,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T19:29:47Z"
@@ -216,7 +286,7 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4943",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4943",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T18:58:00Z"
@@ -226,80 +296,10 @@
       "url": "https://github.com/vercel-labs/scriptc/pull/4934",
       "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4934",
       "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
+      "repoStars": 6777,
       "state": "open",
       "credit": "authored",
       "updatedAt": "2026-12-06T09:53:53Z"
-    },
-    {
-      "title": "perf(compiler): memoize CommonJS prologue classification",
-      "url": "https://github.com/vercel-labs/scriptc/pull/4941",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4941",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-06T09:53:29Z"
-    },
-    {
-      "title": "fix(compiler): dispatch regex-or-string replacement searches",
-      "url": "https://github.com/vercel-labs/scriptc/pull/4940",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4940",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-06T09:53:27Z"
-    },
-    {
-      "title": "fix(compiler): answer Node global members through optional chains",
-      "url": "https://github.com/vercel-labs/scriptc/pull/4928",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4928",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-06T09:19:06Z"
-    },
-    {
-      "title": "fix(compiler): answer process.type as undefined",
-      "url": "https://github.com/vercel-labs/scriptc/pull/4926",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4926",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-06T09:17:03Z"
-    },
-    {
-      "title": "fix(compiler): flatten statement-position comma chains",
-      "url": "https://github.com/vercel-labs/scriptc/pull/4924",
-      "apiUrl": "https://api.github.com/repos/vercel-labs/scriptc/issues/4924",
-      "repo": "vercel-labs/scriptc",
-      "repoStars": 6727,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-06T09:14:58Z"
-    },
-    {
-      "title": "QA harness: semantic driving, capture, runner",
-      "url": "https://github.com/antonyshakirov/hop/pull/62",
-      "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/62",
-      "repo": "antonyshakirov/hop",
-      "repoStars": 183,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-05T10:44:17Z"
-    },
-    {
-      "title": "Secrets broker: keychain, approvals, hopctl mcp",
-      "url": "https://github.com/antonyshakirov/hop/pull/58",
-      "apiUrl": "https://api.github.com/repos/antonyshakirov/hop/issues/58",
-      "repo": "antonyshakirov/hop",
-      "repoStars": 183,
-      "state": "open",
-      "credit": "authored",
-      "updatedAt": "2026-12-05T10:33:33Z"
     }
   ],
   "calendar": [
@@ -557,11 +557,11 @@
     },
     {
       "date": "2026-02-08",
-      "count": 5
+      "count": 4
     },
     {
       "date": "2026-02-09",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-02-10",
@@ -1373,11 +1373,11 @@
     },
     {
       "date": "2026-08-31",
-      "count": 7
+      "count": 6
     },
     {
       "date": "2026-09-01",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-09-02",
@@ -1461,11 +1461,11 @@
     },
     {
       "date": "2026-09-22",
-      "count": 205
+      "count": 204
     },
     {
       "date": "2026-09-23",
-      "count": 139
+      "count": 140
     },
     {
       "date": "2026-09-24",
@@ -1617,7 +1617,7 @@
     },
     {
       "date": "2026-10-31",
-      "count": 85
+      "count": 84
     },
     {
       "date": "2026-11-01",
@@ -1629,7 +1629,7 @@
     },
     {
       "date": "2026-11-03",
-      "count": 164
+      "count": 165
     },
     {
       "date": "2026-11-04",
@@ -1653,11 +1653,11 @@
     },
     {
       "date": "2026-11-09",
-      "count": 124
+      "count": 123
     },
     {
       "date": "2026-11-10",
-      "count": 111
+      "count": 112
     },
     {
       "date": "2026-11-11",
@@ -1665,11 +1665,11 @@
     },
     {
       "date": "2026-11-12",
-      "count": 126
+      "count": 125
     },
     {
       "date": "2026-11-13",
-      "count": 76
+      "count": 77
     },
     {
       "date": "2026-11-14",
@@ -1685,7 +1685,7 @@
     },
     {
       "date": "2026-11-17",
-      "count": 79
+      "count": 78
     },
     {
       "date": "2026-11-18",
@@ -1693,7 +1693,7 @@
     },
     {
       "date": "2026-11-19",
-      "count": 189
+      "count": 190
     },
     {
       "date": "2026-11-20",
@@ -1717,11 +1717,11 @@
     },
     {
       "date": "2026-11-25",
-      "count": 76
+      "count": 75
     },
     {
       "date": "2026-11-26",
-      "count": 130
+      "count": 131
     },
     {
       "date": "2026-11-27",
@@ -1729,11 +1729,11 @@
     },
     {
       "date": "2026-11-28",
-      "count": 33
+      "count": 32
     },
     {
       "date": "2026-11-29",
-      "count": 214
+      "count": 215
     },
     {
       "date": "2026-11-30",
@@ -1741,11 +1741,11 @@
     },
     {
       "date": "2026-12-01",
-      "count": 33
+      "count": 32
     },
     {
       "date": "2026-12-02",
-      "count": 88
+      "count": 89
     },
     {
       "date": "2026-12-03",
@@ -1761,11 +1761,27 @@
     },
     {
       "date": "2026-12-06",
-      "count": 201
+      "count": 200
     },
     {
       "date": "2026-12-07",
-      "count": 183
+      "count": 201
+    },
+    {
+      "date": "2026-12-08",
+      "count": 175
+    },
+    {
+      "date": "2026-12-09",
+      "count": 181
+    },
+    {
+      "date": "2026-12-10",
+      "count": 129
+    },
+    {
+      "date": "2026-12-11",
+      "count": 100
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T06:11:52.853Z",
+  "generatedAt": "2026-12-11T13:58:43.951Z",
   "repos": [
     {
       "id": "espetro/_ros-nodes",
@@ -260,6 +260,20 @@
       "fork": false
     },
     {
+      "id": "espetro/comma_video_compression_challenge",
+      "description": "lossy video compression challenge",
+      "url": "https://github.com/espetro/comma_video_compression_challenge",
+      "homepage": "",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-12-09T23:04:42Z",
+      "pushedAt": "2026-12-09T23:17:09Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/commander.js",
       "description": "node.js command-line interfaces made easy",
       "url": "https://github.com/espetro/commander.js",
@@ -318,7 +332,7 @@
         "typescript"
       ],
       "createdAt": "2026-11-23T17:59:51Z",
-      "pushedAt": "2026-12-02T21:05:40Z",
+      "pushedAt": "2026-12-08T00:03:32Z",
       "archived": false,
       "fork": false
     },
@@ -467,13 +481,13 @@
       "url": "https://github.com/espetro/espetro.github.io",
       "homepage": "https://illo.fyi",
       "stars": 0,
-      "language": "Astro",
+      "language": "TypeScript",
       "license": "NOASSERTION",
       "topics": [
         "portfolio"
       ],
       "createdAt": "2026-01-15T21:19:17Z",
-      "pushedAt": "2026-12-01T14:48:45Z",
+      "pushedAt": "2026-12-08T23:22:01Z",
       "archived": false,
       "fork": false
     },
@@ -671,7 +685,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-12-03T22:16:26Z",
-      "pushedAt": "2026-12-05T10:47:35Z",
+      "pushedAt": "2026-12-07T23:51:59Z",
       "archived": false,
       "fork": true
     },
@@ -705,6 +719,20 @@
       "pushedAt": "2026-07-17T08:16:33Z",
       "archived": false,
       "fork": false
+    },
+    {
+      "id": "espetro/humanizer",
+      "description": "Agent skill that removes signs of AI-generated writing from text",
+      "url": "https://github.com/espetro/humanizer",
+      "homepage": "https://skills.sh/blader/humanizer",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-12-07T01:41:07Z",
+      "pushedAt": "2026-12-07T01:41:21Z",
+      "archived": false,
+      "fork": true
     },
     {
       "id": "espetro/izero",
@@ -786,7 +814,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-11-18T02:11:43Z",
-      "pushedAt": "2026-12-03T00:55:17Z",
+      "pushedAt": "2026-12-08T08:13:11Z",
       "archived": false,
       "fork": true
     },
@@ -1062,6 +1090,20 @@
       "fork": true
     },
     {
+      "id": "espetro/openwork",
+      "description": "The open-source alternative to Claude Cowork (powered by opencode)",
+      "url": "https://github.com/espetro/openwork",
+      "homepage": "https://openworklabs.com",
+      "stars": 0,
+      "language": "",
+      "license": "NOASSERTION",
+      "topics": [],
+      "createdAt": "2026-12-07T22:46:28Z",
+      "pushedAt": "2026-12-07T23:22:48Z",
+      "archived": false,
+      "fork": true
+    },
+    {
       "id": "espetro/orca",
       "description": "Orca is the ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription. Available on desktop, mobile and VPS.",
       "url": "https://github.com/espetro/orca",
@@ -1071,7 +1113,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-08-28T14:03:17Z",
-      "pushedAt": "2026-12-01T23:58:26Z",
+      "pushedAt": "2026-12-10T18:21:51Z",
       "archived": false,
       "fork": true
     },
@@ -1171,6 +1213,20 @@
       "fork": true
     },
     {
+      "id": "espetro/quant-research-agent",
+      "description": "",
+      "url": "https://github.com/espetro/quant-research-agent",
+      "homepage": "",
+      "stars": 0,
+      "language": "",
+      "license": "",
+      "topics": [],
+      "createdAt": "2026-12-10T01:50:36Z",
+      "pushedAt": "2026-12-10T03:54:24Z",
+      "archived": false,
+      "fork": false
+    },
+    {
       "id": "espetro/readinglist",
       "description": "",
       "url": "https://github.com/espetro/readinglist",
@@ -1242,7 +1298,7 @@
       "license": "Apache-2.0",
       "topics": [],
       "createdAt": "2026-10-13T21:38:03Z",
-      "pushedAt": "2026-12-06T03:15:34Z",
+      "pushedAt": "2026-12-10T20:47:46Z",
       "archived": false,
       "fork": true
     },
@@ -1363,7 +1419,7 @@
       "license": "MIT",
       "topics": [],
       "createdAt": "2026-11-03T06:35:17Z",
-      "pushedAt": "2026-12-01T23:43:59Z",
+      "pushedAt": "2026-12-10T17:25:34Z",
       "archived": false,
       "fork": true
     },
@@ -1420,6 +1476,20 @@
       "topics": [],
       "createdAt": "2025-10-09T08:13:28Z",
       "pushedAt": "2025-07-26T23:51:50Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "espetro/unkernel",
+      "description": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
+      "url": "https://github.com/espetro/unkernel",
+      "homepage": "https://unkernel.dev",
+      "stars": 0,
+      "language": "TypeScript",
+      "license": "GPL-2.0",
+      "topics": [],
+      "createdAt": "2026-12-07T07:02:05Z",
+      "pushedAt": "2026-12-11T13:45:47Z",
       "archived": false,
       "fork": true
     },
@@ -1508,7 +1578,7 @@
       "description": "Write AI agent plugins once, ship to multiple agents (Claude Code, OpenCode, Pi, and more). One manifest, any adapters.",
       "url": "https://github.com/sigilco/agentplugins",
       "homepage": "https://agentplugins.pages.dev/",
-      "stars": 11,
+      "stars": 12,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "topics": [
@@ -1766,7 +1836,7 @@
       "id": "sigilco/pyscriptc",
       "description": "Compile annotated Python to native binaries. Typed subset, opt-in CPython fallback.",
       "url": "https://github.com/sigilco/pyscriptc",
-      "homepage": "pyscriptc.pages.dev",
+      "homepage": "https://pyscriptc.dev",
       "stars": 26,
       "language": "Python",
       "license": "Apache-2.0",
@@ -1781,7 +1851,7 @@
         "zig"
       ],
       "createdAt": "2026-10-14T16:57:06Z",
-      "pushedAt": "2026-12-06T05:53:26Z",
+      "pushedAt": "2026-12-11T12:22:14Z",
       "archived": false,
       "fork": false,
       "latestRelease": {
@@ -1801,6 +1871,20 @@
       "topics": [],
       "createdAt": "2026-10-12T19:55:00Z",
       "pushedAt": "2026-10-12T20:02:40Z",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "id": "sigilco/sandboxrouter",
+      "description": "One API for 30+ AI sandbox providers: route by price, speed or capability, with fallback. Your own keys, MIT.",
+      "url": "https://github.com/sigilco/sandboxrouter",
+      "homepage": "https://www.sandboxrouter.ai",
+      "stars": 0,
+      "language": "",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-12-10T18:53:51Z",
+      "pushedAt": "2026-12-10T06:15:29Z",
       "archived": false,
       "fork": true
     },
